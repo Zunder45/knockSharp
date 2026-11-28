@@ -46,7 +46,6 @@
             this.toolStripMenuItem_Seve = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem_DelItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem_ClearList = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripButton_OpenFilderSetting = new System.Windows.Forms.ToolStripButton();
             this.toolStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -157,8 +156,7 @@
             // 
             this.toolStrip1.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripDropDownButton1,
-            this.toolStripButton_OpenFilderSetting});
+            this.toolStripDropDownButton1});
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
             this.toolStrip1.Size = new System.Drawing.Size(329, 25);
@@ -198,17 +196,6 @@
             this.toolStripMenuItem_ClearList.Size = new System.Drawing.Size(220, 22);
             this.toolStripMenuItem_ClearList.Text = "Очистить список";
             this.toolStripMenuItem_ClearList.Click += new System.EventHandler(this.toolStripMenuItem_ClearList_Click);
-            // 
-            // toolStripButton_OpenFilderSetting
-            // 
-            this.toolStripButton_OpenFilderSetting.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
-            this.toolStripButton_OpenFilderSetting.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton_OpenFilderSetting.Image")));
-            this.toolStripButton_OpenFilderSetting.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripButton_OpenFilderSetting.Name = "toolStripButton_OpenFilderSetting";
-            this.toolStripButton_OpenFilderSetting.Size = new System.Drawing.Size(124, 22);
-            this.toolStripButton_OpenFilderSetting.Text = "Открыть папку Local";
-            this.toolStripButton_OpenFilderSetting.ToolTipText = "Открыть папку настроек";
-            this.toolStripButton_OpenFilderSetting.Click += new System.EventHandler(this.toolStripButton_OpenFilderSetting_Click);
             // 
             // test
             // 
@@ -260,7 +247,6 @@
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem_Seve;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem_DelItem;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem_ClearList;
-        private System.Windows.Forms.ToolStripButton toolStripButton_OpenFilderSetting;
     }
 }
 

@@ -32,8 +32,6 @@ namespace knockSharp
 
             var listAddr = readDB();
 
-            
-
             if (listAddr.Count != 0) { 
                 for (var i = 0; i < listAddr.Count; i++)
                 {
@@ -82,9 +80,7 @@ namespace knockSharp
                     }
                 }
                 return list;
-
             }
-
         }
 
 
@@ -108,7 +104,8 @@ namespace knockSharp
                         insertCmd.Parameters.AddWithValue("$ip",    listAddr[i][0]);
                         insertCmd.Parameters.AddWithValue("$port",  listAddr[i][1]);
                         insertCmd.Parameters.AddWithValue("$descript",  listAddr[i][2]);
-                        insertCmd.ExecuteNonQuery();                  
+                        insertCmd.ExecuteNonQuery();
+                        insertCmd.Parameters.Clear();
                 }
             }
                 return true;
@@ -125,7 +122,6 @@ namespace knockSharp
             textBox_ip.Text         = "";
             textBox_ports.Text      = "";
             textBox_deskript.Text   = "";
-
         }
 
         private bool chek_complet_imput_form() // проверка корректных данных в полях ввода
@@ -200,16 +196,11 @@ namespace knockSharp
             }
 
 
-
             if (writeBD(dataList))
             {
-
+                MessageBox.Show("Готово", "Сохранение", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
             }
             
-
-
-            MessageBox.Show("Готово", "Сохранение", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-
         }
 
         private void remuve_select_item() //удаление выбьранных строк в таблице
@@ -278,13 +269,6 @@ namespace knockSharp
             listView1.Items.Clear();
         }
 
-        private void toolStripButton_OpenFilderSetting_Click(object sender, EventArgs e)
-        {
-            string appDataPath = Environment.GetFolderPath(
-            Environment.SpecialFolder.LocalApplicationData);
-
-            Process.Start("explorer.exe", appDataPath);
-        }
     }
  }
 
