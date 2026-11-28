@@ -1,13 +1,15 @@
-﻿using System;
+﻿using Microsoft.Data.Sqlite;
+using SQLitePCL;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Net.Sockets;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using Microsoft.Data.Sqlite;
 
 
 
@@ -60,20 +62,12 @@ namespace knockSharp
                 var createCmd = conn.CreateCommand();
                 createCmd.CommandText = @"
                     CREATE TABLE IF NOT EXISTS Address(
-                    Id INTEGER PRIMARY KEY  AUTOINCREMENT,
+                    Id INTEGER PRIMARY KEY,
                     Ip TEXT NOT NULL,
                     Port TEXT NOT NULL,
                     Descript TEXT);
                     ";
                 createCmd.ExecuteNonQuery();
-
-                //var insertCmd = conn.CreateCommand();
-                //insertCmd.CommandText = @"INSERT INTO Address (Ip, Port)
-                //                            VALUES ($ip,$port);";
-                //insertCmd.Parameters.AddWithValue("$ip","192.168.1.1");
-                //insertCmd.Parameters.AddWithValue("$port", "135,454540,5454");
-                //insertCmd.ExecuteNonQuery();
-
 
                 //Читаем содержимое базы
                 var selectCmd = conn.CreateCommand();
@@ -91,6 +85,33 @@ namespace knockSharp
 
             }
 
+        }
+
+
+        private bool writeBD(List<string[]> listAddr)
+        {
+            string connStr = "Data Source=app.db";
+            using (var conn = new SqliteConnection(connStr))
+            {
+                //Подключаемся к базе
+                conn.Open();
+
+                var delCmd = conn.CreateCommand();
+                delCmd.CommandText = "DELETE FROM Address";
+                delCmd.ExecuteNonQuery();
+
+                var insertCmd = conn.CreateCommand();
+                for (var i = 0; i < listAddr.Count; i++)
+                {
+                        insertCmd.CommandText = @"INSERT INTO Address (Ip, Port,Descript)
+                                                VALUES ($ip,$port,$descript);";
+                        insertCmd.Parameters.AddWithValue("$ip",    listAddr[i][0]);
+                        insertCmd.Parameters.AddWithValue("$port",  listAddr[i][1]);
+                        insertCmd.Parameters.AddWithValue("$descript",  listAddr[i][2]);
+                        insertCmd.ExecuteNonQuery();                  
+                }
+            }
+                return true;
         }
 
         public struct Data_addr {
@@ -161,7 +182,7 @@ namespace knockSharp
             return true;
         }
 
-        private void save_list()// сохранение таблицы в Settings.Default.SevedList
+        private void save_list()
         {
             dynamic cell    = null;
             dynamic row     = null;
@@ -177,9 +198,16 @@ namespace knockSharp
                 }
                 dataList.Add(cellMass);
             }
-            String dd = JsonSerializer.Serialize(dataList);
-            Properties.Settings.Default.SevedList = JsonSerializer.Serialize(dataList);
-            Properties.Settings.Default.Save();
+
+
+
+            if (writeBD(dataList))
+            {
+
+            }
+            
+
+
             MessageBox.Show("Готово", "Сохранение", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
 
         }
