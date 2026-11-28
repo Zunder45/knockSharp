@@ -1,3 +1,9 @@
 <Solution>
-  <Project Path="WindowsFormsApp1/knockSharp.csproj" Id="6605d5db-b742-40c8-a2dc-1cd0c7272c08" />
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="WindowsFormsApp1/knockSharp.csproj" Id="6605d5db-b742-40c8-a2dc-1cd0c7272c08">
+    <Platform Solution="*|x86" Project="x86" />
+  </Project>
 </Solution>

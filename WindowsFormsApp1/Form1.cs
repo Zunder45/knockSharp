@@ -22,6 +22,44 @@ namespace knockSharp
         }
         private void test_Load(object sender, EventArgs e)
         {
+            string connStr = "Data Source=app.db";
+
+            using (var conn = new SqliteConnection(connStr)) 
+            {
+                conn.Open();
+                var createCmd = conn.CreateCommand();
+                createCmd.CommandText = @"
+                CREATE TABLE IF NOT EXISTS Address(
+                Id INTEGER PRIMARY KEY  AUTOINCREMENT,
+                Ip TEXT NOT NULL,
+                Port TEXT NOT NULL,
+                Descript TEXT);
+                ";
+                createCmd.ExecuteNonQuery();
+
+                var insertCmd = conn.CreateCommand();
+                insertCmd.CommandText = @"INSERT INTO Address (Ip, Port)
+                                            VALUES ($ip,$port);";
+                insertCmd.Parameters.AddWithValue("$ip","192.168.1.1");
+                insertCmd.Parameters.AddWithValue("$port", "135,454540,5454");
+                insertCmd.ExecuteNonQuery();
+
+                var selectCmd = conn.CreateCommand();
+                selectCmd.CommandText = "SELECT * FROM Address";
+                using (var reader = selectCmd.ExecuteReader()) {
+                    while (reader.Read()) {
+                        int id = reader.GetInt32(0);
+                        string ip = reader.GetString(1);
+                        string port = reader.GetString(2);
+                        string des = reader.IsDBNull(3) ? "" : reader.GetString(3);
+                        MessageBox.Show($"{ip} {port} {des}", "cool");
+
+                    }
+
+                }
+
+            }
+
 
             listView1.FullRowSelect = true; //выделение всей строки при нажатии на нее
             listView1.MultiSelect   = false; //запрет на выделения нескольких строк
