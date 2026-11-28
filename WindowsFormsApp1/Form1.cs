@@ -20,69 +20,77 @@ namespace knockSharp
         {           
             InitializeComponent();
         }
+
+
         private void test_Load(object sender, EventArgs e)
         {
-            string connStr = "Data Source=app.db";
-
-            using (var conn = new SqliteConnection(connStr)) 
-            {
-                conn.Open();
-                var createCmd = conn.CreateCommand();
-                createCmd.CommandText = @"
-                CREATE TABLE IF NOT EXISTS Address(
-                Id INTEGER PRIMARY KEY  AUTOINCREMENT,
-                Ip TEXT NOT NULL,
-                Port TEXT NOT NULL,
-                Descript TEXT);
-                ";
-                createCmd.ExecuteNonQuery();
-
-                var insertCmd = conn.CreateCommand();
-                insertCmd.CommandText = @"INSERT INTO Address (Ip, Port)
-                                            VALUES ($ip,$port);";
-                insertCmd.Parameters.AddWithValue("$ip","192.168.1.1");
-                insertCmd.Parameters.AddWithValue("$port", "135,454540,5454");
-                insertCmd.ExecuteNonQuery();
-
-                var selectCmd = conn.CreateCommand();
-                selectCmd.CommandText = "SELECT * FROM Address";
-                using (var reader = selectCmd.ExecuteReader()) {
-                    while (reader.Read()) {
-                        int id = reader.GetInt32(0);
-                        string ip = reader.GetString(1);
-                        string port = reader.GetString(2);
-                        string des = reader.IsDBNull(3) ? "" : reader.GetString(3);
-                        MessageBox.Show($"{ip} {port} {des}", "cool");
-
-                    }
-
-                }
-
-            }
-
 
             listView1.FullRowSelect = true; //выделение всей строки при нажатии на нее
             listView1.MultiSelect   = false; //запрет на выделения нескольких строк
 
-            //чтение параметров из Settings.Default.SevedList
-            var savedJSON           = Properties.Settings.Default.SevedList;
-            if (savedJSON != "") { 
-                var list = JsonSerializer.Deserialize<List<String[]>>(savedJSON);
+            var listAddr = readDB();
 
-                for (var i = 0; i < list.Count; i++)
+            
+
+            if (listAddr.Count != 0) { 
+                for (var i = 0; i < listAddr.Count; i++)
                 {
-                        var row = list[i];
+                    var row = listAddr[i];
 
-                        listView1.BeginUpdate();
+                    listView1.BeginUpdate();
 
-                        ListViewItem listView = new ListViewItem(row[0]);
-                        listView.SubItems.Add(row[1]);
-                        listView.SubItems.Add(row[2]);
-                        listView1.Items.Add(listView);
+                    ListViewItem listView = new ListViewItem(row.Item2);
+                    listView.SubItems.Add(row.Item3);
+                    listView.SubItems.Add(row.Item4);
+                    listView1.Items.Add(listView);
 
-                        listView1.EndUpdate(); 
+                    listView1.EndUpdate();
                 }
             }
+        }
+
+        List<(int, string, string, string)> readDB()
+        {
+            string connStr = "Data Source=app.db";
+            using (var conn = new SqliteConnection(connStr))
+            {
+                //Подключаемся к базе
+                //При отсуствии файла базы - файл создатся, а если база уже с таблице, то не будет ее создавать
+                conn.Open();
+                var createCmd = conn.CreateCommand();
+                createCmd.CommandText = @"
+                    CREATE TABLE IF NOT EXISTS Address(
+                    Id INTEGER PRIMARY KEY  AUTOINCREMENT,
+                    Ip TEXT NOT NULL,
+                    Port TEXT NOT NULL,
+                    Descript TEXT);
+                    ";
+                createCmd.ExecuteNonQuery();
+
+                //var insertCmd = conn.CreateCommand();
+                //insertCmd.CommandText = @"INSERT INTO Address (Ip, Port)
+                //                            VALUES ($ip,$port);";
+                //insertCmd.Parameters.AddWithValue("$ip","192.168.1.1");
+                //insertCmd.Parameters.AddWithValue("$port", "135,454540,5454");
+                //insertCmd.ExecuteNonQuery();
+
+
+                //Читаем содержимое базы
+                var selectCmd = conn.CreateCommand();
+                selectCmd.CommandText = "SELECT * FROM Address";
+
+                var list = new List<(int, string,string,string)>();
+                using (var reader = selectCmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        list.Add((reader.GetInt32(0), reader.GetString(1), reader.GetString(2), reader.IsDBNull(3) ? "" : reader.GetString(3)));
+                    }
+                }
+                return list;
+
+            }
+
         }
 
         public struct Data_addr {
