@@ -236,17 +236,16 @@ namespace knockSharp
 
         private void listView1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            try // ошибка при выборе нескольких items
-            {
-                var list                = listView1.FocusedItem.SubItems;
-                textBox_ip.Text         = list[0].Text;
-                textBox_ports.Text      = list[1].Text;
-                textBox_deskript.Text   = list[2].Text;
-            }
-            catch
-            {
+            // Проверяем, что хотя бы один элемент действительно выбран
+            // Обходит ошибку System.NullReferenceException
+            if (listView1.SelectedItems.Count == 0)
+                return;
 
-            }
+            var list                = listView1.FocusedItem.SubItems;
+            textBox_ip.Text         = list[0].Text;
+            textBox_ports.Text      = list[1].Text;
+            textBox_deskript.Text   = list[2].Text;
+
         }
         private void toolStripMenuItem_Seve_Click(object sender, EventArgs e)
         {
@@ -263,7 +262,13 @@ namespace knockSharp
             listView1.Items.Clear();
         }
 
-
+        private void KeyDown_del(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Delete && listView1.SelectedItems.Count > 0)
+            {
+                listView1.Items.Remove(listView1.SelectedItems[0]);
+            }
+        }
     }
  }
 
