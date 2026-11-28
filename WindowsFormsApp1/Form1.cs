@@ -259,7 +259,21 @@ namespace knockSharp
 
         private void toolStripMenuItem_ClearList_Click(object sender, EventArgs e)
         {
-            listView1.Items.Clear();
+            if (listView1.Items.Count == 0)
+                return;
+
+            DialogResult result = MessageBox.Show(
+                "Вы действительно хотите очистить весь список? Это действие нельзя отменить.",
+                "Подтверждение очистки",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2 // По умолчанию выделена кнопка «Нет» для защиты от случайного нажатия Enter
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                listView1.Items.Clear();
+            }
         }
 
         private void KeyDown_del(object sender, KeyEventArgs e)
