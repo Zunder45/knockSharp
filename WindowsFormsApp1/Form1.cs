@@ -5,14 +5,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Net.Sockets;
-using System.Text;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-
-
-
 
 namespace knockSharp
 {
@@ -268,6 +262,7 @@ namespace knockSharp
         {
             listView1.Items.Clear();
         }
+
 
     }
  }

@@ -42,10 +42,12 @@
             this.button_send_knock = new System.Windows.Forms.Button();
             this.textBox_ip = new System.Windows.Forms.TextBox();
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
-            this.toolStripDropDownButton1 = new System.Windows.Forms.ToolStripDropDownButton();
-            this.toolStripMenuItem_Seve = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem_DelItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem_ClearList = new System.Windows.Forms.ToolStripMenuItem();
+            this.batt_delitem = new System.Windows.Forms.ToolStripMenuItem();
+            this.создатьToolStripButton = new System.Windows.Forms.ToolStripButton();
+            this.открытьToolStripButton = new System.Windows.Forms.ToolStripButton();
+            this.сохранитьToolStripButton = new System.Windows.Forms.ToolStripButton();
+            this.справкаToolStripButton = new System.Windows.Forms.ToolStripButton();
+            this.копироватьToolStripButton = new System.Windows.Forms.ToolStripButton();
             this.toolStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -156,46 +158,71 @@
             // 
             this.toolStrip1.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripDropDownButton1});
+            this.сохранитьToolStripButton,
+            this.справкаToolStripButton,
+            this.создатьToolStripButton,
+            this.копироватьToolStripButton,
+            this.открытьToolStripButton,
+            this.batt_delitem});
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
             this.toolStrip1.Size = new System.Drawing.Size(329, 25);
             this.toolStrip1.TabIndex = 15;
             this.toolStrip1.Text = "toolStrip1";
             // 
-            // toolStripDropDownButton1
+            // batt_delitem
             // 
-            this.toolStripDropDownButton1.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
-            this.toolStripDropDownButton1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripMenuItem_Seve,
-            this.toolStripMenuItem_DelItem,
-            this.toolStripMenuItem_ClearList});
-            this.toolStripDropDownButton1.Image = ((System.Drawing.Image)(resources.GetObject("toolStripDropDownButton1.Image")));
-            this.toolStripDropDownButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripDropDownButton1.Name = "toolStripDropDownButton1";
-            this.toolStripDropDownButton1.Size = new System.Drawing.Size(61, 22);
-            this.toolStripDropDownButton1.Text = "Список";
+            this.batt_delitem.Name = "batt_delitem";
+            this.batt_delitem.Size = new System.Drawing.Size(97, 25);
+            this.batt_delitem.Text = "Удалить адрес";
+            this.batt_delitem.Click += new System.EventHandler(this.toolStripMenuItem_DelItem_Click);
             // 
-            // toolStripMenuItem_Seve
+            // создатьToolStripButton
             // 
-            this.toolStripMenuItem_Seve.Name = "toolStripMenuItem_Seve";
-            this.toolStripMenuItem_Seve.Size = new System.Drawing.Size(220, 22);
-            this.toolStripMenuItem_Seve.Text = "Сохранить";
-            this.toolStripMenuItem_Seve.Click += new System.EventHandler(this.toolStripMenuItem_Seve_Click);
+            this.создатьToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.создатьToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("создатьToolStripButton.Image")));
+            this.создатьToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.создатьToolStripButton.Name = "создатьToolStripButton";
+            this.создатьToolStripButton.Size = new System.Drawing.Size(23, 22);
+            this.создатьToolStripButton.Text = "Очистить все";
+            this.создатьToolStripButton.Click += new System.EventHandler(this.toolStripMenuItem_ClearList_Click);
             // 
-            // toolStripMenuItem_DelItem
+            // открытьToolStripButton
             // 
-            this.toolStripMenuItem_DelItem.Name = "toolStripMenuItem_DelItem";
-            this.toolStripMenuItem_DelItem.Size = new System.Drawing.Size(220, 22);
-            this.toolStripMenuItem_DelItem.Text = "Удалить выбранный адрес";
-            this.toolStripMenuItem_DelItem.Click += new System.EventHandler(this.toolStripMenuItem_DelItem_Click);
+            this.открытьToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.открытьToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("открытьToolStripButton.Image")));
+            this.открытьToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.открытьToolStripButton.Name = "открытьToolStripButton";
+            this.открытьToolStripButton.Size = new System.Drawing.Size(23, 22);
+            this.открытьToolStripButton.Text = "&Открыть";
             // 
-            // toolStripMenuItem_ClearList
+            // сохранитьToolStripButton
             // 
-            this.toolStripMenuItem_ClearList.Name = "toolStripMenuItem_ClearList";
-            this.toolStripMenuItem_ClearList.Size = new System.Drawing.Size(220, 22);
-            this.toolStripMenuItem_ClearList.Text = "Очистить список";
-            this.toolStripMenuItem_ClearList.Click += new System.EventHandler(this.toolStripMenuItem_ClearList_Click);
+            this.сохранитьToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.сохранитьToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("сохранитьToolStripButton.Image")));
+            this.сохранитьToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.сохранитьToolStripButton.Name = "сохранитьToolStripButton";
+            this.сохранитьToolStripButton.Size = new System.Drawing.Size(23, 22);
+            this.сохранитьToolStripButton.Text = "&Сохранить";
+            this.сохранитьToolStripButton.Click += new System.EventHandler(this.toolStripMenuItem_Seve_Click);
+            // 
+            // справкаToolStripButton
+            // 
+            this.справкаToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.справкаToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("справкаToolStripButton.Image")));
+            this.справкаToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.справкаToolStripButton.Name = "справкаToolStripButton";
+            this.справкаToolStripButton.Size = new System.Drawing.Size(23, 22);
+            this.справкаToolStripButton.Text = "О программе";
+            // 
+            // копироватьToolStripButton
+            // 
+            this.копироватьToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.копироватьToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("копироватьToolStripButton.Image")));
+            this.копироватьToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.копироватьToolStripButton.Name = "копироватьToolStripButton";
+            this.копироватьToolStripButton.Size = new System.Drawing.Size(23, 22);
+            this.копироватьToolStripButton.Text = "Экспорт";
             // 
             // test
             // 
@@ -243,10 +270,12 @@
         private System.Windows.Forms.Button button_send_knock;
         private System.Windows.Forms.TextBox textBox_ip;
         private System.Windows.Forms.ToolStrip toolStrip1;
-        private System.Windows.Forms.ToolStripDropDownButton toolStripDropDownButton1;
-        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem_Seve;
-        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem_DelItem;
-        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem_ClearList;
+        private System.Windows.Forms.ToolStripMenuItem batt_delitem;
+        private System.Windows.Forms.ToolStripButton сохранитьToolStripButton;
+        private System.Windows.Forms.ToolStripButton создатьToolStripButton;
+        private System.Windows.Forms.ToolStripButton открытьToolStripButton;
+        private System.Windows.Forms.ToolStripButton справкаToolStripButton;
+        private System.Windows.Forms.ToolStripButton копироватьToolStripButton;
     }
 }
 
