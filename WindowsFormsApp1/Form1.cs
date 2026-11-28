@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace knockSharp
 {
-    public partial class test : Form
+    public partial class knock : Form
     {
-        public test()
+        public knock()
         {           
             InitializeComponent();
         }
