@@ -1,12 +1,14 @@
 ﻿using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
+using System.Drawing.Imaging;
+using System.IO;
 using System.Net.Sockets;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using System.IO;
 
 namespace knockSharp
 {
@@ -22,9 +24,15 @@ namespace knockSharp
             listView1.FullRowSelect = true; //выделение всей строки при нажатии на нее
             listView1.MultiSelect   = false; //запрет на выделения нескольких строк
 
+            load_table();
+        }
+
+        private void load_table()
+        {
             var listAddr = readDB();
 
-            if (listAddr.Count != 0) { 
+            if (listAddr.Count != 0)
+            {
                 for (var i = 0; i < listAddr.Count; i++)
                 {
                     var row = listAddr[i];
@@ -40,6 +48,7 @@ namespace knockSharp
                 }
             }
         }
+
 
         List<(int, string, string, string)> readDB()
         {
@@ -249,14 +258,12 @@ namespace knockSharp
             using (var conn = new SqliteConnection(connStr))
             {
                 //Подключаемся к базе
-                //При отсуствии файла базы - файл создатся, а если база уже с таблице, то не будет ее создавать
                 conn.Open();
                 
                 //Читаем содержимое базы
                 var selectCmd = conn.CreateCommand();
                 selectCmd.CommandText = "SELECT * FROM Address";
 
-                //var list = new List<(int, string, string, string)>();
                 var list = new List<object>();
                 using (var reader = selectCmd.ExecuteReader())
                 {
@@ -280,6 +287,59 @@ namespace knockSharp
                 string json = JsonSerializer.Serialize(list, options);
                 File.WriteAllText("address_export.json", json);
 
+            }
+        }
+
+        private void import() 
+        {
+            if (!availableDB())
+            {
+                return;
+            }
+            string path = "";
+            using (var dialog = new OpenFileDialog())
+            {
+                dialog.Title = "Выберите JSON-файл для импорта";
+                dialog.Filter = "JSON файлы (*.json)|*.json|Все файлы (*.*)|*.*";
+                dialog.DefaultExt = "json";
+
+                // Если пользователь выбрал файл и нажал "Открыть"
+                if (dialog.ShowDialog() == DialogResult.OK)
+                {
+                    path = dialog.FileName; // Полный путь, например: C:\Users\User\Desktop\data.json
+                }
+            }
+            string json = File.ReadAllText(path);
+            JsonArray rows = JsonNode.Parse(json)?.AsArray();
+
+            if (rows != null)
+            {
+                string connStr = "Data Source=app.db";
+                using (var conn = new SqliteConnection(connStr))
+                {
+                    conn.Open();
+                    var delCmd = conn.CreateCommand();
+                    delCmd.CommandText = "DELETE FROM Address";
+                    delCmd.ExecuteNonQuery();
+                    var insertCmd = conn.CreateCommand();
+                    
+                    foreach (var row in rows)
+                    {
+                        string ip = row?["Ip"]?.ToString() ?? "";
+                        string port = row?["Port"]?.ToString() ?? "";
+                        string descript = row?["Descript"]?.ToString() ?? " ";
+
+                        // Здесь выполняете INSERT с параметрами ip, port, descript
+                        insertCmd.CommandText = @"INSERT INTO Address (Ip, Port,Descript)
+                                                    VALUES ($ip,$port,$descript);";
+                        insertCmd.Parameters.AddWithValue("$ip", ip);
+                        insertCmd.Parameters.AddWithValue("$port", port);
+                        insertCmd.Parameters.AddWithValue("$descript", descript);
+                        insertCmd.ExecuteNonQuery();
+                        insertCmd.Parameters.Clear();
+                    }
+                }
+                load_table();
             }
         }
 
@@ -336,6 +396,11 @@ namespace knockSharp
         private void ToolStripButton_export_Click(object sender, EventArgs e)
         {
             export();
+        }
+
+        private void ToolStripButton_inport_Click(object sender, EventArgs e)
+        {
+            import();
         }
     }
  }
