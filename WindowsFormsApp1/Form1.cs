@@ -136,9 +136,22 @@ namespace knockSharp
                     return false;
                 }
             }
-            if (textBox_ports.Text == "") { // если поле Порт пустое
-                MessageBox.Show("Поле 'Порт' пустое", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+            if (textBox_ports.Text == "" || textBox_ports.Text.Contains(" ")) { // если поле Порт пустое
+                MessageBox.Show("Ошибка в поле 'Порт'", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                 return false;
+            }
+            else
+            {
+                string[] ports = textBox_ports.Text.Split(',', '.');
+                foreach (string port in ports)
+                {
+                    if (!int.TryParse(port, out int number) || number > 65535) 
+                    {
+                        MessageBox.Show("Ошибка в поле 'Порт'", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+                        return false;
+                    }
+                    
+                }
             }
             return true;
         }
@@ -156,12 +169,10 @@ namespace knockSharp
 
         private bool knocking()// простукивание протов
         {
-            String ip = textBox_ip.Text.Replace(" ", "");
-            String ports = textBox_ports.Text;
+            string ip = textBox_ip.Text.Replace(" ", "");
+            string[] ports = textBox_ports.Text.Split(',', '.');
 
-            var port = ports.Split(',', '.');
-
-            foreach (var item in port)
+            foreach (var item in ports)
             {
                 using (var client = new TcpClient())
                 {
@@ -324,7 +335,6 @@ namespace knockSharp
                 listView1.Items.Clear();
             }
 
-
             string json = File.ReadAllText(path);
             JsonArray rows = JsonNode.Parse(json)?.AsArray();
 
@@ -337,8 +347,6 @@ namespace knockSharp
                     string descript = row?["Descript"]?.ToString() ?? " ";
                     List<string> list= new List<string>() {ip,port,descript};
                     add_list_addr(list);
-
-
                 }
             }
         }
