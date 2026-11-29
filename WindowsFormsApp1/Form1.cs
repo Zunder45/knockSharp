@@ -1,12 +1,12 @@
 ﻿using Microsoft.Data.Sqlite;
-using SQLitePCL;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
 using System.Net.Sockets;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
+using System.IO;
 
 namespace knockSharp
 {
@@ -17,10 +17,8 @@ namespace knockSharp
             InitializeComponent();
         }
 
-
         private void test_Load(object sender, EventArgs e)
         {
-
             listView1.FullRowSelect = true; //выделение всей строки при нажатии на нее
             listView1.MultiSelect   = false; //запрет на выделения нескольких строк
 
@@ -105,12 +103,6 @@ namespace knockSharp
                 return true;
         }
 
-        public struct Data_addr {
-           public String ip;
-           public String ports;
-           public String deskript;
-        }
-
         private void clear_imput_forms() //очитска полей ввода 
         {
             textBox_ip.Text         = "";
@@ -141,13 +133,13 @@ namespace knockSharp
             }
             return true;
         }
-        private void add_list_addr(Data_addr data) // Добавление запсей в таблицу
+        private void add_list_addr(List<string> data) // Добавление запсей в таблицу
         {
             listView1.BeginUpdate(); // Блокирует перерисовку
             
-            ListViewItem item = new ListViewItem(data.ip);
-            item.SubItems.Add(data.ports);
-            item.SubItems.Add(data.deskript);
+            ListViewItem item = new ListViewItem(data[0]);
+            item.SubItems.Add(data[1]);
+            item.SubItems.Add(data[2]);
             listView1.Items.Add(item);
 
             listView1.EndUpdate(); // Восстанавливает перерисовку
@@ -155,7 +147,6 @@ namespace knockSharp
 
         private bool knocking()// простукивание протов
         {
-            
             String ip = textBox_ip.Text.Replace(" ", "");
             String ports = textBox_ports.Text;
 
@@ -189,7 +180,6 @@ namespace knockSharp
                 dataList.Add(cellMass);
             }
 
-
             if (writeBD(dataList))
             {
                 MessageBox.Show("Готово", "Сохранение", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
@@ -208,10 +198,7 @@ namespace knockSharp
         {
             if (chek_complet_imput_form())// проверка валедации полей
             {
-                Data_addr data  = new Data_addr();
-                data.ip         = textBox_ip.Text;
-                data.ports      = textBox_ports.Text;
-                data.deskript   = textBox_deskript.Text;
+                List<string> data = new List<string>() {textBox_ip.Text, textBox_ports.Text, textBox_deskript.Text };
 
                 add_list_addr(data);
 
@@ -231,6 +218,68 @@ namespace knockSharp
                         MessageBoxDefaultButton.Button1,
                         MessageBoxOptions.DefaultDesktopOnly); 
                 }
+            }
+        }
+
+        private bool availableDB() 
+        {
+            using (var connection = new SqliteConnection("Data Source=app.db"))
+            {
+                connection.Open();
+                var command = connection.CreateCommand();
+                command.CommandText = @"
+                        SELECT count(*) 
+                        FROM sqlite_master 
+                        WHERE type = 'table' AND name = $name;";
+                command.Parameters.AddWithValue("$name", "Address");
+
+                // ExecuteScalar возвращает первый столбец первой строки (количество найденных таблиц)
+                long count = (long)command.ExecuteScalar();
+                return count > 0;
+            }
+        }
+
+        private void export()
+        {
+            if (!availableDB()) 
+            {
+                return;
+            }
+            string connStr = "Data Source=app.db";
+            using (var conn = new SqliteConnection(connStr))
+            {
+                //Подключаемся к базе
+                //При отсуствии файла базы - файл создатся, а если база уже с таблице, то не будет ее создавать
+                conn.Open();
+                
+                //Читаем содержимое базы
+                var selectCmd = conn.CreateCommand();
+                selectCmd.CommandText = "SELECT * FROM Address";
+
+                //var list = new List<(int, string, string, string)>();
+                var list = new List<object>();
+                using (var reader = selectCmd.ExecuteReader())
+                {
+
+                    while (reader.Read())
+                    {
+                        list.Add(new
+                        {
+                            //Id = reader.GetInt32(0),
+                            Ip = reader.GetString(1),
+                            Port = reader.GetString(2),
+                            Descript = reader.GetString(3)
+                        });
+                    }
+                }
+                var options = new JsonSerializerOptions
+                {
+                    WriteIndented = true, // Переносы строк и отступы (чтобы файл легко читался)
+                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping // Чтобы русские буквы не превращались в \u0410
+                };
+                string json = JsonSerializer.Serialize(list, options);
+                File.WriteAllText("address_export.json", json);
+
             }
         }
 
@@ -263,7 +312,7 @@ namespace knockSharp
                 return;
 
             DialogResult result = MessageBox.Show(
-                "Вы действительно хотите очистить весь список? Это действие нельзя отменить.",
+                "Вы действительно хотите очистить весь список?",
                 "Подтверждение очистки",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Warning,
@@ -282,6 +331,11 @@ namespace knockSharp
             {
                 listView1.Items.Remove(listView1.SelectedItems[0]);
             }
+        }
+
+        private void ToolStripButton_export_Click(object sender, EventArgs e)
+        {
+            export();
         }
     }
  }
