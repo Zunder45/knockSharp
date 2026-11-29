@@ -308,6 +308,7 @@ namespace knockSharp
                 {
                     path = dialog.FileName; // Полный путь, например: C:\Users\User\Desktop\data.json
                 }
+                else return;
             }
 
             DialogResult result = MessageBox.Show(
