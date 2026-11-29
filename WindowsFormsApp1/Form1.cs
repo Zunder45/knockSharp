@@ -309,37 +309,36 @@ namespace knockSharp
                     path = dialog.FileName; // Полный путь, например: C:\Users\User\Desktop\data.json
                 }
             }
+
+            DialogResult result = MessageBox.Show(
+                "Перезаписать текущий список адресов?",
+                "Импорт списка",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2 // По умолчанию выделена кнопка «Нет» для защиты от случайного нажатия Enter
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                listView1.Items.Clear();
+            }
+
+
             string json = File.ReadAllText(path);
             JsonArray rows = JsonNode.Parse(json)?.AsArray();
 
             if (rows != null)
             {
-                string connStr = "Data Source=app.db";
-                using (var conn = new SqliteConnection(connStr))
+                foreach (var row in rows)
                 {
-                    conn.Open();
-                    var delCmd = conn.CreateCommand();
-                    delCmd.CommandText = "DELETE FROM Address";
-                    delCmd.ExecuteNonQuery();
-                    var insertCmd = conn.CreateCommand();
-                    
-                    foreach (var row in rows)
-                    {
-                        string ip = row?["Ip"]?.ToString() ?? "";
-                        string port = row?["Port"]?.ToString() ?? "";
-                        string descript = row?["Descript"]?.ToString() ?? " ";
+                    string ip = row?["Ip"]?.ToString() ?? "";
+                    string port = row?["Port"]?.ToString() ?? "";
+                    string descript = row?["Descript"]?.ToString() ?? " ";
+                    List<string> list= new List<string>() {ip,port,descript};
+                    add_list_addr(list);
 
-                        // Здесь выполняете INSERT с параметрами ip, port, descript
-                        insertCmd.CommandText = @"INSERT INTO Address (Ip, Port,Descript)
-                                                    VALUES ($ip,$port,$descript);";
-                        insertCmd.Parameters.AddWithValue("$ip", ip);
-                        insertCmd.Parameters.AddWithValue("$port", port);
-                        insertCmd.Parameters.AddWithValue("$descript", descript);
-                        insertCmd.ExecuteNonQuery();
-                        insertCmd.Parameters.Clear();
-                    }
+
                 }
-                load_table();
             }
         }
 
