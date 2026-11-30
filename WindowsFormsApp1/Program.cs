@@ -16,7 +16,7 @@ namespace knockSharp
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new knock());
+            Application.Run(new FormMain());
         }
     }
 }

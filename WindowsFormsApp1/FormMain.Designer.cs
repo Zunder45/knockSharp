@@ -1,6 +1,6 @@
 ﻿namespace knockSharp
 {
-    partial class knock
+    partial class FormMain
     {
         /// <summary>
         /// Обязательная переменная конструктора.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(knock));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain));
             this.button_add = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.listView1 = new System.Windows.Forms.ListView();
@@ -48,7 +48,7 @@
             this.ToolStripButton_export = new System.Windows.Forms.ToolStripButton();
             this.открытьToolStripButton = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-            this.справкаToolStripButton = new System.Windows.Forms.ToolStripButton();
+            this.ToolStripButton_about = new System.Windows.Forms.ToolStripButton();
             this.toolStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -166,7 +166,7 @@
             this.ToolStripButton_export,
             this.открытьToolStripButton,
             this.toolStripSeparator1,
-            this.справкаToolStripButton});
+            this.ToolStripButton_about});
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
             this.toolStrip1.Size = new System.Drawing.Size(329, 25);
@@ -225,16 +225,17 @@
             this.toolStripSeparator1.Name = "toolStripSeparator1";
             this.toolStripSeparator1.Size = new System.Drawing.Size(6, 25);
             // 
-            // справкаToolStripButton
+            // ToolStripButton_about
             // 
-            this.справкаToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.справкаToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("справкаToolStripButton.Image")));
-            this.справкаToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.справкаToolStripButton.Name = "справкаToolStripButton";
-            this.справкаToolStripButton.Size = new System.Drawing.Size(23, 22);
-            this.справкаToolStripButton.Text = "О программе";
+            this.ToolStripButton_about.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.ToolStripButton_about.Image = ((System.Drawing.Image)(resources.GetObject("ToolStripButton_about.Image")));
+            this.ToolStripButton_about.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.ToolStripButton_about.Name = "ToolStripButton_about";
+            this.ToolStripButton_about.Size = new System.Drawing.Size(23, 22);
+            this.ToolStripButton_about.Text = "О программе";
+            this.ToolStripButton_about.Click += new System.EventHandler(this.ToolStripButton_about_Click);
             // 
-            // knock
+            // FormMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -253,11 +254,11 @@
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.MaximumSize = new System.Drawing.Size(345, 380);
+            this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(345, 380);
-            this.Name = "knock";
+            this.Name = "FormMain";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "knock#";
-            this.TopMost = true;
             this.Load += new System.EventHandler(this.test_Load);
             this.toolStrip1.ResumeLayout(false);
             this.toolStrip1.PerformLayout();
@@ -284,7 +285,7 @@
         private System.Windows.Forms.ToolStripButton сохранитьToolStripButton;
         private System.Windows.Forms.ToolStripButton создатьToolStripButton;
         private System.Windows.Forms.ToolStripButton открытьToolStripButton;
-        private System.Windows.Forms.ToolStripButton справкаToolStripButton;
+        private System.Windows.Forms.ToolStripButton ToolStripButton_about;
         private System.Windows.Forms.ToolStripButton ToolStripButton_export;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
     }
