@@ -417,6 +417,23 @@ namespace knockSharp
             FormAbout formOpen = new FormAbout(this);
             formOpen.Show();
         }
+
+        private void listView1_DoubleClick(object sender, EventArgs e)
+        {
+            if (listView1.Items.Count == 0)
+                return;
+            var item = listView1.SelectedItems[0];
+            
+            if (knocking())
+            {
+                MessageBox.Show("Готово", "Отправка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information,
+                    MessageBoxDefaultButton.Button1,
+                    MessageBoxOptions.DefaultDesktopOnly);
+            }
+            
+        }
     }
 }
 
