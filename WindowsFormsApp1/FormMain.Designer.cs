@@ -32,9 +32,9 @@
             this.button_add = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.listView1 = new System.Windows.Forms.ListView();
-            this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.IP = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.Port = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.Dec = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.textBox_ports = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.textBox_deskript = new System.Windows.Forms.TextBox();
@@ -49,14 +49,16 @@
             this.открытьToolStripButton = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.ToolStripButton_about = new System.Windows.Forms.ToolStripButton();
+            this.checkBox1 = new System.Windows.Forms.CheckBox();
+            this.UDP = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.toolStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // button_add
             // 
-            this.button_add.Location = new System.Drawing.Point(176, 209);
+            this.button_add.Location = new System.Drawing.Point(233, 209);
             this.button_add.Name = "button_add";
-            this.button_add.Size = new System.Drawing.Size(141, 23);
+            this.button_add.Size = new System.Drawing.Size(84, 23);
             this.button_add.TabIndex = 4;
             this.button_add.Text = "Добавить";
             this.button_add.UseVisualStyleBackColor = true;
@@ -76,9 +78,10 @@
             this.listView1.BackgroundImageTiled = true;
             this.listView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.listView1.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.columnHeader1,
-            this.columnHeader2,
-            this.columnHeader3});
+            this.IP,
+            this.Port,
+            this.UDP,
+            this.Dec});
             this.listView1.HideSelection = false;
             this.listView1.Location = new System.Drawing.Point(0, 28);
             this.listView1.MultiSelect = false;
@@ -91,20 +94,20 @@
             this.listView1.DoubleClick += new System.EventHandler(this.listView1_DoubleClick);
             this.listView1.KeyDown += new System.Windows.Forms.KeyEventHandler(this.KeyDown_del);
             // 
-            // columnHeader1
+            // IP
             // 
-            this.columnHeader1.Text = "IP";
-            this.columnHeader1.Width = 92;
+            this.IP.Text = "IP";
+            this.IP.Width = 92;
             // 
-            // columnHeader2
+            // Port
             // 
-            this.columnHeader2.Text = "Порт";
-            this.columnHeader2.Width = 75;
+            this.Port.Text = "Порт";
+            this.Port.Width = 75;
             // 
-            // columnHeader3
+            // Dec
             // 
-            this.columnHeader3.Text = "Описание";
-            this.columnHeader3.Width = 103;
+            this.Dec.Text = "Описание";
+            this.Dec.Width = 103;
             // 
             // textBox_ports
             // 
@@ -238,12 +241,27 @@
             this.ToolStripButton_about.Text = "О программе";
             this.ToolStripButton_about.Click += new System.EventHandler(this.ToolStripButton_about_Click);
             // 
+            // checkBox1
+            // 
+            this.checkBox1.AutoSize = true;
+            this.checkBox1.Location = new System.Drawing.Point(178, 213);
+            this.checkBox1.Name = "checkBox1";
+            this.checkBox1.Size = new System.Drawing.Size(49, 17);
+            this.checkBox1.TabIndex = 16;
+            this.checkBox1.Text = "UDP";
+            this.checkBox1.UseVisualStyleBackColor = true;
+            // 
+            // UDP
+            // 
+            this.UDP.Text = "UDP";
+            // 
             // FormMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.ClientSize = new System.Drawing.Size(329, 341);
+            this.Controls.Add(this.checkBox1);
             this.Controls.Add(this.toolStrip1);
             this.Controls.Add(this.textBox_ip);
             this.Controls.Add(this.button_send_knock);
@@ -274,11 +292,11 @@
         private System.Windows.Forms.Button button_add;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ListView listView1;
-        private System.Windows.Forms.ColumnHeader columnHeader1;
-        private System.Windows.Forms.ColumnHeader columnHeader2;
+        private System.Windows.Forms.ColumnHeader IP;
+        private System.Windows.Forms.ColumnHeader Port;
         private System.Windows.Forms.TextBox textBox_ports;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.ColumnHeader columnHeader3;
+        private System.Windows.Forms.ColumnHeader Dec;
         private System.Windows.Forms.TextBox textBox_deskript;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Button button_send_knock;
@@ -291,6 +309,8 @@
         private System.Windows.Forms.ToolStripButton ToolStripButton_about;
         private System.Windows.Forms.ToolStripButton ToolStripButton_export;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        private System.Windows.Forms.CheckBox checkBox1;
+        private System.Windows.Forms.ColumnHeader UDP;
     }
 }
 

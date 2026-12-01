@@ -7,8 +7,6 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace knockSharp
@@ -43,6 +41,7 @@ namespace knockSharp
                     ListViewItem listView = new ListViewItem(row.Item2);
                     listView.SubItems.Add(row.Item3);
                     listView.SubItems.Add(row.Item4);
+                    listView.SubItems.Add(row.Item5);
                     listView1.Items.Add(listView);
 
                     listView1.EndUpdate();
@@ -51,7 +50,7 @@ namespace knockSharp
         }
 
 
-        List<(int, string, string, string)> readDB()
+        List<(int, string, string, string, string)> readDB()
         {
             string connStr = "Data Source=app.db";
             using (var conn = new SqliteConnection(connStr))
@@ -65,6 +64,7 @@ namespace knockSharp
                     Id INTEGER PRIMARY KEY,
                     Ip TEXT NOT NULL,
                     Port TEXT NOT NULL,
+                    UDP TEXT,
                     Descript TEXT);
                     ";
                 createCmd.ExecuteNonQuery();
@@ -73,12 +73,12 @@ namespace knockSharp
                 var selectCmd = conn.CreateCommand();
                 selectCmd.CommandText = "SELECT * FROM Address";
 
-                var list = new List<(int, string, string, string)>();
+                var list = new List<(int, string, string, string, string)>();
                 using (var reader = selectCmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        list.Add((reader.GetInt32(0), reader.GetString(1), reader.GetString(2), reader.IsDBNull(3) ? "" : reader.GetString(3)));
+                        list.Add((reader.GetInt32(0), reader.GetString(1), reader.GetString(2), reader.GetString(3), reader.IsDBNull(4) ? " " : reader.GetString(4)));
                     }
                 }
                 return list;
@@ -101,11 +101,12 @@ namespace knockSharp
                 var insertCmd = conn.CreateCommand();
                 for (var i = 0; i < listAddr.Count; i++)
                 {
-                    insertCmd.CommandText = @"INSERT INTO Address (Ip, Port,Descript)
-                                                VALUES ($ip,$port,$descript);";
+                    insertCmd.CommandText = @"INSERT INTO Address (Ip, Port, Udp, Descript)
+                                                VALUES ($ip,$port,$udp,$descript);";
                     insertCmd.Parameters.AddWithValue("$ip", listAddr[i][0]);
                     insertCmd.Parameters.AddWithValue("$port", listAddr[i][1]);
-                    insertCmd.Parameters.AddWithValue("$descript", listAddr[i][2]);
+                    insertCmd.Parameters.AddWithValue("$udp", listAddr[i][2]);
+                    insertCmd.Parameters.AddWithValue("$descript", listAddr[i][3]);
                     insertCmd.ExecuteNonQuery();
                     insertCmd.Parameters.Clear();
                 }
@@ -118,6 +119,7 @@ namespace knockSharp
             textBox_ip.Text = "";
             textBox_ports.Text = "";
             textBox_deskript.Text = "";
+            checkBox1.Checked = false;
         }
 
         private bool chek_complet_imput_form() // проверка корректных данных в полях ввода
@@ -161,9 +163,10 @@ namespace knockSharp
         {
             listView1.BeginUpdate(); // Блокирует перерисовку
 
-            ListViewItem item = new ListViewItem(data[0]);
-            item.SubItems.Add(data[1]);
-            item.SubItems.Add(data[2]);
+            ListViewItem item = new ListViewItem(data[0]); // ip
+            item.SubItems.Add(data[1]);                    // port
+            item.SubItems.Add(data[2]);                     //udp
+            item.SubItems.Add(data[3]);                     //dec
             listView1.Items.Add(item);
 
             listView1.EndUpdate(); // Восстанавливает перерисовку
@@ -189,7 +192,7 @@ namespace knockSharp
             List<String[]> dataList = new List<String[]>();
             for (var i = 0; i < listView1.Items.Count; i++)
             {
-                String[] cellMass = new String[3];
+                String[] cellMass = new String[4];
                 for (var j = 0; j < listView1.Items[i].SubItems.Count; j++)
                 {
                     cell = listView1.Items[i].SubItems[j].Text;
@@ -217,7 +220,7 @@ namespace knockSharp
         {
             if (chek_complet_imput_form())// проверка валедации полей
             {
-                List<string> data = new List<string>() { textBox_ip.Text, textBox_ports.Text, textBox_deskript.Text };
+                List<string> data = new List<string>() { textBox_ip.Text, textBox_ports.Text, checkBox1.Checked.ToString(), textBox_deskript.Text};
 
                 add_list_addr(data);
 
@@ -359,7 +362,8 @@ namespace knockSharp
             var list = listView1.FocusedItem.SubItems;
             textBox_ip.Text = list[0].Text;
             textBox_ports.Text = list[1].Text;
-            textBox_deskript.Text = list[2].Text;
+            checkBox1.Checked = bool.TryParse(list[2].Text, out bool isChecked);
+            textBox_deskript.Text = list[3].Text;
 
         }
         private void toolStripMenuItem_Seve_Click(object sender, EventArgs e)
