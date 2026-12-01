@@ -1,7 +1,6 @@
 ﻿using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Net.Sockets;
 using System.Text.Encodings.Web;
@@ -168,10 +167,10 @@ namespace knockSharp
             listView1.EndUpdate(); // Восстанавливает перерисовку
         }
 
-        private bool knocking()// простукивание протов
+        private bool knocking(string ip, string[] ports)// простукивание протов
         {
-            string ip = textBox_ip.Text.Replace(" ", "");
-            string[] ports = textBox_ports.Text.Split(',', '.');
+            //string ip = textBox_ip.Text.Replace(" ", "");
+            //string[] ports = textBox_ports.Text.Split(',', '.');
 
             foreach (var item in ports)
             {
@@ -231,7 +230,7 @@ namespace knockSharp
         {
             if (chek_complet_imput_form())
             {
-                if (knocking())
+                if (knocking(textBox_ip.Text.Replace(" ", ""), textBox_ports.Text.Split(',', '.')))
                 {
                     MessageBox.Show("Готово", "Отправка",
                         MessageBoxButtons.OK,
@@ -423,8 +422,15 @@ namespace knockSharp
             if (listView1.Items.Count == 0)
                 return;
             var item = listView1.SelectedItems[0];
-            
-            if (knocking())
+
+            if (listView1.SelectedItems.Count == 0)
+                return;
+
+            var list        = listView1.FocusedItem.SubItems;
+            string ip       = list[0].Text;
+            string[] ports  = list[1].Text.Split(',', '.');
+
+            if (knocking(ip, ports))
             {
                 MessageBox.Show("Готово", "Отправка",
                     MessageBoxButtons.OK,

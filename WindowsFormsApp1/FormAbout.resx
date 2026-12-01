@@ -121,7 +121,7 @@
   <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAJgAAACWCAYAAAAiyEFRAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAAE15JREFUeF7tXQmQFcUZbg0KKuJVGBIlJqXxiFFxkV3QXfAgBEzKi6CCBg88EK8Y
+        vwAADr8BOAVTJAAAE15JREFUeF7tXQmQFcUZbg0KKuJVGBIlJqXxiFFxkV3QXfAgBEzKi6CCBg88EK8Y
         ioRrOVZAjNF4BSPRWGVKy2iMGg0qXpHESvDAaMp4RYGIeB+JB6f98v1v/wezvf+b6en3pmcf21/VVyPW
         9t//9P+9/v+Z6elRnQ3TlP7FdFUopCXafTRB6W3ZjFdMV/qgaarwseRXMvWv2ExA1jhf6a4Y8CflQMQT
         AnuOzXgH+h4j+WTDZqWPZTMBWQMDvj0Ett4Mgh31rWzGO9D3PNknG+o6NhOQNVqU3lcOQjIxizSzGa+4
@@ -206,104 +206,6 @@
         aS08m/GK1pW3RbHQiyafGL6JxN/S4sIV4I/YTIBPpPwaR4fYx5SFJvknMey9GhCQDZT6P4TF3o5SeD/w
         AAAAAElFTkSuQmCC
 </value>
-  </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="pictureBox1.InitialImage" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
-  </data>
-  <data name="pictureBox1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>12, 12</value>
-  </data>
-  <data name="pictureBox1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>89, 94</value>
-  </data>
-  <data name="pictureBox1.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
-    <value>Zoom</value>
-  </data>
-  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="pictureBox1.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;pictureBox1.Name" xml:space="preserve">
-    <value>pictureBox1</value>
-  </data>
-  <data name="&gt;&gt;pictureBox1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;pictureBox1.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;pictureBox1.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="label_name.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="label_name.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Tahoma, 16pt, style=Bold, Italic</value>
-  </data>
-  <data name="label_name.Location" type="System.Drawing.Point, System.Drawing">
-    <value>107, 12</value>
-  </data>
-  <data name="label_name.Size" type="System.Drawing.Size, System.Drawing">
-    <value>145, 27</value>
-  </data>
-  <data name="label_name.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
-  <data name="label_name.Text" xml:space="preserve">
-    <value>KnockSharp</value>
-  </data>
-  <data name="&gt;&gt;label_name.Name" xml:space="preserve">
-    <value>label_name</value>
-  </data>
-  <data name="&gt;&gt;label_name.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label_name.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;label_name.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="linkLabel_github.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="linkLabel_github.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 10pt</value>
-  </data>
-  <data name="linkLabel_github.Location" type="System.Drawing.Point, System.Drawing">
-    <value>12, 156</value>
-  </data>
-  <data name="linkLabel_github.Size" type="System.Drawing.Size, System.Drawing">
-    <value>265, 17</value>
-  </data>
-  <data name="linkLabel_github.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
-  </data>
-  <data name="linkLabel_github.Text" xml:space="preserve">
-    <value>https://github.com/Zunder45/knockSharp</value>
-  </data>
-  <data name="&gt;&gt;linkLabel_github.Name" xml:space="preserve">
-    <value>linkLabel_github</value>
-  </data>
-  <data name="&gt;&gt;linkLabel_github.Type" xml:space="preserve">
-    <value>System.Windows.Forms.LinkLabel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;linkLabel_github.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;linkLabel_github.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
-    <value>6, 13</value>
-  </data>
-  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>329, 178</value>
   </data>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -1880,17 +1782,5 @@
         /wD/////////4AAf////gAB/////AP/////////gAB////+AAH////8A//////////AAD////4AAf///
         /wA=
 </value>
-  </data>
-  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
-    <value>CenterScreen</value>
-  </data>
-  <data name="$this.Text" xml:space="preserve">
-    <value>О программе</value>
-  </data>
-  <data name="&gt;&gt;$this.Name" xml:space="preserve">
-    <value>FormAbout</value>
-  </data>
-  <data name="&gt;&gt;$this.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
 </root>

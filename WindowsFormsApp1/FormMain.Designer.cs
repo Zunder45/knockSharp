@@ -196,8 +196,10 @@
             // 
             // batt_delitem
             // 
+            this.batt_delitem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.batt_delitem.Image = ((System.Drawing.Image)(resources.GetObject("batt_delitem.Image")));
             this.batt_delitem.Name = "batt_delitem";
-            this.batt_delitem.Size = new System.Drawing.Size(97, 25);
+            this.batt_delitem.Size = new System.Drawing.Size(28, 25);
             this.batt_delitem.Text = "Удалить адрес";
             this.batt_delitem.Click += new System.EventHandler(this.toolStripMenuItem_DelItem_Click);
             // 
