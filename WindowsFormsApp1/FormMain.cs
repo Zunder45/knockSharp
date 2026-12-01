@@ -179,7 +179,6 @@ namespace knockSharp
                 using (var client = new UdpClient())
                 {
                     byte[] data = new byte[] { 1 }; // Любой 1 байт полезной нагрузки
-                    //client.Connect(ip, Int32.Parse(item));
                     client.Send(data, data.Length, ip, int.Parse(item));
                     client.Close();
                 }
@@ -314,9 +313,10 @@ namespace knockSharp
                         list.Add(new
                         {
                             //Id = reader.GetInt32(0),
-                            Ip = reader.GetString(1),
-                            Port = reader.GetString(2),
-                            Descript = reader.GetString(3)
+                            Ip      = reader.GetString(1),
+                            Port    = reader.GetString(2),
+                            Udp     = reader.GetString(3),
+                            Descript = reader.GetString(4)
                         });
                     }
                 }
@@ -373,8 +373,9 @@ namespace knockSharp
                 {
                     string ip = row?["Ip"]?.ToString() ?? "";
                     string port = row?["Port"]?.ToString() ?? "";
+                    string udp = row?["Udp"]?.ToString() ?? "";
                     string descript = row?["Descript"]?.ToString() ?? "";
-                    List<string> list = new List<string>() { ip, port, descript };
+                    List<string> list = new List<string>() { ip, port,udp, descript };
                     add_list_addr(list);
                 }
             }
