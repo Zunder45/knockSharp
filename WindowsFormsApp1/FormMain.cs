@@ -166,21 +166,49 @@ namespace knockSharp
             ListViewItem item = new ListViewItem(data[0]); // ip
             item.SubItems.Add(data[1]);                    // port
             item.SubItems.Add(data[2]);                     //udp
-            item.SubItems.Add(data[3]);                     //dec
+            item.SubItems.Add(data[3]);                     //des
             listView1.Items.Add(item);
 
             listView1.EndUpdate(); // Восстанавливает перерисовку
         }
 
-        private bool knocking(string ip, string[] ports)// простукивание протов
+        private bool knockUDP (string ip, string[] ports)
+        {
+            foreach (var item in ports)
+            {
+                using (var client = new UdpClient())
+                {
+                    byte[] data = new byte[] { 1 }; // Любой 1 байт полезной нагрузки
+                    //client.Connect(ip, Int32.Parse(item));
+                    client.Send(data, data.Length, ip, int.Parse(item));
+                    client.Close();
+                }
+            }
+            return true;
+        }
+        private bool knockTCP(string ip, string[] ports)
         {
             foreach (var item in ports)
             {
                 using (var client = new TcpClient())
                 {
-                    var conn = client.ConnectAsync(ip, Int32.Parse(item));
+                    client.ConnectAsync(ip, Int32.Parse(item));
                     client.Close();
                 }
+            }
+            return true;
+        }
+
+
+        private bool knocking(string ip, string[] ports, bool udp)// простукивание протов
+        {
+            if (udp)
+            {
+                knockUDP(ip,ports);
+            }
+            else
+            {
+                knockTCP(ip,ports);
             }
             return true;
         }
@@ -232,7 +260,7 @@ namespace knockSharp
         {
             if (chek_complet_imput_form())
             {
-                if (knocking(textBox_ip.Text.Replace(" ", ""), textBox_ports.Text.Split(',', '.')))
+                if (knocking(textBox_ip.Text.Replace(" ", ""), textBox_ports.Text.Split(',', '.'), checkBox1.Checked))
                 {
                     MessageBox.Show("Готово", "Отправка",
                         MessageBoxButtons.OK,
@@ -345,7 +373,7 @@ namespace knockSharp
                 {
                     string ip = row?["Ip"]?.ToString() ?? "";
                     string port = row?["Port"]?.ToString() ?? "";
-                    string descript = row?["Descript"]?.ToString() ?? " ";
+                    string descript = row?["Descript"]?.ToString() ?? "";
                     List<string> list = new List<string>() { ip, port, descript };
                     add_list_addr(list);
                 }
@@ -362,7 +390,7 @@ namespace knockSharp
             var list = listView1.FocusedItem.SubItems;
             textBox_ip.Text = list[0].Text;
             textBox_ports.Text = list[1].Text;
-            checkBox1.Checked = bool.TryParse(list[2].Text, out bool isChecked);
+            checkBox1.Checked = bool.Parse(list[2].Text);
             textBox_deskript.Text = list[3].Text;
 
         }
@@ -431,8 +459,9 @@ namespace knockSharp
             var list        = listView1.FocusedItem.SubItems;
             string ip       = list[0].Text;
             string[] ports  = list[1].Text.Split(',', '.');
+            bool udp        = Boolean.Parse(list[2].Text);
 
-            if (knocking(ip, ports))
+            if (knocking(ip, ports, udp))
             {
                 MessageBox.Show("Готово", "Отправка",
                     MessageBoxButtons.OK,
