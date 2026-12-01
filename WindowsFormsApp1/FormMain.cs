@@ -7,6 +7,8 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace knockSharp
@@ -169,15 +171,12 @@ namespace knockSharp
 
         private bool knocking(string ip, string[] ports)// простукивание протов
         {
-            //string ip = textBox_ip.Text.Replace(" ", "");
-            //string[] ports = textBox_ports.Text.Split(',', '.');
-
             foreach (var item in ports)
             {
                 using (var client = new TcpClient())
                 {
                     var conn = client.ConnectAsync(ip, Int32.Parse(item));
-                    conn.Wait(100);
+                    client.Close();
                 }
             }
             return true;
@@ -297,7 +296,6 @@ namespace knockSharp
                 };
                 string json = JsonSerializer.Serialize(list, options);
                 File.WriteAllText("address_export.json", json);
-
             }
         }
 
@@ -438,7 +436,6 @@ namespace knockSharp
                     MessageBoxDefaultButton.Button1,
                     MessageBoxOptions.DefaultDesktopOnly);
             }
-            
         }
     }
 }
