@@ -294,39 +294,55 @@ namespace knockSharp
             {
                 return;
             }
-            string connStr = "Data Source=app.db";
-            using (var conn = new SqliteConnection(connStr))
+
+            using (SaveFileDialog saveFileDialog = new SaveFileDialog())
             {
-                //Подключаемся к базе
-                conn.Open();
+                saveFileDialog.Title = "Сохранить файл как...";
+                saveFileDialog.Filter = "Текстовые файлы (*.json)|*.json|Все файлы (*.*)|*.*";
+                saveFileDialog.DefaultExt = "json";
+                saveFileDialog.FileName = $"backup_address_{DateTime.Now:yyyy-MM-dd}";
 
-                //Читаем содержимое базы
-                var selectCmd = conn.CreateCommand();
-                selectCmd.CommandText = "SELECT * FROM Address";
-
-                var list = new List<object>();
-                using (var reader = selectCmd.ExecuteReader())
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
                 {
+                    string filePath = saveFileDialog.FileName;
 
-                    while (reader.Read())
+                    string connStr = "Data Source=app.db";
+                    using (var conn = new SqliteConnection(connStr))
                     {
-                        list.Add(new
+                        //Подключаемся к базе
+                        conn.Open();
+
+                        //Читаем содержимое базы
+                        var selectCmd = conn.CreateCommand();
+                        selectCmd.CommandText = "SELECT * FROM Address";
+
+                        var list = new List<object>();
+                        using (var reader = selectCmd.ExecuteReader())
                         {
-                            //Id = reader.GetInt32(0),
-                            Ip      = reader.GetString(1),
-                            Port    = reader.GetString(2),
-                            Udp     = reader.GetString(3),
-                            Descript = reader.GetString(4)
-                        });
-                    }
+
+                            while (reader.Read())
+                            {
+                                list.Add(new
+                                {
+                                    //Id = reader.GetInt32(0),
+                                    Ip      = reader.GetString(1),
+                                    Port    = reader.GetString(2),
+                                    Udp     = reader.GetString(3),
+                                    Descript = reader.GetString(4)
+                                });
+                            }
+                        }
+                        var options = new JsonSerializerOptions
+                        {
+                            WriteIndented = true, // Переносы строк и отступы (чтобы файл легко читался)
+                            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping // Чтобы русские буквы не превращались в \u0410
+                        };
+                        string json = JsonSerializer.Serialize(list, options);
+                        File.WriteAllText(filePath, json);
+                    
                 }
-                var options = new JsonSerializerOptions
-                {
-                    WriteIndented = true, // Переносы строк и отступы (чтобы файл легко читался)
-                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping // Чтобы русские буквы не превращались в \u0410
-                };
-                string json = JsonSerializer.Serialize(list, options);
-                File.WriteAllText("address_export.json", json);
+            }
+
             }
         }
 
