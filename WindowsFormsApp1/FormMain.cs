@@ -180,7 +180,6 @@ namespace knockSharp
                 {
                     byte[] data = new byte[] { 1 }; // Любой 1 байт полезной нагрузки
                     client.Send(data, data.Length, ip, int.Parse(item));
-                    client.Close();
                 }
             }
             return true;
@@ -191,8 +190,7 @@ namespace knockSharp
             {
                 using (var client = new TcpClient())
                 {
-                    client.ConnectAsync(ip, Int32.Parse(item));
-                    client.Close();
+                    client.ConnectAsync(ip, Int32.Parse(item)).Wait(100);
                 }
             }
             return true;
