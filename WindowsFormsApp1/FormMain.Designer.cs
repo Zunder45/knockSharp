@@ -34,6 +34,7 @@
             this.listView1 = new System.Windows.Forms.ListView();
             this.IP = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.Port = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.UDP = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.Dec = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.textBox_ports = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -50,7 +51,6 @@
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.ToolStripButton_about = new System.Windows.Forms.ToolStripButton();
             this.checkBox1 = new System.Windows.Forms.CheckBox();
-            this.UDP = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.toolStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -103,6 +103,10 @@
             // 
             this.Port.Text = "Порт";
             this.Port.Width = 75;
+            // 
+            // UDP
+            // 
+            this.UDP.Text = "UDP";
             // 
             // Dec
             // 
@@ -202,8 +206,10 @@
             this.batt_delitem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.batt_delitem.Image = ((System.Drawing.Image)(resources.GetObject("batt_delitem.Image")));
             this.batt_delitem.Name = "batt_delitem";
+            this.batt_delitem.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.batt_delitem.Size = new System.Drawing.Size(28, 25);
             this.batt_delitem.Text = "Удалить адрес";
+            this.batt_delitem.ToolTipText = "Удалить выбраный элемент";
             this.batt_delitem.Click += new System.EventHandler(this.toolStripMenuItem_DelItem_Click);
             // 
             // ToolStripButton_export
@@ -233,10 +239,12 @@
             // 
             // ToolStripButton_about
             // 
+            this.ToolStripButton_about.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
             this.ToolStripButton_about.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.ToolStripButton_about.Image = ((System.Drawing.Image)(resources.GetObject("ToolStripButton_about.Image")));
             this.ToolStripButton_about.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.ToolStripButton_about.Name = "ToolStripButton_about";
+            this.ToolStripButton_about.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.ToolStripButton_about.Size = new System.Drawing.Size(23, 22);
             this.ToolStripButton_about.Text = "О программе";
             this.ToolStripButton_about.Click += new System.EventHandler(this.ToolStripButton_about_Click);
@@ -250,10 +258,6 @@
             this.checkBox1.TabIndex = 16;
             this.checkBox1.Text = "UDP";
             this.checkBox1.UseVisualStyleBackColor = true;
-            // 
-            // UDP
-            // 
-            this.UDP.Text = "UDP";
             // 
             // FormMain
             // 
