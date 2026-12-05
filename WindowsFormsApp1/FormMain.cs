@@ -36,15 +36,9 @@ namespace knockSharp
                 {
                     var row = listAddr[i];
 
-                    listView1.BeginUpdate();
+                    List<string> data = new List<string>() { row.Item2, row.Item3, row.Item4, row.Item5};
 
-                    ListViewItem listView = new ListViewItem(row.Item2);
-                    listView.SubItems.Add(row.Item3);
-                    listView.SubItems.Add(row.Item4);
-                    listView.SubItems.Add(row.Item5);
-                    listView1.Items.Add(listView);
-
-                    listView1.EndUpdate();
+                    add_list_addr(data);
                 }
             }
         }
@@ -166,7 +160,7 @@ namespace knockSharp
             ListViewItem item = new ListViewItem(data[0]);  // ip
             item.SubItems.Add(data[1]);                     // port
             item.SubItems.Add(data[2]);                     //udp
-            item.SubItems.Add(data[3]);                     //deс
+            item.SubItems.Add(data[3]);                     //des
             listView1.Items.Add(item);
 
             listView1.EndUpdate(); // Восстанавливает перерисовку
