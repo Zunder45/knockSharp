@@ -36,7 +36,7 @@ namespace knockSharp
                 {
                     var row = listAddr[i];
 
-                    List<string> data = new List<string>() { row.Item2, row.Item3, row.Item4, row.Item5};
+                    List<string> data = new List<string>() {row.Item2, row.Item3, row.Item4, row.Item5};
 
                     add_list_addr(data);
                 }
@@ -482,6 +482,45 @@ namespace knockSharp
                     MessageBoxOptions.DefaultDesktopOnly);
             }
         }
+        private void ShowDialigError()
+        {
+            DialogResult result = MessageBox.Show(
+                "Выйти без сохранения?",
+                "Сохранить?",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2 // По умолчанию выделена кнопка «Нет» для защиты от случайного нажатия Enter
+            );
+
+            if (result == DialogResult.No)
+            {
+                save_list();
+            }
+        }
+        private void FormMain_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (!availableDB()) // Проверка на наличие файла базы и таблицы
+            {
+                return;
+            }
+            var listAddr = readDB(); // Получение результата запроса
+
+            if (listAddr.Count != 0) // Провекра что результат не пустой
+            {
+                if (listView1.Items.Count == listAddr.Count) // Сравнение количества строк чтобы избежать ошибки если одна из талиц больше или меньше
+                {
+                    for (var i = 0; i < listAddr.Count; i++)
+                    {
+                        var rowList = listAddr[i];
+                        if (rowList.Item2 != listView1.Items[i].SubItems[0].Text) { ShowDialigError(); }
+                        if (rowList.Item3 != listView1.Items[i].SubItems[1].Text) { ShowDialigError(); }
+                        if (rowList.Item4 != listView1.Items[i].SubItems[2].Text) { ShowDialigError(); }
+                        if (rowList.Item5 != listView1.Items[i].SubItems[3].Text) { ShowDialigError(); }
+                    }
+                    return;
+                }
+                else ShowDialigError();
+            }
+        }
     }
 }
-
