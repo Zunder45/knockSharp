@@ -18,17 +18,17 @@ namespace knockSharp
             InitializeComponent();
         }
 
-        private void test_Load(object sender, EventArgs e)
+        private void Form_Load(object sender, EventArgs e)
         {
             listView1.FullRowSelect = true; //выделение всей строки при нажатии на нее
             listView1.MultiSelect = false; //запрет на выделения нескольких строк
 
-            load_table();
+            LoadTable();
         }
 
-        private void load_table() // Заполнение таблицы данными с базы
+        private void LoadTable() // Заполнение таблицы данными с базы
         {
-            var listAddr = readDB(); // Получение результата запроса
+            var listAddr = ReadDB(); // Получение результата запроса
 
             if (listAddr.Count != 0) // Провекра что результат не пустой
             {
@@ -38,13 +38,13 @@ namespace knockSharp
 
                     List<string> data = new List<string>() {row.Item2, row.Item3, row.Item4, row.Item5};
 
-                    add_list_addr(data);
+                    AddListAddr(data);
                 }
             }
         }
 
 
-        List<(int, string, string, string, string)> readDB()
+        List<(int, string, string, string, string)> ReadDB()
         {
             string connStr = "Data Source=app.db";
             using (var conn = new SqliteConnection(connStr))
@@ -80,7 +80,7 @@ namespace knockSharp
         }
 
 
-        private bool writeBD(List<string[]> listAddr) // Перезапись базы новыми данными
+        private bool WriteBD(List<string[]> listAddr) // Перезапись базы новыми данными
         {
             string connStr = "Data Source=app.db";
             using (var conn = new SqliteConnection(connStr))
@@ -108,7 +108,7 @@ namespace knockSharp
             return true;
         }
 
-        private void clear_imput_forms() //очитска полей ввода 
+        private void ClearImputForms() //очитска полей ввода 
         {
             textBox_ip.Text = "";
             textBox_ports.Text = "";
@@ -116,7 +116,7 @@ namespace knockSharp
             checkBox1.Checked = false;
         }
 
-        private bool chek_complet_imput_form() // проверка корректных данных в полях ввода
+        private bool ChekCompletImputForm() // проверка корректных данных в полях ввода
         {
             string pattern = @"^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$";
 
@@ -153,7 +153,7 @@ namespace knockSharp
             }
             return true;
         }
-        private void add_list_addr(List<string> data) // Добавление запсей в таблицу
+        private void AddListAddr(List<string> data) // Добавление запсей в таблицу
         {
             listView1.BeginUpdate(); // Блокирует перерисовку
 
@@ -166,7 +166,7 @@ namespace knockSharp
             listView1.EndUpdate(); // Восстанавливает перерисовку
         }
 
-        private bool knockUDP (string ip, string[] ports) // Отправка покетов по UDP
+        private bool KnockUDP (string ip, string[] ports) // Отправка покетов по UDP
         {
             foreach (var item in ports)
             {
@@ -178,7 +178,7 @@ namespace knockSharp
             }
             return true;
         }
-        private bool knockTCP(string ip, string[] ports) // Отправка покетов по TCP
+        private bool KnockTCP(string ip, string[] ports) // Отправка покетов по TCP
         {
             foreach (var item in ports)
             {
@@ -191,20 +191,20 @@ namespace knockSharp
         }
 
 
-        private bool knocking(string ip, string[] ports, bool udp)// простукивание протов
+        private bool Knocking(string ip, string[] ports, bool udp)// простукивание протов
         {
             if (udp) // Если поле UDP True
             {
-                knockUDP(ip,ports);
+                KnockUDP(ip,ports);
             }
             else 
             {
-                knockTCP(ip,ports);
+                KnockTCP(ip,ports);
             }
             return true;
         }
 
-        private void save_list() //Сохранение строк таблицы в базу
+        private void SaveList() //Сохранение строк таблицы в базу
         {
             dynamic cell = null;
             dynamic row = null;
@@ -221,14 +221,14 @@ namespace knockSharp
                 dataList.Add(cellMass);
             }
 
-            if (writeBD(dataList))
+            if (WriteBD(dataList))
             {
                 MessageBox.Show("Готово", "Сохранение", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
             }
 
         }
 
-        private void del_select_item() //удаление выбьранных строк в таблице
+        private void DeleteSelectItem() //удаление выбьранных строк в таблице
         {
             for (int i = listView1.SelectedItems.Count - 1; i >= 0; i--)
             {
@@ -237,21 +237,21 @@ namespace knockSharp
         }
         private void button_add_Click(object sender, EventArgs e) // добавление занчений с полей в таблицу
         {
-            if (chek_complet_imput_form())// проверка валедации полей
+            if (ChekCompletImputForm())// проверка валедации полей
             {
                 List<string> data = new List<string>() { textBox_ip.Text, textBox_ports.Text, checkBox1.Checked.ToString(), textBox_deskript.Text};
 
-                add_list_addr(data);
+                AddListAddr(data);
 
-                clear_imput_forms();
+                ClearImputForms();
             }
         }
 
         private void button_send_knock_Click(object sender, EventArgs e)// кнопка запускающая простукивание портов
         {
-            if (chek_complet_imput_form()) // Проверка на заполнение портов
+            if (ChekCompletImputForm()) // Проверка на заполнение портов
             {
-                if (knocking(textBox_ip.Text.Replace(" ", ""), textBox_ports.Text.Split(',', '.'), checkBox1.Checked)) // Проверка на положительную работу knocking
+                if (Knocking(textBox_ip.Text.Replace(" ", ""), textBox_ports.Text.Split(',', '.'), checkBox1.Checked)) // Проверка на положительную работу knocking
                 {
                     MessageBox.Show("Готово", "Отправка",
                         MessageBoxButtons.OK,
@@ -262,7 +262,7 @@ namespace knockSharp
             }
         }
 
-        private bool availableDB() //Проверка наличии таблицы SQLite
+        private bool AvailableDB() //Проверка наличии таблицы SQLite
         {
             using (var connection = new SqliteConnection("Data Source=app.db"))
             {
@@ -280,9 +280,9 @@ namespace knockSharp
             }
         }
 
-        private void export() // Выгрузка адресов мз базы в файл
+        private void Export() // Выгрузка адресов мз базы в файл
         {
-            if (!availableDB()) // Проверка на наличие файла базы и таблицы
+            if (!AvailableDB()) // Проверка на наличие файла базы и таблицы
             {
                 return;
             }
@@ -332,15 +332,15 @@ namespace knockSharp
                         string json = JsonSerializer.Serialize(list, options);
                         File.WriteAllText(filePath, json);
                     
+                    }
                 }
-            }
 
             }
         }
 
-        private void import()
+        private void Import()
         {
-            if (!availableDB()) // Проврека на наличие базы и таблицы SQLite
+            if (!AvailableDB()) // Проврека на наличие базы и таблицы SQLite
             {
                 return;
             }
@@ -387,7 +387,7 @@ namespace knockSharp
                     string udp = row?["Udp"]?.ToString() ?? "";
                     string descript = row?["Descript"]?.ToString() ?? "";
                     List<string> list = new List<string>() { ip, port,udp, descript };
-                    add_list_addr(list);
+                    AddListAddr(list);
                 }
             }
         }
@@ -408,14 +408,14 @@ namespace knockSharp
         }
         private void toolStripMenuItem_Seve_Click(object sender, EventArgs e) // Вызов процедуры созранение данных с таблицы в SQLite
         {
-            save_list();
+            SaveList();
         }
 
         private void toolStripMenuItem_DelItem_Click(object sender, EventArgs e) // Вызов процедуры удаления строки из таблицы
         {
             if (listView1.Items.Count == 0)
                 return;
-            del_select_item();
+            DeleteSelectItem();
         }
 
         private void toolStripMenuItem_ClearList_Click(object sender, EventArgs e) // Очистка таблицы
@@ -449,12 +449,12 @@ namespace knockSharp
 
         private void ToolStripButton_export_Click(object sender, EventArgs e) // Запуск процедуры экспорта БД в JSON
         {
-            export();
+            Export();
         }
 
         private void ToolStripButton_inport_Click(object sender, EventArgs e)// Зпуск процедуры ипорты из файла JSON в SQLite
         {
-            import();
+            Import();
         }
 
         private void ToolStripButton_about_Click(object sender, EventArgs e) // Открытие окна О программе
@@ -473,7 +473,7 @@ namespace knockSharp
             string[] ports  = list[1].Text.Split(',', '.');
             bool udp        = Boolean.Parse(list[2].Text);
 
-            if (knocking(ip, ports, udp)) // проверка что knocking прошел успешно
+            if (Knocking(ip, ports, udp)) // проверка что knocking прошел успешно
             {
                 MessageBox.Show("Готово", "Отправка",
                     MessageBoxButtons.OK,
@@ -482,7 +482,7 @@ namespace knockSharp
                     MessageBoxOptions.DefaultDesktopOnly);
             }
         }
-        private void ShowDialigError()
+        private void ShowDialigNoSaveExit()
         {
             DialogResult result = MessageBox.Show(
                 "Выйти без сохранения?",
@@ -494,16 +494,16 @@ namespace knockSharp
 
             if (result == DialogResult.No)
             {
-                save_list();
+                SaveList();
             }
         }
         private void FormMain_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (!availableDB()) // Проверка на наличие файла базы и таблицы
+            if (!AvailableDB()) // Проверка на наличие файла базы и таблицы
             {
                 return;
             }
-            var listAddr = readDB(); // Получение результата запроса
+            var listAddr = ReadDB(); // Получение результата запроса
 
             if (listAddr.Count != 0) // Провекра что результат не пустой
             {
@@ -512,14 +512,14 @@ namespace knockSharp
                     for (var i = 0; i < listAddr.Count; i++)
                     {
                         var rowList = listAddr[i];
-                        if (rowList.Item2 != listView1.Items[i].SubItems[0].Text) { ShowDialigError(); }
-                        if (rowList.Item3 != listView1.Items[i].SubItems[1].Text) { ShowDialigError(); }
-                        if (rowList.Item4 != listView1.Items[i].SubItems[2].Text) { ShowDialigError(); }
-                        if (rowList.Item5 != listView1.Items[i].SubItems[3].Text) { ShowDialigError(); }
+                        if (rowList.Item2 != listView1.Items[i].SubItems[0].Text) { ShowDialigNoSaveExit(); }
+                        if (rowList.Item3 != listView1.Items[i].SubItems[1].Text) { ShowDialigNoSaveExit(); }
+                        if (rowList.Item4 != listView1.Items[i].SubItems[2].Text) { ShowDialigNoSaveExit(); }
+                        if (rowList.Item5 != listView1.Items[i].SubItems[3].Text) { ShowDialigNoSaveExit(); }
                     }
                     return;
                 }
-                else ShowDialigError();
+                else ShowDialigNoSaveExit();
             }
         }
     }
