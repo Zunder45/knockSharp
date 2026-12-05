@@ -26,11 +26,11 @@ namespace knockSharp
             load_table();
         }
 
-        private void load_table()
+        private void load_table() // Заполнение таблицы данными с базы
         {
-            var listAddr = readDB();
+            var listAddr = readDB(); // Получение результата запроса
 
-            if (listAddr.Count != 0)
+            if (listAddr.Count != 0) // Провекра что результат не пустой
             {
                 for (var i = 0; i < listAddr.Count; i++)
                 {
@@ -86,7 +86,7 @@ namespace knockSharp
         }
 
 
-        private bool writeBD(List<string[]> listAddr)
+        private bool writeBD(List<string[]> listAddr) // Перезапись базы новыми данными
         {
             string connStr = "Data Source=app.db";
             using (var conn = new SqliteConnection(connStr))
@@ -146,10 +146,10 @@ namespace knockSharp
             }
             else
             {
-                string[] ports = textBox_ports.Text.Split(',', '.');
+                string[] ports = textBox_ports.Text.Split(',', '.'); // разбивка строки в список
                 foreach (string port in ports)
                 {
-                    if (!int.TryParse(port, out int number) || number > 65535)
+                    if (!int.TryParse(port, out int number) || number > 65535) // Проверка на то что введенны числа и число не более 65535
                     {
                         MessageBox.Show("Ошибка в поле 'Порт'", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                         return false;
@@ -163,16 +163,16 @@ namespace knockSharp
         {
             listView1.BeginUpdate(); // Блокирует перерисовку
 
-            ListViewItem item = new ListViewItem(data[0]); // ip
-            item.SubItems.Add(data[1]);                    // port
+            ListViewItem item = new ListViewItem(data[0]);  // ip
+            item.SubItems.Add(data[1]);                     // port
             item.SubItems.Add(data[2]);                     //udp
-            item.SubItems.Add(data[3]);                     //des
+            item.SubItems.Add(data[3]);                     //deс
             listView1.Items.Add(item);
 
             listView1.EndUpdate(); // Восстанавливает перерисовку
         }
 
-        private bool knockUDP (string ip, string[] ports)
+        private bool knockUDP (string ip, string[] ports) // Отправка покетов по UDP
         {
             foreach (var item in ports)
             {
@@ -184,13 +184,13 @@ namespace knockSharp
             }
             return true;
         }
-        private bool knockTCP(string ip, string[] ports)
+        private bool knockTCP(string ip, string[] ports) // Отправка покетов по TCP
         {
             foreach (var item in ports)
             {
                 using (var client = new TcpClient())
                 {
-                    client.ConnectAsync(ip, Int32.Parse(item)).Wait(100);
+                    client.ConnectAsync(ip, Int32.Parse(item)).Wait(100); // Отпрвка SYN
                 }
             }
             return true;
@@ -199,18 +199,18 @@ namespace knockSharp
 
         private bool knocking(string ip, string[] ports, bool udp)// простукивание протов
         {
-            if (udp)
+            if (udp) // Если поле UDP True
             {
                 knockUDP(ip,ports);
             }
-            else
+            else 
             {
                 knockTCP(ip,ports);
             }
             return true;
         }
 
-        private void save_list()
+        private void save_list() //Сохранение строк таблицы в базу
         {
             dynamic cell = null;
             dynamic row = null;
@@ -234,7 +234,7 @@ namespace knockSharp
 
         }
 
-        private void remuve_select_item() //удаление выбьранных строк в таблице
+        private void del_select_item() //удаление выбьранных строк в таблице
         {
             for (int i = listView1.SelectedItems.Count - 1; i >= 0; i--)
             {
@@ -253,11 +253,11 @@ namespace knockSharp
             }
         }
 
-        private void button_send_knock_Click(object sender, EventArgs e)// кнопка запускающая простукивания портов
+        private void button_send_knock_Click(object sender, EventArgs e)// кнопка запускающая простукивание портов
         {
-            if (chek_complet_imput_form())
+            if (chek_complet_imput_form()) // Проверка на заполнение портов
             {
-                if (knocking(textBox_ip.Text.Replace(" ", ""), textBox_ports.Text.Split(',', '.'), checkBox1.Checked))
+                if (knocking(textBox_ip.Text.Replace(" ", ""), textBox_ports.Text.Split(',', '.'), checkBox1.Checked)) // Проверка на положительную работу knocking
                 {
                     MessageBox.Show("Готово", "Отправка",
                         MessageBoxButtons.OK,
@@ -268,7 +268,7 @@ namespace knockSharp
             }
         }
 
-        private bool availableDB()
+        private bool availableDB() //Проверка наличии таблицы SQLite
         {
             using (var connection = new SqliteConnection("Data Source=app.db"))
             {
@@ -286,9 +286,9 @@ namespace knockSharp
             }
         }
 
-        private void export()
+        private void export() // Выгрузка адресов мз базы в файл
         {
-            if (!availableDB())
+            if (!availableDB()) // Проверка на наличие файла базы и таблицы
             {
                 return;
             }
@@ -346,7 +346,7 @@ namespace knockSharp
 
         private void import()
         {
-            if (!availableDB())
+            if (!availableDB()) // Проврека на наличие базы и таблицы SQLite
             {
                 return;
             }
@@ -357,7 +357,7 @@ namespace knockSharp
                 dialog.Filter = "JSON файлы (*.json)|*.json|Все файлы (*.*)|*.*";
                 dialog.DefaultExt = "json";
 
-                // Если пользователь выбрал файл и нажал "Открыть"
+                // Если нажать "Открыть"
                 if (dialog.ShowDialog() == DialogResult.OK)
                 {
                     path = dialog.FileName; // Полный путь, например: C:\Users\User\Desktop\data.json
@@ -365,6 +365,8 @@ namespace knockSharp
                 else return;
             }
 
+
+            //Диалок выбора Оставить строки и добавить новые строки из файла или удлисть старые
             DialogResult result = MessageBox.Show(
                 "Перезаписать текущий список адресов?",
                 "Импорт списка",
@@ -373,7 +375,7 @@ namespace knockSharp
                 MessageBoxDefaultButton.Button2 // По умолчанию выделена кнопка «Нет» для защиты от случайного нажатия Enter
             );
 
-            if (result == DialogResult.Yes)
+            if (result == DialogResult.Yes) // Если согласислись с очитской таблицы
             {
                 listView1.Items.Clear();
             }
@@ -395,7 +397,7 @@ namespace knockSharp
             }
         }
 
-        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
+        private void listView1_SelectedIndexChanged(object sender, EventArgs e) // Заполнение полей приведелении строк в таблице
         {
             // Проверяем, что хотя бы один элемент действительно выбран
             // Обходит ошибку System.NullReferenceException
@@ -409,21 +411,25 @@ namespace knockSharp
             textBox_deskript.Text = list[3].Text;
 
         }
-        private void toolStripMenuItem_Seve_Click(object sender, EventArgs e)
+        private void toolStripMenuItem_Seve_Click(object sender, EventArgs e) // Вызов процедуры созранение данных с таблицы в SQLite
         {
             save_list();
         }
 
-        private void toolStripMenuItem_DelItem_Click(object sender, EventArgs e)
+        private void toolStripMenuItem_DelItem_Click(object sender, EventArgs e) // Вызов процедуры удаления строки из таблицы
         {
-            remuve_select_item();
+            if (listView1.Items.Count == 0)
+                return;
+            del_select_item();
         }
 
-        private void toolStripMenuItem_ClearList_Click(object sender, EventArgs e)
+        private void toolStripMenuItem_ClearList_Click(object sender, EventArgs e) // Очистка таблицы
         {
             if (listView1.Items.Count == 0)
                 return;
 
+
+            // Вывод диалога с соглащение на удаление все строк
             DialogResult result = MessageBox.Show(
                 "Вы действительно хотите очистить весь список?",
                 "Подтверждение очистки",
@@ -438,37 +444,33 @@ namespace knockSharp
             }
         }
 
-        private void KeyDown_del(object sender, KeyEventArgs e)
+        private void KeyDown_del(object sender, KeyEventArgs e) // Удаление убранной позиции из таблицы кнопкой DEL
         {
-            if (e.KeyCode == Keys.Delete && listView1.SelectedItems.Count > 0)
+            if (e.KeyCode == Keys.Delete && listView1.SelectedItems.Count > 0) // Если кнопка нажата и строка выбрана
             {
                 listView1.Items.Remove(listView1.SelectedItems[0]);
             }
         }
 
-        private void ToolStripButton_export_Click(object sender, EventArgs e)
+        private void ToolStripButton_export_Click(object sender, EventArgs e) // Запуск процедуры экспорта БД в JSON
         {
             export();
         }
 
-        private void ToolStripButton_inport_Click(object sender, EventArgs e)
+        private void ToolStripButton_inport_Click(object sender, EventArgs e)// Зпуск процедуры ипорты из файла JSON в SQLite
         {
             import();
         }
 
-        private void ToolStripButton_about_Click(object sender, EventArgs e)
+        private void ToolStripButton_about_Click(object sender, EventArgs e) // Открытие окна О программе
         {
             FormAbout formOpen = new FormAbout(this);
             formOpen.Show();
         }
 
-        private void listView1_DoubleClick(object sender, EventArgs e)
+        private void listView1_DoubleClick(object sender, EventArgs e)// knocking по двойному клику по строке в таблице
         {
-            if (listView1.Items.Count == 0)
-                return;
-            var item = listView1.SelectedItems[0];
-
-            if (listView1.SelectedItems.Count == 0)
+            if (listView1.Items.Count == 0) //Проверка на то что элемент был выбран в listview
                 return;
 
             var list        = listView1.FocusedItem.SubItems;
@@ -476,7 +478,7 @@ namespace knockSharp
             string[] ports  = list[1].Text.Split(',', '.');
             bool udp        = Boolean.Parse(list[2].Text);
 
-            if (knocking(ip, ports, udp))
+            if (knocking(ip, ports, udp)) // проверка что knocking прошел успешно
             {
                 MessageBox.Show("Готово", "Отправка",
                     MessageBoxButtons.OK,
