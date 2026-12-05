@@ -255,7 +255,7 @@ namespace knockSharp
 
         private void button_send_knock_Click(object sender, EventArgs e)// кнопка запускающая простукивание портов
         {
-            if (chek_complet_imput_form()) // Проверка на заполнение портов
+            if (chek_complet_imput_form() || listView1.SelectedItems.Count > 0) // Проверка на заполнение портов
             {
                 if (knocking(textBox_ip.Text.Replace(" ", ""), textBox_ports.Text.Split(',', '.'), checkBox1.Checked)) // Проверка на положительную работу knocking
                 {
@@ -365,21 +365,22 @@ namespace knockSharp
                 else return;
             }
 
-
-            //Диалок выбора Оставить строки и добавить новые строки из файла или удлисть старые
-            DialogResult result = MessageBox.Show(
+            if (listView1.Items.Count > 0)
+            {
+                //Диалок выбора Оставить строки и добавить новые строки из файла или удлисть старые
+                DialogResult result = MessageBox.Show(
                 "Перезаписать текущий список адресов?",
                 "Импорт списка",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Warning,
                 MessageBoxDefaultButton.Button2 // По умолчанию выделена кнопка «Нет» для защиты от случайного нажатия Enter
-            );
+                );
 
-            if (result == DialogResult.Yes) // Если согласислись с очитской таблицы
-            {
-                listView1.Items.Clear();
+                if (result == DialogResult.Yes) // Если согласислись с очитской таблицы
+                {
+                    listView1.Items.Clear();
+                }
             }
-
             string json = File.ReadAllText(path);
             JsonArray rows = JsonNode.Parse(json)?.AsArray();
 
