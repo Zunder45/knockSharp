@@ -255,7 +255,7 @@ namespace knockSharp
 
         private void button_send_knock_Click(object sender, EventArgs e)// кнопка запускающая простукивание портов
         {
-            if (chek_complet_imput_form() || listView1.SelectedItems.Count > 0) // Проверка на заполнение портов
+            if (chek_complet_imput_form()) // Проверка на заполнение портов
             {
                 if (knocking(textBox_ip.Text.Replace(" ", ""), textBox_ports.Text.Split(',', '.'), checkBox1.Checked)) // Проверка на положительную работу knocking
                 {
