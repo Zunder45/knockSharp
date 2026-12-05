@@ -1,4 +1,5 @@
-﻿using System.Windows.Forms;
+﻿using System.Reflection;
+using System.Windows.Forms;
 
 namespace knockSharp
 {
@@ -10,8 +11,10 @@ namespace knockSharp
         {
             _formMain = form;
             _formMain.Hide();
-            
+
             InitializeComponent();
+
+            label_ver.Text = $"Версия: {Assembly.GetExecutingAssembly().GetName().Version.ToString()}";
         }
 
         private void linkLabel_github_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

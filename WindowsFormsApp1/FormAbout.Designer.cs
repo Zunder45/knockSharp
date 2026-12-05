@@ -32,6 +32,7 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label_name = new System.Windows.Forms.Label();
             this.linkLabel_github = new System.Windows.Forms.LinkLabel();
+            this.label_ver = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -69,11 +70,21 @@
             this.linkLabel_github.Text = "https://github.com/Zunder45/knockSharp";
             this.linkLabel_github.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel_github_LinkClicked);
             // 
+            // label_ver
+            // 
+            this.label_ver.AutoSize = true;
+            this.label_ver.Location = new System.Drawing.Point(112, 43);
+            this.label_ver.Name = "label_ver";
+            this.label_ver.Size = new System.Drawing.Size(26, 13);
+            this.label_ver.TabIndex = 3;
+            this.label_ver.Text = "Ver:";
+            // 
             // FormAbout
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(329, 178);
+            this.Controls.Add(this.label_ver);
             this.Controls.Add(this.linkLabel_github);
             this.Controls.Add(this.label_name);
             this.Controls.Add(this.pictureBox1);
@@ -96,5 +107,6 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label label_name;
         private System.Windows.Forms.LinkLabel linkLabel_github;
+        private System.Windows.Forms.Label label_ver;
     }
 }
