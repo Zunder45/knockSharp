@@ -485,14 +485,14 @@ namespace knockSharp
         private void ShowDialigNoSaveExit()
         {
             DialogResult result = MessageBox.Show(
-                "Выйти без сохранения?",
+                "Сохранить перед выходом?",
                 "Сохранить?",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Warning,
-                MessageBoxDefaultButton.Button2 // По умолчанию выделена кнопка «Нет» для защиты от случайного нажатия Enter
+                MessageBoxDefaultButton.Button1
             );
 
-            if (result == DialogResult.No)
+            if (result == DialogResult.Yes)
             {
                 SaveList();
             }
@@ -505,22 +505,21 @@ namespace knockSharp
             }
             var listAddr = ReadDB(); // Получение результата запроса
 
-            if (listAddr.Count != 0) // Провекра что результат не пустой
+            
+            if (listView1.Items.Count == listAddr.Count) // Сравнение количества строк чтобы избежать ошибки если одна из талиц больше или меньше
             {
-                if (listView1.Items.Count == listAddr.Count) // Сравнение количества строк чтобы избежать ошибки если одна из талиц больше или меньше
+                for (var i = 0; i < listAddr.Count; i++)
                 {
-                    for (var i = 0; i < listAddr.Count; i++)
-                    {
-                        var rowList = listAddr[i];
-                        if (rowList.Item2 != listView1.Items[i].SubItems[0].Text) { ShowDialigNoSaveExit(); }
-                        if (rowList.Item3 != listView1.Items[i].SubItems[1].Text) { ShowDialigNoSaveExit(); }
-                        if (rowList.Item4 != listView1.Items[i].SubItems[2].Text) { ShowDialigNoSaveExit(); }
-                        if (rowList.Item5 != listView1.Items[i].SubItems[3].Text) { ShowDialigNoSaveExit(); }
-                    }
-                    return;
+                    var rowList = listAddr[i];
+                    if (rowList.Item2 != listView1.Items[i].SubItems[0].Text) { ShowDialigNoSaveExit(); }
+                    if (rowList.Item3 != listView1.Items[i].SubItems[1].Text) { ShowDialigNoSaveExit(); }
+                    if (rowList.Item4 != listView1.Items[i].SubItems[2].Text) { ShowDialigNoSaveExit(); }
+                    if (rowList.Item5 != listView1.Items[i].SubItems[3].Text) { ShowDialigNoSaveExit(); }
                 }
-                else ShowDialigNoSaveExit();
+                return;
             }
+            else ShowDialigNoSaveExit();
+            
         }
     }
 }
