@@ -148,7 +148,6 @@ namespace knockSharp
                         MessageBox.Show("Ошибка в поле 'Порт'", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                         return false;
                     }
-
                 }
             }
             return true;
@@ -225,7 +224,6 @@ namespace knockSharp
             {
                 MessageBox.Show("Готово", "Сохранение", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
             }
-
         }
 
         private void DeleteSelectItem() //удаление выбьранных строк в таблице
@@ -331,10 +329,8 @@ namespace knockSharp
                         };
                         string json = JsonSerializer.Serialize(list, options);
                         File.WriteAllText(filePath, json);
-                    
                     }
                 }
-
             }
         }
 
@@ -404,7 +400,6 @@ namespace knockSharp
             textBox_ports.Text = list[1].Text;
             checkBox1.Checked = bool.Parse(list[2].Text);
             textBox_deskript.Text = list[3].Text;
-
         }
         private void toolStripMenuItem_Seve_Click(object sender, EventArgs e) // Вызов процедуры созранение данных с таблицы в SQLite
         {
@@ -422,7 +417,6 @@ namespace knockSharp
         {
             if (listView1.Items.Count == 0)
                 return;
-
 
             // Вывод диалога с соглащение на удаление все строк
             DialogResult result = MessageBox.Show(
@@ -511,15 +505,14 @@ namespace knockSharp
                 for (var i = 0; i < listAddr.Count; i++)
                 {
                     var rowList = listAddr[i];
-                    if (rowList.Item2 != listView1.Items[i].SubItems[0].Text) { ShowDialigNoSaveExit(); }
-                    if (rowList.Item3 != listView1.Items[i].SubItems[1].Text) { ShowDialigNoSaveExit(); }
-                    if (rowList.Item4 != listView1.Items[i].SubItems[2].Text) { ShowDialigNoSaveExit(); }
-                    if (rowList.Item5 != listView1.Items[i].SubItems[3].Text) { ShowDialigNoSaveExit(); }
+                    if (rowList.Item2 != listView1.Items[i].SubItems[0].Text) { ShowDialigNoSaveExit(); } // IP
+                    if (rowList.Item3 != listView1.Items[i].SubItems[1].Text) { ShowDialigNoSaveExit(); } // Порты
+                    if (rowList.Item4 != listView1.Items[i].SubItems[2].Text) { ShowDialigNoSaveExit(); } // UDP
+                    if (rowList.Item5 != listView1.Items[i].SubItems[3].Text) { ShowDialigNoSaveExit(); } // Описание
                 }
                 return;
             }
             else ShowDialigNoSaveExit();
-            
-        }
+            }
     }
 }
