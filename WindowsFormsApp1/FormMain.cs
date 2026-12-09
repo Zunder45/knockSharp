@@ -553,32 +553,19 @@ namespace knockSharp
             else
                 MessageBox.Show(reply.ToString(), "Ping", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
-        private static async Task<SocketError> CheckPortAsync(string host, int port, int timeout = 2000)
+        private static bool CheckPort(string host, int port, int timeout = 2000)
         {
             using (var client = new TcpClient())
             {
-                var connTask    = client.ConnectAsync(host, port);
-                var delayTask   = Task.Delay(timeout);
-                var completedTask = await Task.WhenAny(connTask, delayTask);
-                if (completedTask == delayTask)
-                {
-                    return SocketError.TimedOut;
-                }
-                try
-                {
-                    await connTask;
-                    return client.Connected ? SocketError.Success : SocketError.NotConnected;
-                }
-                catch (OperationCanceledException)
-                {
-                    return SocketError.TimedOut;
-                }                    
+                client.Connect(host, port); 
+                return client.Connected;
             }
         }
 
         private void toolStripMenuItem_check_port_Click(object sender, EventArgs e)
         {
-            var chkport = CheckPortAsync("ya.ru",80);
+            bool chkport = CheckPort("ya.ru",80);
+
             MessageBox.Show(chkport.ToString(),"ChkPort",MessageBoxButtons.OK,MessageBoxIcon.Information);
         }
     }
