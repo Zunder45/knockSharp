@@ -8,6 +8,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -523,7 +524,7 @@ namespace knockSharp
                 return;
             }
             else ShowDialigNoSaveExit();
-            }
+        }
 
         private static async Task<IPStatus> PingHostAsyc(string host, int timeout = 2000)
         {
@@ -551,6 +552,34 @@ namespace knockSharp
                 MessageBox.Show("Готово", "Ping", MessageBoxButtons.OK, MessageBoxIcon.Information);
             else
                 MessageBox.Show(reply.ToString(), "Ping", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+        private static async Task<SocketError> CheckPortAsync(string host, int port, int timeout = 2000)
+        {
+            using (var client = new TcpClient())
+            {
+                var connTask    = client.ConnectAsync(host, port);
+                var delayTask   = Task.Delay(timeout);
+                var completedTask = await Task.WhenAny(connTask, delayTask);
+                if (completedTask == delayTask)
+                {
+                    return SocketError.TimedOut;
+                }
+                try
+                {
+                    await connTask;
+                    return client.Connected ? SocketError.Success : SocketError.NotConnected;
+                }
+                catch (OperationCanceledException)
+                {
+                    return SocketError.TimedOut;
+                }                    
+            }
+        }
+
+        private void toolStripMenuItem_check_port_Click(object sender, EventArgs e)
+        {
+            var chkport = CheckPortAsync("ya.ru",80);
+            MessageBox.Show(chkport.ToString(),"ChkPort",MessageBoxButtons.OK,MessageBoxIcon.Information);
         }
     }
 }

@@ -290,6 +290,7 @@
             this.toolStripMenuItem_check_port.Name = "toolStripMenuItem_check_port";
             this.toolStripMenuItem_check_port.Size = new System.Drawing.Size(180, 22);
             this.toolStripMenuItem_check_port.Text = "Check port";
+            this.toolStripMenuItem_check_port.Click += new System.EventHandler(this.toolStripMenuItem_check_port_Click);
             // 
             // FormMain
             // 
