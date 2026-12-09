@@ -564,9 +564,11 @@ namespace knockSharp
 
         private void toolStripMenuItem_check_port_Click(object sender, EventArgs e)
         {
-            bool chkport = CheckPort("ya.ru",80);
+            FormToolChkPort form = new FormToolChkPort(textBox_ip.Text);
+            form.Show();
+            //bool chkport = CheckPort("ya.ru",80);
 
-            MessageBox.Show(chkport.ToString(),"ChkPort",MessageBoxButtons.OK,MessageBoxIcon.Information);
+            //MessageBox.Show(chkport.ToString(),"ChkPort",MessageBoxButtons.OK,MessageBoxIcon.Information);
         }
     }
 }
