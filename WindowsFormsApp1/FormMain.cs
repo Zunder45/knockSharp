@@ -118,7 +118,7 @@ namespace knockSharp
             checkBox1.Checked = false;
         }
 
-        private bool ChekCompletImputForm() // проверка корректных данных в полях ввода
+        private bool ChekCompletIPForm()
         {
             string pattern = @"^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$";
 
@@ -134,7 +134,15 @@ namespace knockSharp
                     MessageBox.Show("IP введен не верно", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                     return false;
                 }
+                else return true;
             }
+        }
+
+        private bool ChekCompletImputForm() // проверка корректных данных в полях ввода
+        {
+            if (!ChekCompletIPForm())
+                return false;
+            
             if (textBox_ports.Text == "" || textBox_ports.Text.Contains(" "))
             { // если поле Порт пустое
                 MessageBox.Show("Ошибка в поле 'Порт'", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
@@ -535,6 +543,9 @@ namespace knockSharp
 
         private async void toolStripMenuItem_ping_Click(object sender, EventArgs e)
         {
+            if(!ChekCompletIPForm())
+                return;
+
             switch (await PingHostAsyc(textBox_ip.Text))
             {
                 case IPStatus.Success: {MessageBox.Show("Готово","Ping",MessageBoxButtons.OK,MessageBoxIcon.Information); break; }
