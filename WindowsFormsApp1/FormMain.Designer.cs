@@ -51,6 +51,9 @@
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.ToolStripButton_about = new System.Windows.Forms.ToolStripButton();
             this.checkBox1 = new System.Windows.Forms.CheckBox();
+            this.toolStripDropDownButton_tools = new System.Windows.Forms.ToolStripDropDownButton();
+            this.toolStripMenuItem_ping = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem_check_port = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -174,7 +177,8 @@
             this.ToolStripButton_export,
             this.открытьToolStripButton,
             this.toolStripSeparator1,
-            this.ToolStripButton_about});
+            this.ToolStripButton_about,
+            this.toolStripDropDownButton_tools});
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
             this.toolStrip1.Size = new System.Drawing.Size(329, 25);
@@ -259,6 +263,33 @@
             this.checkBox1.Text = "UDP";
             this.checkBox1.UseVisualStyleBackColor = true;
             // 
+            // toolStripDropDownButton_tools
+            // 
+            this.toolStripDropDownButton_tools.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
+            this.toolStripDropDownButton_tools.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.toolStripDropDownButton_tools.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripMenuItem_ping,
+            this.toolStripMenuItem_check_port});
+            this.toolStripDropDownButton_tools.Image = ((System.Drawing.Image)(resources.GetObject("toolStripDropDownButton_tools.Image")));
+            this.toolStripDropDownButton_tools.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.toolStripDropDownButton_tools.Name = "toolStripDropDownButton_tools";
+            this.toolStripDropDownButton_tools.Size = new System.Drawing.Size(29, 22);
+            this.toolStripDropDownButton_tools.Text = "Инструменты";
+            // 
+            // toolStripMenuItem_ping
+            // 
+            this.toolStripMenuItem_ping.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem_ping.Image")));
+            this.toolStripMenuItem_ping.Name = "toolStripMenuItem_ping";
+            this.toolStripMenuItem_ping.Size = new System.Drawing.Size(180, 22);
+            this.toolStripMenuItem_ping.Text = "Ping";
+            // 
+            // toolStripMenuItem_check_port
+            // 
+            this.toolStripMenuItem_check_port.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem_check_port.Image")));
+            this.toolStripMenuItem_check_port.Name = "toolStripMenuItem_check_port";
+            this.toolStripMenuItem_check_port.Size = new System.Drawing.Size(180, 22);
+            this.toolStripMenuItem_check_port.Text = "Check port";
+            // 
             // FormMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -316,6 +347,9 @@
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.CheckBox checkBox1;
         private System.Windows.Forms.ColumnHeader UDP;
+        private System.Windows.Forms.ToolStripDropDownButton toolStripDropDownButton_tools;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem_ping;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem_check_port;
     }
 }
 
