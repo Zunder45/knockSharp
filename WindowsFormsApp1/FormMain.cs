@@ -546,12 +546,11 @@ namespace knockSharp
             if(!ChekCompletIPForm())
                 return;
 
-            switch (await PingHostAsyc(textBox_ip.Text))
-            {
-                case IPStatus.Success: {MessageBox.Show("Готово","Ping",MessageBoxButtons.OK,MessageBoxIcon.Information); break; }
-                case IPStatus.Unknown: { MessageBox.Show("Ошибка", "Ping", MessageBoxButtons.OK, MessageBoxIcon.Error); break; };
-            }
-
+            var reply = await PingHostAsyc(textBox_ip.Text);
+            if (reply == IPStatus.Success)
+                MessageBox.Show("Готово", "Ping", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            else
+                MessageBox.Show(reply.ToString(), "Ping", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }
