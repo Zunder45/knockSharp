@@ -8,7 +8,6 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -19,19 +18,20 @@ namespace knockSharp
         public FormMain()
         {
             InitializeComponent();
+
+            listView1.FullRowSelect = true; //выделение всей строки при нажатии на нее
+            listView1.MultiSelect = false; //запрет на выделения нескольких строк
         }
 
         private void Form_Load(object sender, EventArgs e)
         {
-            listView1.FullRowSelect = true; //выделение всей строки при нажатии на нее
-            listView1.MultiSelect = false; //запрет на выделения нескольких строк
-
             LoadTable();
         }
 
         private void LoadTable() // Заполнение таблицы данными с базы
         {
-            var listAddr = ReadDB(); // Получение результата запроса
+            var listAddr = ReadAddressBD(); // Получение результата запроса
+
 
             if (listAddr.Count != 0) // Провекра что результат не пустой
             {
@@ -46,8 +46,11 @@ namespace knockSharp
             }
         }
 
+        //Список портов для Check port
+        
 
-        List<(int, string, string, string, string)> ReadDB()
+
+        List<(int, string, string, string, string)> ReadAddressBD()
         {
             string connStr = "Data Source=app.db";
             using (var conn = new SqliteConnection(connStr))
@@ -55,8 +58,8 @@ namespace knockSharp
                 //Подключаемся к базе
                 //При отсуствии файла базы - файл создатся, а если база уже с таблице, то не будет ее создавать
                 conn.Open();
-                var createCmd = conn.CreateCommand();
-                createCmd.CommandText = @"
+                var createAddressTableCmd = conn.CreateCommand();
+                createAddressTableCmd.CommandText = @"
                     CREATE TABLE IF NOT EXISTS Address(
                     Id INTEGER PRIMARY KEY,
                     Ip TEXT NOT NULL,
@@ -64,7 +67,7 @@ namespace knockSharp
                     UDP TEXT,
                     Descript TEXT);
                     ";
-                createCmd.ExecuteNonQuery();
+                createAddressTableCmd.ExecuteNonQuery();
 
                 //Читаем содержимое базы
                 var selectCmd = conn.CreateCommand();
@@ -83,7 +86,7 @@ namespace knockSharp
         }
 
 
-        private bool WriteBD(List<string[]> listAddr) // Перезапись базы новыми данными
+        private bool WriteAddressBD(List<string[]> listAddr) // Перезапись базы новыми данными
         {
             string connStr = "Data Source=app.db";
             using (var conn = new SqliteConnection(connStr))
@@ -231,7 +234,7 @@ namespace knockSharp
                 dataList.Add(cellMass);
             }
 
-            if (WriteBD(dataList))
+            if (WriteAddressBD(dataList))
             {
                 MessageBox.Show("Готово", "Сохранение", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
             }
@@ -508,7 +511,7 @@ namespace knockSharp
             {
                 return;
             }
-            var listAddr = ReadDB(); // Получение результата запроса
+            var listAddr = ReadAddressBD(); // Получение результата запроса
 
             
             if (listView1.Items.Count == listAddr.Count) // Сравнение количества строк чтобы избежать ошибки если одна из талиц больше или меньше
@@ -552,14 +555,6 @@ namespace knockSharp
                 MessageBox.Show("Готово", "Ping", MessageBoxButtons.OK, MessageBoxIcon.Information);
             else
                 MessageBox.Show(reply.ToString(), "Ping", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-        private static bool CheckPort(string host, int port, int timeout = 2000)
-        {
-            using (var client = new TcpClient())
-            {
-                client.Connect(host, port); 
-                return client.Connected;
-            }
         }
 
         private void toolStripMenuItem_check_port_Click(object sender, EventArgs e)

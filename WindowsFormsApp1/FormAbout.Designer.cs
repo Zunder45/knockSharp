@@ -62,7 +62,7 @@
             this.linkLabel_github.AutoSize = true;
             this.linkLabel_github.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.linkLabel_github.LinkVisited = true;
-            this.linkLabel_github.Location = new System.Drawing.Point(12, 133);
+            this.linkLabel_github.Location = new System.Drawing.Point(12, 136);
             this.linkLabel_github.Name = "linkLabel_github";
             this.linkLabel_github.Size = new System.Drawing.Size(265, 17);
             this.linkLabel_github.TabIndex = 2;
@@ -83,7 +83,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(329, 178);
+            this.ClientSize = new System.Drawing.Size(329, 162);
             this.Controls.Add(this.label_ver);
             this.Controls.Add(this.linkLabel_github);
             this.Controls.Add(this.label_name);

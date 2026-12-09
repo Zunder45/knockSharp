@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Microsoft.Data.Sqlite;
+using System;
+using System.Collections.Generic;
 using System.Net.Sockets;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
@@ -36,10 +38,8 @@ namespace knockSharp
         private void button_chk_Click(object sender, EventArgs e)
         {
             if (!ChekCompletImputForm())
-            { 
-                MessageBox.Show("Не выбран порт", "Порт", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
-            }
+
             bool chkport = CheckPort(textBox_addr.Text, Int32.Parse(listView1.SelectedItems[0].Text));
             MessageBox.Show(chkport.ToString(), "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -76,6 +76,128 @@ namespace knockSharp
             if (!ChekCompletPortForm()) 
                 return false;
             return true;
+        }
+
+        private void WritePortsBD()
+        {
+            string connStr = "Data Source=app.db";
+            using (var conn = new SqliteConnection(connStr))
+            {
+                //Проверяем постая ли таблица
+                conn.Open();
+
+                // Таблица для проверок портов
+                conn.Open();
+                var createChkPortTableCmd = conn.CreateCommand();
+                createChkPortTableCmd.CommandText = @"
+                    CREATE TABLE IF NOT EXISTS PortsList(
+                    Id INTEGER PRIMARY KEY,
+                    Port TEXT NOT NULL,
+                    UDP TEXT,
+                    Descript TEXT);
+                    ";
+                createChkPortTableCmd.ExecuteNonQuery();
+
+                var checkCmd = conn.CreateCommand();
+                checkCmd.CommandText = "SELECT EXISTS(SELECT 1 FROM PortsList);";
+
+                long hasRows = (long)checkCmd.ExecuteScalar();
+
+                if (hasRows == 0)
+                {
+                    // Список стандартных значений
+                    List<List<string>> listDefPorts = new List<List<string>>()
+                    {
+                        new List<string> { "21", "false","FTP" },
+                        new List<string> { "22", "false","SSH" },
+                        new List<string> { "80", "false","HTTP" },
+                        new List<string> { "443", "false","HTTPS" },
+                        new List<string> { "445 ", "false","SMB" },
+                        new List<string> { "1701", "false","L2TP" },
+                        new List<string> { "3128", "false","PROXY" }
+                    };
+
+                    var insertCmd = conn.CreateCommand();
+                    for (var i = 0; i < listDefPorts.Count; i++)
+                    {
+                        insertCmd.CommandText = @"INSERT INTO PortsList (Port, Udp, Descript)
+                                                VALUES ($port,$udp,$descript);";
+                        insertCmd.Parameters.AddWithValue("$port", listDefPorts[i][0]);
+                        insertCmd.Parameters.AddWithValue("$udp", listDefPorts[i][1]);
+                        insertCmd.Parameters.AddWithValue("$descript", listDefPorts[i][2]);
+                        insertCmd.ExecuteNonQuery();
+                        insertCmd.Parameters.Clear();
+                    }
+                }
+            }
+        }
+
+        List<(int, string, string, string)> ReadPortsBD()
+        {
+            string connStr = "Data Source=app.db";
+            using (var conn = new SqliteConnection(connStr))
+            {
+                // Таблица для проверок портов
+                conn.Open();
+                var createChkPortTableCmd = conn.CreateCommand();
+                createChkPortTableCmd.CommandText = @"
+                    CREATE TABLE IF NOT EXISTS PortsList(
+                    Id INTEGER PRIMARY KEY,
+                    Port TEXT NOT NULL,
+                    UDP TEXT,
+                    Descript TEXT);
+                    ";
+                createChkPortTableCmd.ExecuteNonQuery();
+
+                //Читаем содержимое базы
+                var selectCmd = conn.CreateCommand();
+                selectCmd.CommandText = "SELECT * FROM PortsList";
+
+                var list = new List<(int, string, string, string)>();
+                using (var reader = selectCmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        list.Add((reader.GetInt32(0), reader.GetString(1), reader.GetString(2), reader.IsDBNull(3) ? " " : reader.GetString(3)));
+                    }
+                }
+                return list;
+            }
+        }
+
+        private void AddListAddr(List<string> data) // Добавление запсей в таблицу
+        {
+            listView1.BeginUpdate(); // Блокирует перерисовку
+
+            ListViewItem item = new ListViewItem(data[0]);  // port
+            item.SubItems.Add(data[2]);                     // des
+            //item.SubItems.Add(data[1]);                     //udp
+            listView1.Items.Add(item);
+
+            listView1.EndUpdate(); // Восстанавливает перерисовку
+        }
+
+        private void LoadTable() // Заполнение таблицы данными с базы
+        {
+            var listAddr = ReadPortsBD(); // Получение результата запроса
+
+            if (listAddr.Count != 0) // Провекра что результат не пустой
+            {
+                for (var i = 0; i < listAddr.Count; i++)
+                {
+                    var row = listAddr[i];
+
+                    List<string> data = new List<string>() { row.Item2, row.Item3, row.Item4};
+
+                    AddListAddr(data);
+                }
+            }
+        }
+
+        private void FormToolChkPort_Load(object sender, EventArgs e)
+        {
+            WritePortsBD();
+            LoadTable();
         }
     }
 }
