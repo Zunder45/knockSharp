@@ -282,6 +282,7 @@
             this.toolStripMenuItem_ping.Name = "toolStripMenuItem_ping";
             this.toolStripMenuItem_ping.Size = new System.Drawing.Size(180, 22);
             this.toolStripMenuItem_ping.Text = "Ping";
+            this.toolStripMenuItem_ping.Click += new System.EventHandler(this.toolStripMenuItem_ping_Click);
             // 
             // toolStripMenuItem_check_port
             // 

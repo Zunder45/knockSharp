@@ -2,11 +2,13 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace knockSharp
@@ -514,5 +516,31 @@ namespace knockSharp
             }
             else ShowDialigNoSaveExit();
             }
+
+        private static async Task<IPStatus> PingHostAsyc(string host, int timeout = 2000)
+        {
+            using (var ping = new Ping())
+            {
+                try 
+                {
+                    PingReply reply = await ping.SendPingAsync(host, timeout);
+                    return reply.Status;
+                }
+                catch
+                {
+                    return IPStatus.Unknown;
+                }
+            }
+        }
+
+        private async void toolStripMenuItem_ping_Click(object sender, EventArgs e)
+        {
+            switch (await PingHostAsyc(textBox_ip.Text))
+            {
+                case IPStatus.Success: {MessageBox.Show("Готово","Ping",MessageBoxButtons.OK,MessageBoxIcon.Information); break; }
+                case IPStatus.Unknown: { MessageBox.Show("Ошибка", "Ping", MessageBoxButtons.OK, MessageBoxIcon.Error); break; };
+            }
+
+        }
     }
 }
