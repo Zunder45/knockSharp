@@ -566,9 +566,6 @@ namespace knockSharp
         {
             FormToolChkPort form = new FormToolChkPort(textBox_ip.Text);
             form.Show();
-            //bool chkport = CheckPort("ya.ru",80);
-
-            //MessageBox.Show(chkport.ToString(),"ChkPort",MessageBoxButtons.OK,MessageBoxIcon.Information);
         }
     }
 }

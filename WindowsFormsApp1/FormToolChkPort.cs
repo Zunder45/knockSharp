@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Net.Sockets;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace knockSharp
@@ -34,8 +35,47 @@ namespace knockSharp
 
         private void button_chk_Click(object sender, EventArgs e)
         {
+            if (!ChekCompletImputForm())
+            { 
+                MessageBox.Show("Не выбран порт", "Порт", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
             bool chkport = CheckPort(textBox_addr.Text, Int32.Parse(listView1.SelectedItems[0].Text));
             MessageBox.Show(chkport.ToString(), "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        private bool ChekCompletIPForm()
+        {
+            string pattern = @"^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$";
+
+            if (textBox_addr.Text == "")// если поле IP пустое 
+            {
+                MessageBox.Show("Поле 'Адрес' пустое", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+                return false;
+            }
+            else
+            {
+                if (!Regex.IsMatch(textBox_addr.Text, pattern)) // проверка ip на корректный ввод
+                {
+                    MessageBox.Show("Адрес введен не верно", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+                    return false;
+                }
+                else return true;
+            }
+        }
+        private bool ChekCompletPortForm()
+        {
+            if (listView1.SelectedItems.Count != 0)
+                return true;
+            else return false;
+        }
+
+        private bool ChekCompletImputForm()
+        {
+            if (!ChekCompletIPForm())
+                return false;
+            if (!ChekCompletPortForm()) 
+                return false;
+            return true;
         }
     }
 }
