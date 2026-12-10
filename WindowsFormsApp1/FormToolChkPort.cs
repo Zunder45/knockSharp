@@ -94,7 +94,6 @@ namespace knockSharp
                     CREATE TABLE IF NOT EXISTS PortsList(
                     Id INTEGER PRIMARY KEY,
                     Port TEXT NOT NULL,
-                    UDP TEXT,
                     Descript TEXT);
                     ";
                 createChkPortTableCmd.ExecuteNonQuery();
@@ -109,24 +108,23 @@ namespace knockSharp
                     // Список стандартных значений
                     List<List<string>> listDefPorts = new List<List<string>>()
                     {
-                        new List<string> { "21", "false","FTP" },
-                        new List<string> { "22", "false","SSH" },
-                        new List<string> { "80", "false","HTTP" },
-                        new List<string> { "443", "false","HTTPS" },
-                        new List<string> { "445 ", "false","SMB" },
-                        new List<string> { "1701", "false","L2TP" },
-                        new List<string> { "3128", "false","PROXY" },
-                        new List<string> { "8291", "false","WINBOX" }
+                        new List<string> { "21","FTP" },
+                        new List<string> { "22","SSH" },
+                        new List<string> { "80","HTTP" },
+                        new List<string> { "443","HTTPS" },
+                        new List<string> { "445 ", "SMB" },
+                        new List<string> { "1701", "L2TP" },
+                        new List<string> { "3128" ,"PROXY" },
+                        new List<string> { "8291" ,"WINBOX" }
                     };
 
                     var insertCmd = conn.CreateCommand();
                     for (var i = 0; i < listDefPorts.Count; i++)
                     {
-                        insertCmd.CommandText = @"INSERT INTO PortsList (Port, Udp, Descript)
-                                                VALUES ($port,$udp,$descript);";
+                        insertCmd.CommandText = @"INSERT INTO PortsList (Port, Descript)
+                                                VALUES ($port,$descript);";
                         insertCmd.Parameters.AddWithValue("$port", listDefPorts[i][0]);
-                        insertCmd.Parameters.AddWithValue("$udp", listDefPorts[i][1]);
-                        insertCmd.Parameters.AddWithValue("$descript", listDefPorts[i][2]);
+                        insertCmd.Parameters.AddWithValue("$descript", listDefPorts[i][1]);
                         insertCmd.ExecuteNonQuery();
                         insertCmd.Parameters.Clear();
                     }
@@ -134,7 +132,7 @@ namespace knockSharp
             }
         }
 
-        List<(int, string, string, string)> ReadPortsBD()
+        List<(int, string, string)> ReadPortsBD()
         {
             string connStr = "Data Source=app.db";
             using (var conn = new SqliteConnection(connStr))
@@ -146,7 +144,6 @@ namespace knockSharp
                     CREATE TABLE IF NOT EXISTS PortsList(
                     Id INTEGER PRIMARY KEY,
                     Port TEXT NOT NULL,
-                    UDP TEXT,
                     Descript TEXT);
                     ";
                 createChkPortTableCmd.ExecuteNonQuery();
@@ -155,12 +152,12 @@ namespace knockSharp
                 var selectCmd = conn.CreateCommand();
                 selectCmd.CommandText = "SELECT * FROM PortsList";
 
-                var list = new List<(int, string, string, string)>();
+                var list = new List<(int, string, string)>();
                 using (var reader = selectCmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        list.Add((reader.GetInt32(0), reader.GetString(1), reader.GetString(2), reader.IsDBNull(3) ? " " : reader.GetString(3)));
+                        list.Add((reader.GetInt32(0), reader.GetString(1), reader.IsDBNull(2) ? " " : reader.GetString(2)));
                     }
                 }
                 return list;
@@ -173,7 +170,6 @@ namespace knockSharp
 
             ListViewItem item = new ListViewItem(data[0]);  // port
             item.SubItems.Add(data[1]);                     // des
-            //item.SubItems.Add(data[1]);                     //udp
             listView1.Items.Add(item);
 
             listView1.EndUpdate(); // Восстанавливает перерисовку
@@ -189,7 +185,7 @@ namespace knockSharp
                 {
                     var row = listAddr[i];
 
-                    List<string> data = new List<string>() { row.Item2, row.Item4};
+                    List<string> data = new List<string>() { row.Item2, row.Item3};
 
                     AddListAddr(data);
                 }
@@ -211,18 +207,16 @@ namespace knockSharp
                 conn.Open();
 
                 var delCmd = conn.CreateCommand();
-                delCmd.CommandText = "DELETE FROM Address";
+                delCmd.CommandText = "DELETE FROM PortsList";
                 delCmd.ExecuteNonQuery();
 
                 var insertCmd = conn.CreateCommand();
                 for (var i = 0; i < listAddr.Count; i++)
                 {
-                    insertCmd.CommandText = @"INSERT INTO Address (Ip, Port, Udp, Descript)
-                                                VALUES ($ip,$port,$udp,$descript);";
-                    insertCmd.Parameters.AddWithValue("$ip", listAddr[i][0]);
-                    insertCmd.Parameters.AddWithValue("$port", listAddr[i][1]);
-                    insertCmd.Parameters.AddWithValue("$udp", listAddr[i][2]);
-                    insertCmd.Parameters.AddWithValue("$descript", listAddr[i][3]);
+                    insertCmd.CommandText = @"INSERT INTO PortsList (Port, Descript)
+                                                VALUES ($port,$descript);";
+                    insertCmd.Parameters.AddWithValue("$port", listAddr[i][0]);
+                    insertCmd.Parameters.AddWithValue("$descript", listAddr[i][1]);
                     insertCmd.ExecuteNonQuery();
                     insertCmd.Parameters.Clear();
                 }
@@ -232,11 +226,12 @@ namespace knockSharp
 
         private bool CheckImputPort()
         {
-            if (textBox_port.Text.Count() == 0 || Int32.Parse(textBox_port.Text) > 65535)
+            if (textBox_port.Text.Count() > 0)
             {
-                return false;
+                if (Int32.TryParse(textBox_port.Text, out int port) && port <= 65535)
+                    return true;
             }
-            return true;
+            return false;
         }
 
         private void ClearImputForms() //очитска полей ввода 
@@ -255,6 +250,35 @@ namespace knockSharp
             List<string> data = new List<string>() {textBox_port.Text, textBox_des.Text};
             AddListAddr(data);
             ClearImputForms();
+        }
+
+        private void SaveList() //Сохранение строк таблицы в базу
+        {
+            dynamic cell = null;
+            dynamic row = null;
+            List<String[]> dataList = new List<String[]>();
+            for (var i = 0; i < listView1.Items.Count; i++)
+            {
+                String[] cellMass = new String[4];
+                for (var j = 0; j < listView1.Items[i].SubItems.Count; j++)
+                {
+                    cell = listView1.Items[i].SubItems[j].Text;
+                    row = listView1.Items[i].Text;
+                    cellMass[j] = cell;
+                }
+                dataList.Add(cellMass);
+            }
+
+            if (WriteAddressBD(dataList))
+            {
+                MessageBox.Show("Готово", "Сохранение", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+            }
+        }
+
+
+        private void ToolStripButton_save_Click(object sender, EventArgs e)
+        {
+            SaveList();
         }
     }
 }

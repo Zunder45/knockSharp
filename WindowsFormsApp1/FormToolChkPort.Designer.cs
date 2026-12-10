@@ -43,7 +43,7 @@
             this.textBox_des = new System.Windows.Forms.TextBox();
             this.textBox_port = new System.Windows.Forms.TextBox();
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
-            this.сохранитьToolStripButton = new System.Windows.Forms.ToolStripButton();
+            this.ToolStripButton_save = new System.Windows.Forms.ToolStripButton();
             this.создатьToolStripButton = new System.Windows.Forms.ToolStripButton();
             this.batt_delitem = new System.Windows.Forms.ToolStripMenuItem();
             this.ToolStripButton_export = new System.Windows.Forms.ToolStripButton();
@@ -171,7 +171,7 @@
             // 
             this.toolStrip1.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.сохранитьToolStripButton,
+            this.ToolStripButton_save,
             this.создатьToolStripButton,
             this.batt_delitem,
             this.ToolStripButton_export,
@@ -182,14 +182,15 @@
             this.toolStrip1.TabIndex = 16;
             this.toolStrip1.Text = "toolStrip1";
             // 
-            // сохранитьToolStripButton
+            // ToolStripButton_save
             // 
-            this.сохранитьToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.сохранитьToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("сохранитьToolStripButton.Image")));
-            this.сохранитьToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.сохранитьToolStripButton.Name = "сохранитьToolStripButton";
-            this.сохранитьToolStripButton.Size = new System.Drawing.Size(23, 22);
-            this.сохранитьToolStripButton.Text = "&Сохранить";
+            this.ToolStripButton_save.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.ToolStripButton_save.Image = ((System.Drawing.Image)(resources.GetObject("ToolStripButton_save.Image")));
+            this.ToolStripButton_save.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.ToolStripButton_save.Name = "ToolStripButton_save";
+            this.ToolStripButton_save.Size = new System.Drawing.Size(23, 22);
+            this.ToolStripButton_save.Text = "&Сохранить";
+            this.ToolStripButton_save.Click += new System.EventHandler(this.ToolStripButton_save_Click);
             // 
             // создатьToolStripButton
             // 
@@ -273,7 +274,7 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox textBox_port;
         private System.Windows.Forms.ToolStrip toolStrip1;
-        private System.Windows.Forms.ToolStripButton сохранитьToolStripButton;
+        private System.Windows.Forms.ToolStripButton ToolStripButton_save;
         private System.Windows.Forms.ToolStripButton создатьToolStripButton;
         private System.Windows.Forms.ToolStripMenuItem batt_delitem;
         private System.Windows.Forms.ToolStripButton ToolStripButton_export;
