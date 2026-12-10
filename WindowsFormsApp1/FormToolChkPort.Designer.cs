@@ -202,7 +202,7 @@
             this.создатьToolStripButton.Name = "создатьToolStripButton";
             this.создатьToolStripButton.Size = new System.Drawing.Size(23, 22);
             this.создатьToolStripButton.Text = "Очистить все";
-            this.создатьToolStripButton.Click += new System.EventHandler(this.создатьToolStripButton_Click);
+            this.создатьToolStripButton.Click += new System.EventHandler(this.ToolStripButton_Click_clear);
             // 
             // batt_delitem
             // 

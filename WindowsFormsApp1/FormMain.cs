@@ -237,16 +237,10 @@ namespace knockSharp
             if (WriteAddressBD(dataList))
             {
                 MessageBox.Show("Готово", "Сохранение", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+                this.Activate();
             }
         }
 
-        private void DeleteSelectItem() //удаление выбьранных строк в таблице
-        {
-            for (int i = listView1.SelectedItems.Count - 1; i >= 0; i--)
-            {
-                listView1.Items.Remove(listView1.SelectedItems[i]);
-            }
-        }
         private void button_add_Click(object sender, EventArgs e) // добавление занчений с полей в таблицу
         {
             if (ChekCompletImputForm())// проверка валедации полей
@@ -424,7 +418,7 @@ namespace knockSharp
         {
             if (listView1.Items.Count == 0)
                 return;
-            DeleteSelectItem();
+            listView1.Items.Remove(listView1.SelectedItems[0]);
         }
 
         private void toolStripMenuItem_ClearList_Click(object sender, EventArgs e) // Очистка таблицы

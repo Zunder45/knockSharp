@@ -245,6 +245,7 @@ namespace knockSharp
         {
             if (!CheckImputPort())
             {
+                MessageBox.Show("Порт введен не верно", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                 return;
             }
             List<string> data = new List<string>() {textBox_port.Text, textBox_des.Text};
@@ -295,7 +296,23 @@ namespace knockSharp
             MessageBox.Show(chkport ? "Открыт" : "Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        private void создатьToolStripButton_Click(object sender, EventArgs e)
+
+        private void batt_delitem_Click(object sender, EventArgs e)
+        {
+            if (listView1.Items.Count == 0)
+                return;
+            listView1.Items.Remove(listView1.SelectedItems[0]);
+        }
+
+        private void listView1_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Delete && listView1.SelectedItems.Count > 0) // Если кнопка нажата и строка выбрана
+            {
+                listView1.Items.Remove(listView1.SelectedItems[0]);
+            }
+        }
+
+        private void ToolStripButton_Click_clear(object sender, EventArgs e)
         {
             if (listView1.Items.Count == 0)
                 return;
@@ -312,27 +329,6 @@ namespace knockSharp
             if (result == DialogResult.Yes)
             {
                 listView1.Items.Clear();
-            }
-        }
-        private void DeleteSelectItem() //удаление выбьранных строк в таблице
-        {
-            for (int i = listView1.SelectedItems.Count - 1; i >= 0; i--)
-            {
-                listView1.Items.Remove(listView1.SelectedItems[i]);
-            }
-        }
-        private void batt_delitem_Click(object sender, EventArgs e)
-        {
-            if (listView1.Items.Count == 0)
-                return;
-            DeleteSelectItem();
-        }
-
-        private void listView1_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Delete && listView1.SelectedItems.Count > 0) // Если кнопка нажата и строка выбрана
-            {
-                listView1.Items.Remove(listView1.SelectedItems[0]);
             }
         }
     }
