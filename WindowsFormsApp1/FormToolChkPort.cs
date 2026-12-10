@@ -259,8 +259,8 @@ namespace knockSharp
 
         private void SaveList() //Сохранение строк таблицы в базу
         {
-            dynamic cell = null;
-            dynamic row = null;
+            dynamic cell;
+            //dynamic row;
             List<String[]> dataList = new List<String[]>();
             for (var i = 0; i < listView1.Items.Count; i++)
             {
@@ -268,7 +268,7 @@ namespace knockSharp
                 for (var j = 0; j < listView1.Items[i].SubItems.Count; j++)
                 {
                     cell = listView1.Items[i].SubItems[j].Text;
-                    row = listView1.Items[i].Text;
+                    //row = listView1.Items[i].Text;
                     cellMass[j] = cell;
                 }
                 dataList.Add(cellMass);
@@ -448,6 +448,7 @@ namespace knockSharp
                     listView1.Items.Clear();
                 }
             }
+
             string json = File.ReadAllText(path);
             JsonArray rows = JsonNode.Parse(json)?.AsArray();
 
@@ -463,8 +464,7 @@ namespace knockSharp
             }
         }
 
-
-        private void открытьToolStripButton_Click(object sender, EventArgs e)
+        private void ToolStripButton_Click_import(object sender, EventArgs e)
         {
             Import();
         }
