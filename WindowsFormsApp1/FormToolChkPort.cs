@@ -1,8 +1,11 @@
 ﻿using Microsoft.Data.Sqlite;
 using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Sockets;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
@@ -330,6 +333,81 @@ namespace knockSharp
             {
                 listView1.Items.Clear();
             }
+        }
+
+        private bool AvailableDB() //Проверка наличии таблицы SQLite
+        {
+            using (var connection = new SqliteConnection("Data Source=app.db"))
+            {
+                connection.Open();
+                var command = connection.CreateCommand();
+                command.CommandText = @"
+                        SELECT count(*) 
+                        FROM sqlite_master 
+                        WHERE type = 'table' AND name = $name;";
+                command.Parameters.AddWithValue("$name", "PortsList");
+
+                // ExecuteScalar возвращает первый столбец первой строки (количество найденных таблиц)
+                long count = (long)command.ExecuteScalar();
+                return count > 0;
+            }
+        }
+
+        private void Export() // Выгрузка адресов мз базы в файл
+        {
+            if (!AvailableDB()) // Проверка на наличие файла базы и таблицы
+            {
+                return;
+            }
+
+            using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+            {
+                saveFileDialog.Title = "Сохранить файл как...";
+                saveFileDialog.Filter = "Текстовые файлы (*.json)|*.json|Все файлы (*.*)|*.*";
+                saveFileDialog.DefaultExt = "json";
+                saveFileDialog.FileName = $"backup_PortsList_{DateTime.Now:yyyy-MM-dd}";
+
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    string filePath = saveFileDialog.FileName;
+
+                    string connStr = "Data Source=app.db";
+                    using (var conn = new SqliteConnection(connStr))
+                    {
+                        //Подключаемся к базе
+                        conn.Open();
+
+                        //Читаем содержимое базы
+                        var selectCmd = conn.CreateCommand();
+                        selectCmd.CommandText = "SELECT * FROM PortsList";
+
+                        var list = new List<object>();
+                        using (var reader = selectCmd.ExecuteReader())
+                        {
+
+                            while (reader.Read())
+                            {
+                                list.Add(new
+                                {
+                                    Port = reader.GetString(1),
+                                    Descript = reader.GetString(2)
+                                });
+                            }
+                        }
+                        var options = new JsonSerializerOptions
+                        {
+                            WriteIndented = true, // Переносы строк и отступы (чтобы файл легко читался)
+                            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping // Чтобы русские буквы не превращались в \u0410
+                        };
+                        string json = JsonSerializer.Serialize(list, options);
+                        File.WriteAllText(filePath, json);
+                    }
+                }
+            }
+        }
+        private void ToolStripButton_export_Click(object sender, EventArgs e)
+        {
+            Export();
         }
     }
 }

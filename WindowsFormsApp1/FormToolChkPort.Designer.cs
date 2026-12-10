@@ -223,6 +223,7 @@
             this.ToolStripButton_export.Name = "ToolStripButton_export";
             this.ToolStripButton_export.Size = new System.Drawing.Size(23, 22);
             this.ToolStripButton_export.Text = "Экспорт";
+            this.ToolStripButton_export.Click += new System.EventHandler(this.ToolStripButton_export_Click);
             // 
             // открытьToolStripButton
             // 
