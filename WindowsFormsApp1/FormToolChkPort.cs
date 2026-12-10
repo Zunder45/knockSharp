@@ -41,7 +41,7 @@ namespace knockSharp
                 return;
 
             bool chkport = CheckPort(textBox_addr.Text, Int32.Parse(listView1.SelectedItems[0].Text));
-            MessageBox.Show(chkport.ToString(), "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(chkport ? "Открыт" : "Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private bool ChekCompletIPForm()
         {
