@@ -114,6 +114,7 @@ namespace knockSharp
                         new List<string> { "443", "false","HTTPS" },
                         new List<string> { "445 ", "false","SMB" },
                         new List<string> { "1701", "false","L2TP" },
+                        new List<string> { "8291", "false","WINBOX" },
                         new List<string> { "3128", "false","PROXY" }
                     };
 
