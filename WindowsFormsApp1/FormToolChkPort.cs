@@ -294,5 +294,46 @@ namespace knockSharp
             bool chkport = CheckPort(textBox_addr.Text, Int32.Parse(port));
             MessageBox.Show(chkport ? "Открыт" : "Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void создатьToolStripButton_Click(object sender, EventArgs e)
+        {
+            if (listView1.Items.Count == 0)
+                return;
+
+            // Вывод диалога с соглащение на удаление все строк
+            DialogResult result = MessageBox.Show(
+                "Вы действительно хотите очистить весь список?",
+                "Подтверждение очистки",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2 // По умолчанию выделена кнопка «Нет» для защиты от случайного нажатия Enter
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                listView1.Items.Clear();
+            }
+        }
+        private void DeleteSelectItem() //удаление выбьранных строк в таблице
+        {
+            for (int i = listView1.SelectedItems.Count - 1; i >= 0; i--)
+            {
+                listView1.Items.Remove(listView1.SelectedItems[i]);
+            }
+        }
+        private void batt_delitem_Click(object sender, EventArgs e)
+        {
+            if (listView1.Items.Count == 0)
+                return;
+            DeleteSelectItem();
+        }
+
+        private void listView1_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Delete && listView1.SelectedItems.Count > 0) // Если кнопка нажата и строка выбрана
+            {
+                listView1.Items.Remove(listView1.SelectedItems[0]);
+            }
+        }
     }
 }

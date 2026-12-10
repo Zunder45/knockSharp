@@ -83,6 +83,7 @@
             this.listView1.UseCompatibleStateImageBehavior = false;
             this.listView1.View = System.Windows.Forms.View.Details;
             this.listView1.DoubleClick += new System.EventHandler(this.listView1_DoubleClick);
+            this.listView1.KeyDown += new System.Windows.Forms.KeyEventHandler(this.listView1_KeyDown);
             // 
             // columnHeader1
             // 
@@ -201,6 +202,7 @@
             this.создатьToolStripButton.Name = "создатьToolStripButton";
             this.создатьToolStripButton.Size = new System.Drawing.Size(23, 22);
             this.создатьToolStripButton.Text = "Очистить все";
+            this.создатьToolStripButton.Click += new System.EventHandler(this.создатьToolStripButton_Click);
             // 
             // batt_delitem
             // 
@@ -211,6 +213,7 @@
             this.batt_delitem.Size = new System.Drawing.Size(28, 25);
             this.batt_delitem.Text = "Удалить адрес";
             this.batt_delitem.ToolTipText = "Удалить выбраный элемент";
+            this.batt_delitem.Click += new System.EventHandler(this.batt_delitem_Click);
             // 
             // ToolStripButton_export
             // 
