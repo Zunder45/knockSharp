@@ -38,10 +38,10 @@
             this.label1 = new System.Windows.Forms.Label();
             this.button_add_port = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.textBox_port = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.textBox_des = new System.Windows.Forms.TextBox();
-            this.textBox_port = new System.Windows.Forms.TextBox();
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
             this.ToolStripButton_save = new System.Windows.Forms.ToolStripButton();
             this.создатьToolStripButton = new System.Windows.Forms.ToolStripButton();
@@ -82,6 +82,7 @@
             this.listView1.TabIndex = 3;
             this.listView1.UseCompatibleStateImageBehavior = false;
             this.listView1.View = System.Windows.Forms.View.Details;
+            this.listView1.DoubleClick += new System.EventHandler(this.listView1_DoubleClick);
             // 
             // columnHeader1
             // 
@@ -135,6 +136,13 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Добавление собственного порта:";
             // 
+            // textBox_port
+            // 
+            this.textBox_port.Location = new System.Drawing.Point(9, 29);
+            this.textBox_port.Name = "textBox_port";
+            this.textBox_port.Size = new System.Drawing.Size(76, 20);
+            this.textBox_port.TabIndex = 11;
+            // 
             // label3
             // 
             this.label3.AutoSize = true;
@@ -159,13 +167,6 @@
             this.textBox_des.Name = "textBox_des";
             this.textBox_des.Size = new System.Drawing.Size(140, 20);
             this.textBox_des.TabIndex = 8;
-            // 
-            // textBox_port
-            // 
-            this.textBox_port.Location = new System.Drawing.Point(9, 29);
-            this.textBox_port.Name = "textBox_port";
-            this.textBox_port.Size = new System.Drawing.Size(76, 20);
-            this.textBox_port.TabIndex = 11;
             // 
             // toolStrip1
             // 

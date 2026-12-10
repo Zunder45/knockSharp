@@ -280,5 +280,19 @@ namespace knockSharp
         {
             SaveList();
         }
+
+        private void listView1_DoubleClick(object sender, EventArgs e)
+        {
+            if (listView1.Items.Count == 0) //Проверка на то что элемент был выбран в listview
+                return;
+            if (!ChekCompletImputForm())
+                return;
+
+            var list = listView1.FocusedItem.SubItems;
+            string port = list[0].Text;
+
+            bool chkport = CheckPort(textBox_addr.Text, Int32.Parse(port));
+            MessageBox.Show(chkport ? "Открыт" : "Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }
