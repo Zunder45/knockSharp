@@ -1,11 +1,12 @@
 ﻿using Microsoft.Data.Sqlite;
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net.Sockets;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
@@ -408,6 +409,64 @@ namespace knockSharp
         private void ToolStripButton_export_Click(object sender, EventArgs e)
         {
             Export();
+        }
+
+        private void Import()
+        {
+            if (!AvailableDB()) // Проврека на наличие базы и таблицы SQLite
+            {
+                return;
+            }
+            string path = "";
+            using (var dialog = new OpenFileDialog())
+            {
+                dialog.Title = "Выберите JSON-файл для импорта";
+                dialog.Filter = "JSON файлы (*.json)|*.json|Все файлы (*.*)|*.*";
+                dialog.DefaultExt = "json";
+
+                // Если нажать "Открыть"
+                if (dialog.ShowDialog() == DialogResult.OK)
+                {
+                    path = dialog.FileName; // Полный путь, например: C:\Users\User\Desktop\data.json
+                }
+                else return;
+            }
+
+            if (listView1.Items.Count > 0)
+            {
+                //Диалок выбора Оставить строки и добавить новые строки из файла или удлисть старые
+                DialogResult result = MessageBox.Show(
+                "Перезаписать текущий список адресов?",
+                "Импорт списка",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2 // По умолчанию выделена кнопка «Нет» для защиты от случайного нажатия Enter
+                );
+
+                if (result == DialogResult.Yes) // Если согласислись с очитской таблицы
+                {
+                    listView1.Items.Clear();
+                }
+            }
+            string json = File.ReadAllText(path);
+            JsonArray rows = JsonNode.Parse(json)?.AsArray();
+
+            if (rows != null)
+            {
+                foreach (var row in rows)
+                {
+                    string port = row?["Port"]?.ToString() ?? "";
+                    string descript = row?["Descript"]?.ToString() ?? "";
+                    List<string> list = new List<string>() {port, descript };
+                    AddListAddr(list);
+                }
+            }
+        }
+
+
+        private void открытьToolStripButton_Click(object sender, EventArgs e)
+        {
+            Import();
         }
     }
 }
