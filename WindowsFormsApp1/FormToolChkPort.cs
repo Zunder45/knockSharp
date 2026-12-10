@@ -1,6 +1,7 @@
 ﻿using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Sockets;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
@@ -114,8 +115,8 @@ namespace knockSharp
                         new List<string> { "443", "false","HTTPS" },
                         new List<string> { "445 ", "false","SMB" },
                         new List<string> { "1701", "false","L2TP" },
-                        new List<string> { "8291", "false","WINBOX" },
-                        new List<string> { "3128", "false","PROXY" }
+                        new List<string> { "3128", "false","PROXY" },
+                        new List<string> { "8291", "false","WINBOX" }
                     };
 
                     var insertCmd = conn.CreateCommand();
@@ -171,7 +172,7 @@ namespace knockSharp
             listView1.BeginUpdate(); // Блокирует перерисовку
 
             ListViewItem item = new ListViewItem(data[0]);  // port
-            item.SubItems.Add(data[2]);                     // des
+            item.SubItems.Add(data[1]);                     // des
             //item.SubItems.Add(data[1]);                     //udp
             listView1.Items.Add(item);
 
@@ -188,7 +189,7 @@ namespace knockSharp
                 {
                     var row = listAddr[i];
 
-                    List<string> data = new List<string>() { row.Item2, row.Item3, row.Item4};
+                    List<string> data = new List<string>() { row.Item2, row.Item4};
 
                     AddListAddr(data);
                 }
@@ -199,6 +200,61 @@ namespace knockSharp
         {
             WritePortsBD();
             LoadTable();
+        }
+
+        private bool WriteAddressBD(List<string[]> listAddr) // Перезапись базы новыми данными
+        {
+            string connStr = "Data Source=app.db";
+            using (var conn = new SqliteConnection(connStr))
+            {
+                //Подключаемся к базе
+                conn.Open();
+
+                var delCmd = conn.CreateCommand();
+                delCmd.CommandText = "DELETE FROM Address";
+                delCmd.ExecuteNonQuery();
+
+                var insertCmd = conn.CreateCommand();
+                for (var i = 0; i < listAddr.Count; i++)
+                {
+                    insertCmd.CommandText = @"INSERT INTO Address (Ip, Port, Udp, Descript)
+                                                VALUES ($ip,$port,$udp,$descript);";
+                    insertCmd.Parameters.AddWithValue("$ip", listAddr[i][0]);
+                    insertCmd.Parameters.AddWithValue("$port", listAddr[i][1]);
+                    insertCmd.Parameters.AddWithValue("$udp", listAddr[i][2]);
+                    insertCmd.Parameters.AddWithValue("$descript", listAddr[i][3]);
+                    insertCmd.ExecuteNonQuery();
+                    insertCmd.Parameters.Clear();
+                }
+            }
+            return true;
+        }
+
+        private bool CheckImputPort()
+        {
+            if (textBox_port.Text.Count() == 0 || Int32.Parse(textBox_port.Text) > 65535)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private void ClearImputForms() //очитска полей ввода 
+        {
+            textBox_port.Text = "";
+            textBox_des.Text = "";
+        }
+
+
+        private void button_add_port_Click(object sender, EventArgs e)
+        {
+            if (!CheckImputPort())
+            {
+                return;
+            }
+            List<string> data = new List<string>() {textBox_port.Text, textBox_des.Text};
+            AddListAddr(data);
+            ClearImputForms();
         }
     }
 }

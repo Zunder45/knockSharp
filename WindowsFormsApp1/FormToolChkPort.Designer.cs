@@ -36,18 +36,25 @@
             this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.button_chk = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
-            this.textBox_port = new System.Windows.Forms.TextBox();
             this.button_add_port = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.textBox_des = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.textBox_des = new System.Windows.Forms.TextBox();
+            this.textBox_port = new System.Windows.Forms.TextBox();
+            this.toolStrip1 = new System.Windows.Forms.ToolStrip();
+            this.сохранитьToolStripButton = new System.Windows.Forms.ToolStripButton();
+            this.создатьToolStripButton = new System.Windows.Forms.ToolStripButton();
+            this.batt_delitem = new System.Windows.Forms.ToolStripMenuItem();
+            this.ToolStripButton_export = new System.Windows.Forms.ToolStripButton();
+            this.открытьToolStripButton = new System.Windows.Forms.ToolStripButton();
             this.groupBox1.SuspendLayout();
+            this.toolStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // textBox_addr
             // 
-            this.textBox_addr.Location = new System.Drawing.Point(12, 24);
+            this.textBox_addr.Location = new System.Drawing.Point(12, 40);
             this.textBox_addr.Name = "textBox_addr";
             this.textBox_addr.Size = new System.Drawing.Size(156, 20);
             this.textBox_addr.TabIndex = 0;
@@ -55,7 +62,7 @@
             // label_addr
             // 
             this.label_addr.AutoSize = true;
-            this.label_addr.Location = new System.Drawing.Point(12, 9);
+            this.label_addr.Location = new System.Drawing.Point(12, 25);
             this.label_addr.Name = "label_addr";
             this.label_addr.Size = new System.Drawing.Size(41, 13);
             this.label_addr.TabIndex = 2;
@@ -68,7 +75,7 @@
             this.columnHeader2});
             this.listView1.HideSelection = false;
             this.listView1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.listView1.Location = new System.Drawing.Point(12, 68);
+            this.listView1.Location = new System.Drawing.Point(12, 84);
             this.listView1.MultiSelect = false;
             this.listView1.Name = "listView1";
             this.listView1.Size = new System.Drawing.Size(237, 122);
@@ -87,7 +94,7 @@
             // 
             // button_chk
             // 
-            this.button_chk.Location = new System.Drawing.Point(174, 22);
+            this.button_chk.Location = new System.Drawing.Point(174, 38);
             this.button_chk.Name = "button_chk";
             this.button_chk.Size = new System.Drawing.Size(75, 23);
             this.button_chk.TabIndex = 4;
@@ -98,18 +105,11 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(12, 52);
+            this.label1.Location = new System.Drawing.Point(12, 68);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(85, 13);
             this.label1.TabIndex = 5;
             this.label1.Text = "Список портов:";
-            // 
-            // textBox_port
-            // 
-            this.textBox_port.Location = new System.Drawing.Point(6, 29);
-            this.textBox_port.Name = "textBox_port";
-            this.textBox_port.Size = new System.Drawing.Size(79, 20);
-            this.textBox_port.TabIndex = 6;
             // 
             // button_add_port
             // 
@@ -119,36 +119,21 @@
             this.button_add_port.TabIndex = 7;
             this.button_add_port.Text = "Добавить";
             this.button_add_port.UseVisualStyleBackColor = true;
+            this.button_add_port.Click += new System.EventHandler(this.button_add_port_Click);
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.textBox_port);
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.textBox_des);
-            this.groupBox1.Controls.Add(this.textBox_port);
             this.groupBox1.Controls.Add(this.button_add_port);
-            this.groupBox1.Location = new System.Drawing.Point(12, 196);
+            this.groupBox1.Location = new System.Drawing.Point(12, 212);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(237, 83);
             this.groupBox1.TabIndex = 8;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Добавление собственного порта:";
-            // 
-            // textBox_des
-            // 
-            this.textBox_des.Location = new System.Drawing.Point(91, 29);
-            this.textBox_des.Name = "textBox_des";
-            this.textBox_des.Size = new System.Drawing.Size(140, 20);
-            this.textBox_des.TabIndex = 8;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(6, 16);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(35, 13);
-            this.label2.TabIndex = 9;
-            this.label2.Text = "Порт:";
             // 
             // label3
             // 
@@ -159,11 +144,96 @@
             this.label3.TabIndex = 10;
             this.label3.Text = "Описание:";
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(6, 16);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(35, 13);
+            this.label2.TabIndex = 9;
+            this.label2.Text = "Порт:";
+            // 
+            // textBox_des
+            // 
+            this.textBox_des.Location = new System.Drawing.Point(91, 29);
+            this.textBox_des.Name = "textBox_des";
+            this.textBox_des.Size = new System.Drawing.Size(140, 20);
+            this.textBox_des.TabIndex = 8;
+            // 
+            // textBox_port
+            // 
+            this.textBox_port.Location = new System.Drawing.Point(9, 29);
+            this.textBox_port.Name = "textBox_port";
+            this.textBox_port.Size = new System.Drawing.Size(76, 20);
+            this.textBox_port.TabIndex = 11;
+            // 
+            // toolStrip1
+            // 
+            this.toolStrip1.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
+            this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.сохранитьToolStripButton,
+            this.создатьToolStripButton,
+            this.batt_delitem,
+            this.ToolStripButton_export,
+            this.открытьToolStripButton});
+            this.toolStrip1.Location = new System.Drawing.Point(0, 0);
+            this.toolStrip1.Name = "toolStrip1";
+            this.toolStrip1.Size = new System.Drawing.Size(261, 25);
+            this.toolStrip1.TabIndex = 16;
+            this.toolStrip1.Text = "toolStrip1";
+            // 
+            // сохранитьToolStripButton
+            // 
+            this.сохранитьToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.сохранитьToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("сохранитьToolStripButton.Image")));
+            this.сохранитьToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.сохранитьToolStripButton.Name = "сохранитьToolStripButton";
+            this.сохранитьToolStripButton.Size = new System.Drawing.Size(23, 22);
+            this.сохранитьToolStripButton.Text = "&Сохранить";
+            // 
+            // создатьToolStripButton
+            // 
+            this.создатьToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.создатьToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("создатьToolStripButton.Image")));
+            this.создатьToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.создатьToolStripButton.Name = "создатьToolStripButton";
+            this.создатьToolStripButton.Size = new System.Drawing.Size(23, 22);
+            this.создатьToolStripButton.Text = "Очистить все";
+            // 
+            // batt_delitem
+            // 
+            this.batt_delitem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.batt_delitem.Image = ((System.Drawing.Image)(resources.GetObject("batt_delitem.Image")));
+            this.batt_delitem.Name = "batt_delitem";
+            this.batt_delitem.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.batt_delitem.Size = new System.Drawing.Size(28, 25);
+            this.batt_delitem.Text = "Удалить адрес";
+            this.batt_delitem.ToolTipText = "Удалить выбраный элемент";
+            // 
+            // ToolStripButton_export
+            // 
+            this.ToolStripButton_export.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.ToolStripButton_export.Image = ((System.Drawing.Image)(resources.GetObject("ToolStripButton_export.Image")));
+            this.ToolStripButton_export.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.ToolStripButton_export.Name = "ToolStripButton_export";
+            this.ToolStripButton_export.Size = new System.Drawing.Size(23, 22);
+            this.ToolStripButton_export.Text = "Экспорт";
+            // 
+            // открытьToolStripButton
+            // 
+            this.открытьToolStripButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.открытьToolStripButton.Image = ((System.Drawing.Image)(resources.GetObject("открытьToolStripButton.Image")));
+            this.открытьToolStripButton.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.открытьToolStripButton.Name = "открытьToolStripButton";
+            this.открытьToolStripButton.Size = new System.Drawing.Size(23, 22);
+            this.открытьToolStripButton.Text = "&Открыть";
+            // 
             // FormToolChkPort
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(261, 283);
+            this.ClientSize = new System.Drawing.Size(261, 300);
+            this.Controls.Add(this.toolStrip1);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.button_chk);
@@ -180,6 +250,8 @@
             this.Load += new System.EventHandler(this.FormToolChkPort_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            this.toolStrip1.ResumeLayout(false);
+            this.toolStrip1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -194,11 +266,17 @@
         private System.Windows.Forms.ColumnHeader columnHeader2;
         private System.Windows.Forms.Button button_chk;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox textBox_port;
         private System.Windows.Forms.Button button_add_port;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.TextBox textBox_des;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.TextBox textBox_port;
+        private System.Windows.Forms.ToolStrip toolStrip1;
+        private System.Windows.Forms.ToolStripButton сохранитьToolStripButton;
+        private System.Windows.Forms.ToolStripButton создатьToolStripButton;
+        private System.Windows.Forms.ToolStripMenuItem batt_delitem;
+        private System.Windows.Forms.ToolStripButton ToolStripButton_export;
+        private System.Windows.Forms.ToolStripButton открытьToolStripButton;
     }
 }
