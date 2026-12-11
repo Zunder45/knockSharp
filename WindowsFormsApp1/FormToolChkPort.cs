@@ -9,6 +9,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 namespace knockSharp
 {
@@ -45,8 +46,11 @@ namespace knockSharp
             if (!ChekCompletImputForm())
                 return;
 
-            bool chkport = CheckPort(textBox_addr.Text, Int32.Parse(listView1.SelectedItems[0].Text));
-            MessageBox.Show(chkport ? "Открыт" : "Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            string address  = textBox_addr.Text;
+            int port        = int.Parse(textBox_port.Text);
+            bool chkport    = CheckPort(address, port);
+
+            MessageBox.Show(chkport ? $"({port}) Открыт" : $"({port}) Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private bool ChekCompletIPForm()
         {
@@ -468,6 +472,16 @@ namespace knockSharp
         private void ToolStripButton_Click_import(object sender, EventArgs e)
         {
             Import();
+        }
+
+        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (listView1.SelectedItems.Count == 0)
+                return;
+
+            var list = listView1.FocusedItem.SubItems;
+            textBox_port.Text = list[0].Text;
+            textBox_des.Text = list[1].Text;
         }
     }
 }
