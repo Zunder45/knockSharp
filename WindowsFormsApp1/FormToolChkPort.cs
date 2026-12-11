@@ -117,8 +117,9 @@ namespace knockSharp
                         new List<string> { "80","HTTP" },
                         new List<string> { "443","HTTPS" },
                         new List<string> { "445 ", "SMB" },
-                        new List<string> { "1701", "L2TP" },
                         new List<string> { "3128" ,"PROXY" },
+                        new List<string> { "3389" ,"RDP" },
+                        new List<string> { "8090" ,"PROXY" },
                         new List<string> { "8291" ,"WINBOX" }
                     };
 
@@ -358,7 +359,7 @@ namespace knockSharp
         {
             if (!AvailableDB()) // Проверка на наличие файла базы и таблицы
             {
-                return;
+                return;     
             }
 
             using (SaveFileDialog saveFileDialog = new SaveFileDialog())
