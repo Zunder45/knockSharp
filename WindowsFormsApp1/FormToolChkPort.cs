@@ -9,7 +9,6 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 namespace knockSharp
 {
@@ -73,9 +72,21 @@ namespace knockSharp
         }
         private bool ChekCompletPortForm()
         {
-            if (listView1.SelectedItems.Count != 0)
+            if (textBox_port.Text == "" || textBox_port.Text.Contains(" "))
+            { // если поле Порт пустое
+                MessageBox.Show("Ошибка в поле 'Порт'", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+                return false;
+            }
+            else
+            {
+
+                if (!int.TryParse(textBox_port.Text, out int number) || number > 65535) // Проверка на то что введенны числа и число не более 65535
+                {
+                    MessageBox.Show("Ошибка в поле 'Порт'", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+                    return false;
+                }
                 return true;
-            else return false;
+            }
         }
 
         private bool ChekCompletImputForm()
@@ -265,7 +276,6 @@ namespace knockSharp
         private void SaveList() //Сохранение строк таблицы в базу
         {
             dynamic cell;
-            //dynamic row;
             List<String[]> dataList = new List<String[]>();
             for (var i = 0; i < listView1.Items.Count; i++)
             {
@@ -273,7 +283,6 @@ namespace knockSharp
                 for (var j = 0; j < listView1.Items[i].SubItems.Count; j++)
                 {
                     cell = listView1.Items[i].SubItems[j].Text;
-                    //row = listView1.Items[i].Text;
                     cellMass[j] = cell;
                 }
                 dataList.Add(cellMass);
@@ -362,9 +371,8 @@ namespace knockSharp
         private void Export() // Выгрузка адресов мз базы в файл
         {
             if (!AvailableDB()) // Проверка на наличие файла базы и таблицы
-            {
                 return;     
-            }
+            
 
             using (SaveFileDialog saveFileDialog = new SaveFileDialog())
             {
@@ -419,9 +427,8 @@ namespace knockSharp
         private void Import()
         {
             if (!AvailableDB()) // Проврека на наличие базы и таблицы SQLite
-            {
                 return;
-            }
+            
             string path = "";
             using (var dialog = new OpenFileDialog())
             {

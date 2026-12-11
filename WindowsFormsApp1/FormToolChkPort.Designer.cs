@@ -136,7 +136,7 @@
             this.groupBox1.Size = new System.Drawing.Size(237, 83);
             this.groupBox1.TabIndex = 8;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Добавление собственного порта:";
+            this.groupBox1.Text = "Cобственый порт:";
             // 
             // textBox_port
             // 
