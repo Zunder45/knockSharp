@@ -50,10 +50,10 @@
             this.открытьToolStripButton = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.ToolStripButton_about = new System.Windows.Forms.ToolStripButton();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.toolStripDropDownButton_tools = new System.Windows.Forms.ToolStripDropDownButton();
             this.toolStripMenuItem_ping = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem_check_port = new System.Windows.Forms.ToolStripMenuItem();
+            this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.toolStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -253,16 +253,6 @@
             this.ToolStripButton_about.Text = "О программе";
             this.ToolStripButton_about.Click += new System.EventHandler(this.ToolStripButton_about_Click);
             // 
-            // checkBox1
-            // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Location = new System.Drawing.Point(178, 213);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(49, 17);
-            this.checkBox1.TabIndex = 16;
-            this.checkBox1.Text = "UDP";
-            this.checkBox1.UseVisualStyleBackColor = true;
-            // 
             // toolStripDropDownButton_tools
             // 
             this.toolStripDropDownButton_tools.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
@@ -289,8 +279,18 @@
             this.toolStripMenuItem_check_port.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem_check_port.Image")));
             this.toolStripMenuItem_check_port.Name = "toolStripMenuItem_check_port";
             this.toolStripMenuItem_check_port.Size = new System.Drawing.Size(180, 22);
-            this.toolStripMenuItem_check_port.Text = "Check port";
+            this.toolStripMenuItem_check_port.Text = "Check port (TCP)";
             this.toolStripMenuItem_check_port.Click += new System.EventHandler(this.toolStripMenuItem_check_port_Click);
+            // 
+            // checkBox1
+            // 
+            this.checkBox1.AutoSize = true;
+            this.checkBox1.Location = new System.Drawing.Point(178, 213);
+            this.checkBox1.Name = "checkBox1";
+            this.checkBox1.Size = new System.Drawing.Size(49, 17);
+            this.checkBox1.TabIndex = 16;
+            this.checkBox1.Text = "UDP";
+            this.checkBox1.UseVisualStyleBackColor = true;
             // 
             // FormMain
             // 

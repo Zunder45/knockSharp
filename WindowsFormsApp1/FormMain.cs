@@ -220,7 +220,6 @@ namespace knockSharp
         private void SaveList() //Сохранение строк таблицы в базу
         {
             dynamic cell;
-            //dynamic row;
             List<String[]> dataList = new List<String[]>();
             for (var i = 0; i < listView1.Items.Count; i++)
             {
@@ -228,7 +227,6 @@ namespace knockSharp
                 for (var j = 0; j < listView1.Items[i].SubItems.Count; j++)
                 {
                     cell = listView1.Items[i].SubItems[j].Text;
-                    //row = listView1.Items[i].Text;
                     cellMass[j] = cell;
                 }
                 dataList.Add(cellMass);
@@ -289,9 +287,8 @@ namespace knockSharp
         private void Export() // Выгрузка адресов мз базы в файл
         {
             if (!AvailableDB()) // Проверка на наличие файла базы и таблицы
-            {
                 return;
-            }
+            
 
             using (SaveFileDialog saveFileDialog = new SaveFileDialog())
             {
@@ -345,9 +342,8 @@ namespace knockSharp
         private void Import()
         {
             if (!AvailableDB()) // Проврека на наличие базы и таблицы SQLite
-            {
                 return;
-            }
+            
             string path = "";
             using (var dialog = new OpenFileDialog())
             {
@@ -375,9 +371,8 @@ namespace knockSharp
                 );
 
                 if (result == DialogResult.Yes) // Если согласислись с очитской таблицы
-                {
                     listView1.Items.Clear();
-                }
+                
             }
             string json = File.ReadAllText(path);
             JsonArray rows = JsonNode.Parse(json)?.AsArray();
@@ -390,7 +385,7 @@ namespace knockSharp
                     string port = row?["Port"]?.ToString() ?? "";
                     string udp = row?["Udp"]?.ToString() ?? "";
                     string descript = row?["Descript"]?.ToString() ?? "";
-                    List<string> list = new List<string>() { ip, port,udp, descript };
+                    List<string> list = new List<string>() { ip, port,udp, descript};
                     AddListAddr(list);
                 }
             }
@@ -444,9 +439,8 @@ namespace knockSharp
         private void KeyDown_del(object sender, KeyEventArgs e) // Удаление убранной позиции из таблицы кнопкой DEL
         {
             if (e.KeyCode == Keys.Delete && listView1.SelectedItems.Count > 0) // Если кнопка нажата и строка выбрана
-            {
                 listView1.Items.Remove(listView1.SelectedItems[0]);
-            }
+            
         }
 
         private void ToolStripButton_export_Click(object sender, EventArgs e) // Запуск процедуры экспорта БД в JSON

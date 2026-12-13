@@ -45,8 +45,11 @@ namespace knockSharp
             if (!ChekCompletImputForm())
                 return;
 
-            bool chkport = CheckPort(textBox_addr.Text, Int32.Parse(listView1.SelectedItems[0].Text));
-            MessageBox.Show(chkport ? "Открыт" : "Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            string address  = textBox_addr.Text;
+            int port        = int.Parse(textBox_port.Text);
+            bool chkport    = CheckPort(address, port);
+
+            MessageBox.Show(chkport ? $"({port}) Открыт" : $"({port}) Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private bool ChekCompletIPForm()
         {
@@ -69,9 +72,21 @@ namespace knockSharp
         }
         private bool ChekCompletPortForm()
         {
-            if (listView1.SelectedItems.Count != 0)
+            if (textBox_port.Text == "" || textBox_port.Text.Contains(" "))
+            { // если поле Порт пустое
+                MessageBox.Show("Ошибка в поле 'Порт'", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+                return false;
+            }
+            else
+            {
+
+                if (!int.TryParse(textBox_port.Text, out int number) || number > 65535) // Проверка на то что введенны числа и число не более 65535
+                {
+                    MessageBox.Show("Ошибка в поле 'Порт'", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+                    return false;
+                }
                 return true;
-            else return false;
+            }
         }
 
         private bool ChekCompletImputForm()
@@ -116,7 +131,7 @@ namespace knockSharp
                         new List<string> { "22","SSH" },
                         new List<string> { "80","HTTP" },
                         new List<string> { "443","HTTPS" },
-                        new List<string> { "445 ", "SMB" },
+                        new List<string> { "445", "SMB" },
                         new List<string> { "3128" ,"PROXY" },
                         new List<string> { "3389" ,"RDP" },
                         new List<string> { "8090" ,"PROXY" },
@@ -229,16 +244,6 @@ namespace knockSharp
             return true;
         }
 
-        private bool CheckImputPort()
-        {
-            if (textBox_port.Text.Count() > 0)
-            {
-                if (Int32.TryParse(textBox_port.Text, out int port) && port <= 65535)
-                    return true;
-            }
-            return false;
-        }
-
         private void ClearImputForms() //очитска полей ввода 
         {
             textBox_port.Text = "";
@@ -248,11 +253,9 @@ namespace knockSharp
 
         private void button_add_port_Click(object sender, EventArgs e)
         {
-            if (!CheckImputPort())
-            {
-                MessageBox.Show("Порт введен не верно", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+            if (!ChekCompletPortForm())
                 return;
-            }
+
             List<string> data = new List<string>() {textBox_port.Text, textBox_des.Text};
             AddListAddr(data);
             ClearImputForms();
@@ -261,7 +264,6 @@ namespace knockSharp
         private void SaveList() //Сохранение строк таблицы в базу
         {
             dynamic cell;
-            //dynamic row;
             List<String[]> dataList = new List<String[]>();
             for (var i = 0; i < listView1.Items.Count; i++)
             {
@@ -269,7 +271,6 @@ namespace knockSharp
                 for (var j = 0; j < listView1.Items[i].SubItems.Count; j++)
                 {
                     cell = listView1.Items[i].SubItems[j].Text;
-                    //row = listView1.Items[i].Text;
                     cellMass[j] = cell;
                 }
                 dataList.Add(cellMass);
@@ -358,9 +359,8 @@ namespace knockSharp
         private void Export() // Выгрузка адресов мз базы в файл
         {
             if (!AvailableDB()) // Проверка на наличие файла базы и таблицы
-            {
                 return;     
-            }
+            
 
             using (SaveFileDialog saveFileDialog = new SaveFileDialog())
             {
@@ -415,9 +415,8 @@ namespace knockSharp
         private void Import()
         {
             if (!AvailableDB()) // Проврека на наличие базы и таблицы SQLite
-            {
                 return;
-            }
+            
             string path = "";
             using (var dialog = new OpenFileDialog())
             {
@@ -468,6 +467,16 @@ namespace knockSharp
         private void ToolStripButton_Click_import(object sender, EventArgs e)
         {
             Import();
+        }
+
+        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (listView1.SelectedItems.Count == 0)
+                return;
+
+            var list = listView1.FocusedItem.SubItems;
+            textBox_port.Text = list[0].Text;
+            textBox_des.Text = list[1].Text;
         }
     }
 }
