@@ -131,7 +131,7 @@ namespace knockSharp
                         new List<string> { "22","SSH" },
                         new List<string> { "80","HTTP" },
                         new List<string> { "443","HTTPS" },
-                        new List<string> { "445 ", "SMB" },
+                        new List<string> { "445", "SMB" },
                         new List<string> { "3128" ,"PROXY" },
                         new List<string> { "3389" ,"RDP" },
                         new List<string> { "8090" ,"PROXY" },
@@ -244,16 +244,6 @@ namespace knockSharp
             return true;
         }
 
-        private bool CheckImputPort()
-        {
-            if (textBox_port.Text.Count() > 0)
-            {
-                if (Int32.TryParse(textBox_port.Text, out int port) && port <= 65535)
-                    return true;
-            }
-            return false;
-        }
-
         private void ClearImputForms() //очитска полей ввода 
         {
             textBox_port.Text = "";
@@ -263,11 +253,9 @@ namespace knockSharp
 
         private void button_add_port_Click(object sender, EventArgs e)
         {
-            if (!CheckImputPort())
-            {
-                MessageBox.Show("Порт введен не верно", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+            if (!ChekCompletPortForm())
                 return;
-            }
+
             List<string> data = new List<string>() {textBox_port.Text, textBox_des.Text};
             AddListAddr(data);
             ClearImputForms();
