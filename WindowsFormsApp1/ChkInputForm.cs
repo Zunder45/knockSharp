@@ -11,25 +11,24 @@ namespace knockSharp
         InvalidInput = 3, // Ошибка ввода (длина, паттерн)
         Unknow       = 10,// Все остальное
     }
-
-    internal class ChkInputForm
+    
+    public class ChkInputForm
     {
-
-        public StatusChk ChkTextboxPort(TextBox textbox)
-        {
-            if (textbox.Text == "" || textbox.Text.Contains(" "))
-                return StatusChk.LengthNull;
-            else
+        public static StatusChk ChkTextboxPort(TextBox textbox)
             {
+                if (textbox.Text == "" || textbox.Text.Contains(" "))
+                    return StatusChk.LengthNull;
+                else
+                {
 
-                if (!int.TryParse(textbox.Text, out int number) || number > 65535) // Проверка на то что введенны числа и число не более 65535
-                    return StatusChk.InvalidInput;
+                    if (!int.TryParse(textbox.Text, out int number) || number > 65535) // Проверка на то что введенны числа и число не более 65535
+                        return StatusChk.InvalidInput;
 
-                return StatusChk.Ok;
-            }            
-        }
-
-        public StatusChk ChkTextboxIP(TextBox textBox_addr)
+                    return StatusChk.Ok;
+                }
+            }
+        
+        public static StatusChk ChkTextboxIP(TextBox textBox_addr)
         {
             string pattern = @"^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$";
 
@@ -44,6 +43,8 @@ namespace knockSharp
             }
             
         }
+        
     }
+
 
 }

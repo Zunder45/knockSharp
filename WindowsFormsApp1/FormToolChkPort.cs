@@ -20,7 +20,7 @@ namespace knockSharp
 
             listView1.FullRowSelect = true; //выделение всей строки при нажатии на нее
             listView1.MultiSelect = false; //запрет на выделения нескольких строк
-
+            
             textBox_addr.Text = addr;
         }
 
@@ -42,7 +42,11 @@ namespace knockSharp
 
         private void button_chk_Click(object sender, EventArgs e)
         {
-            if (!ChekCompletImputForm())
+            //if (!ChekCompletImputForm())
+            //    return;
+            if (ChkInputForm.ChkTextboxIP(textBox_addr) == StatusChk.InvalidInput)
+                return;
+            if(ChkInputForm.ChkTextboxIP(textBox_addr) == StatusChk.LengthNull)
                 return;
 
             string address  = textBox_addr.Text;
