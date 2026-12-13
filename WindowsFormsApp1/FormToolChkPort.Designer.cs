@@ -256,7 +256,7 @@
             this.Name = "FormToolChkPort";
             this.ShowIcon = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Check port";
+            this.Text = "Check port (TCP)";
             this.Load += new System.EventHandler(this.FormToolChkPort_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
