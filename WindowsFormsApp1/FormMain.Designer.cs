@@ -122,6 +122,7 @@
             this.textBox_ports.Name = "textBox_ports";
             this.textBox_ports.Size = new System.Drawing.Size(245, 20);
             this.textBox_ports.TabIndex = 2;
+            this.textBox_ports.Tag = "Порт";
             // 
             // label2
             // 
@@ -138,6 +139,7 @@
             this.textBox_deskript.Name = "textBox_deskript";
             this.textBox_deskript.Size = new System.Drawing.Size(245, 20);
             this.textBox_deskript.TabIndex = 3;
+            this.textBox_deskript.Tag = "Описание";
             // 
             // label3
             // 
@@ -166,6 +168,7 @@
             this.textBox_ip.Name = "textBox_ip";
             this.textBox_ip.Size = new System.Drawing.Size(100, 20);
             this.textBox_ip.TabIndex = 1;
+            this.textBox_ip.Tag = "IP";
             // 
             // toolStrip1
             // 
@@ -270,7 +273,7 @@
             // 
             this.toolStripMenuItem_ping.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem_ping.Image")));
             this.toolStripMenuItem_ping.Name = "toolStripMenuItem_ping";
-            this.toolStripMenuItem_ping.Size = new System.Drawing.Size(180, 22);
+            this.toolStripMenuItem_ping.Size = new System.Drawing.Size(163, 22);
             this.toolStripMenuItem_ping.Text = "Ping";
             this.toolStripMenuItem_ping.Click += new System.EventHandler(this.toolStripMenuItem_ping_Click);
             // 
@@ -278,7 +281,7 @@
             // 
             this.toolStripMenuItem_check_port.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem_check_port.Image")));
             this.toolStripMenuItem_check_port.Name = "toolStripMenuItem_check_port";
-            this.toolStripMenuItem_check_port.Size = new System.Drawing.Size(180, 22);
+            this.toolStripMenuItem_check_port.Size = new System.Drawing.Size(163, 22);
             this.toolStripMenuItem_check_port.Text = "Check port (TCP)";
             this.toolStripMenuItem_check_port.Click += new System.EventHandler(this.toolStripMenuItem_check_port_Click);
             // 

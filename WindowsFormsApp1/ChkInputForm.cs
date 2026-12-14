@@ -18,16 +18,17 @@ namespace knockSharp
     {
         public static StatusChk Status { get; private set; }
 
-        public static bool ChkTextboxPort(TextBox textbox)
+
+        private static bool chkport(string textport)
         {
-            if (textbox.Text == "" || textbox.Text.Count() == 0)
+            if (textport == "" || textport.Count() == 0)
             {
                 Status = StatusChk.LengthNull;
                 return false;
             }
             else
             {
-                if (!int.TryParse(textbox.Text, out int number) || number > 65535 || textbox.Text.Contains(" ")) // Проверка на то что введенны числа и число не более 65535
+                if (!int.TryParse(textport, out int number) || number > 65535 || textport.Contains(" ")) // Проверка на то что введенны числа и число не более 65535
                 {
                     Status = StatusChk.InvalidInput;
                     return false;
@@ -37,7 +38,25 @@ namespace knockSharp
                 return true;
             }
         }
-        
+
+        public static bool ChkTextboxPort(TextBox textbox, bool listtrue = false)
+        {
+            string text = textbox.Text;
+
+            if (listtrue)
+            {
+                string[] ports = text.Split(',', '.'); // разбивка строки в список
+                foreach (string port in ports)
+                {
+                    if (!chkport(port)) { return false;}
+                }
+                return true;
+            }
+            else
+                return chkport(text);
+
+        }
+
         public static bool ChkTextboxIP(TextBox textBox_addr)
         {
             string pattern = @"^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$";

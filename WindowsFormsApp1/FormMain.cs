@@ -241,14 +241,22 @@ namespace knockSharp
 
         private void button_add_Click(object sender, EventArgs e) // добавление занчений с полей в таблицу
         {
-            if (ChekCompletImputForm())// проверка валедации полей
+            if (!ChkInputForm.ChkTextboxIP(textBox_ip))
             {
-                List<string> data = new List<string>() { textBox_ip.Text, textBox_ports.Text, checkBox1.Checked.ToString(), textBox_deskript.Text};
-
-                AddListAddr(data);
-
-                ClearImputForms();
+                Message.ShowStatusChk(ChkInputForm.Status, textBox_ip);
+                return;
             }
+            if (!ChkInputForm.ChkTextboxPort(textBox_ports, true))
+            {
+                Message.ShowStatusChk(ChkInputForm.Status, textBox_ports);
+                return;
+            }
+
+            List<string> data = new List<string>() { textBox_ip.Text, textBox_ports.Text, checkBox1.Checked.ToString(), textBox_deskript.Text};
+
+            AddListAddr(data);
+
+            ClearImputForms();
         }
 
         private void button_send_knock_Click(object sender, EventArgs e)// кнопка запускающая простукивание портов
