@@ -3,6 +3,7 @@ using System.Windows.Forms;
 
 namespace knockSharp
 {
+    
     public enum StatusChk
     {
         Ok           = 0,
@@ -14,37 +15,46 @@ namespace knockSharp
     
     public class ChkInputForm
     {
-        public static StatusChk ChkTextboxPort(TextBox textbox)
+        public static StatusChk Status { get; private set; }
+
+        public static bool ChkTextboxPort(TextBox textbox)
+        {
+            if (textbox.Text == "" || textbox.Text.Contains(" "))
             {
-                if (textbox.Text == "" || textbox.Text.Contains(" "))
-                    return StatusChk.LengthNull;
-                else
-                {
-
-                    if (!int.TryParse(textbox.Text, out int number) || number > 65535) // Проверка на то что введенны числа и число не более 65535
-                        return StatusChk.InvalidInput;
-
-                    return StatusChk.Ok;
-                }
+                Status = StatusChk.LengthNull;
+                return false;
             }
+            else
+            {
+                if (!int.TryParse(textbox.Text, out int number) || number > 65535) // Проверка на то что введенны числа и число не более 65535
+                {
+                    Status = StatusChk.InvalidInput;
+                    return false;
+                }
+
+                Status = StatusChk.Ok;
+                return true;
+            }
+        }
         
-        public static StatusChk ChkTextboxIP(TextBox textBox_addr)
+        public static bool ChkTextboxIP(TextBox textBox_addr)
         {
             string pattern = @"^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$";
 
             if (textBox_addr.Text == "")// если поле IP пустое 
-                return StatusChk.LengthNull;
+            {
+                Status = StatusChk.LengthNull;
+                return false;
+            }
             else
             {
                 if (!Regex.IsMatch(textBox_addr.Text, pattern)) // проверка ip на корректный ввод
-                    return StatusChk.InvalidInput;
-
-                else return StatusChk.Ok;
+                {
+                    Status = StatusChk.InvalidInput; 
+                    return false;
+                } 
+                else Status = StatusChk.Ok; return  true;
             }
-            
         }
-        
     }
-
-
 }

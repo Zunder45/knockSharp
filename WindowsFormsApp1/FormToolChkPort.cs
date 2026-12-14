@@ -2,12 +2,10 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Net.Sockets;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace knockSharp
@@ -20,14 +18,14 @@ namespace knockSharp
 
             listView1.FullRowSelect = true; //выделение всей строки при нажатии на нее
             listView1.MultiSelect = false; //запрет на выделения нескольких строк
-            
+
             textBox_addr.Text = addr;
         }
 
         private static bool CheckPort(string host, int port, int timeout = 2000)
         {
             using (var client = new TcpClient())
-            {
+            { 
                 try
                 {
                     client.ConnectAsync(host, port).Wait(timeout);
@@ -42,12 +40,16 @@ namespace knockSharp
 
         private void button_chk_Click(object sender, EventArgs e)
         {
-            //if (!ChekCompletImputForm())
-            //    return;
-            if (ChkInputForm.ChkTextboxIP(textBox_addr) == StatusChk.InvalidInput)
+            if (!ChkInputForm.ChkTextboxIP(textBox_addr))
+            {
+                Message.ShowStatusChk(ChkInputForm.Status, textBox_addr);
                 return;
-            if(ChkInputForm.ChkTextboxIP(textBox_addr) == StatusChk.LengthNull)
+            }
+            if (!ChkInputForm.ChkTextboxPort(textBox_port))
+            {
+                Message.ShowStatusChk(ChkInputForm.Status, textBox_port);
                 return;
+            }
 
             string address  = textBox_addr.Text;
             int port        = int.Parse(textBox_port.Text);
@@ -55,52 +57,7 @@ namespace knockSharp
 
             MessageBox.Show(chkport ? $"({port}) Открыт" : $"({port}) Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-        private bool ChekCompletIPForm()
-        {
-            string pattern = @"^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$";
 
-            if (textBox_addr.Text == "")// если поле IP пустое 
-            {
-                MessageBox.Show("Поле 'Адрес' пустое", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                return false;
-            }
-            else
-            {
-                if (!Regex.IsMatch(textBox_addr.Text, pattern)) // проверка ip на корректный ввод
-                {
-                    MessageBox.Show("Адрес введен не верно", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                    return false;
-                }
-                else return true;
-            }
-        }
-        private bool ChekCompletPortForm()
-        {
-            if (textBox_port.Text == "" || textBox_port.Text.Contains(" "))
-            { // если поле Порт пустое
-                MessageBox.Show("Ошибка в поле 'Порт'", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                return false;
-            }
-            else
-            {
-
-                if (!int.TryParse(textBox_port.Text, out int number) || number > 65535) // Проверка на то что введенны числа и число не более 65535
-                {
-                    MessageBox.Show("Ошибка в поле 'Порт'", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                    return false;
-                }
-                return true;
-            }
-        }
-
-        private bool ChekCompletImputForm()
-        {
-            if (!ChekCompletIPForm())
-                return false;
-            if (!ChekCompletPortForm()) 
-                return false;
-            return true;
-        }
 
         private void WritePortsBD()
         {
@@ -257,8 +214,16 @@ namespace knockSharp
 
         private void button_add_port_Click(object sender, EventArgs e)
         {
-            if (!ChekCompletPortForm())
+            if (!ChkInputForm.ChkTextboxIP(textBox_addr))
+            {
+                Message.ShowStatusChk(ChkInputForm.Status, textBox_addr);
                 return;
+            }
+            if (!ChkInputForm.ChkTextboxPort(textBox_port))
+            {
+                Message.ShowStatusChk(ChkInputForm.Status, textBox_port);
+                return;
+            }
 
             List<string> data = new List<string>() {textBox_port.Text, textBox_des.Text};
             AddListAddr(data);
@@ -296,8 +261,17 @@ namespace knockSharp
         {
             if (listView1.Items.Count == 0) //Проверка на то что элемент был выбран в listview
                 return;
-            if (!ChekCompletImputForm())
+
+            if (!ChkInputForm.ChkTextboxIP(textBox_addr))
+            {
+                Message.ShowStatusChk(ChkInputForm.Status, textBox_addr);
                 return;
+            }
+            if (!ChkInputForm.ChkTextboxPort(textBox_port))
+            {
+                Message.ShowStatusChk(ChkInputForm.Status, textBox_port);
+                return;
+            }
 
             var list = listView1.FocusedItem.SubItems;
             string port = list[0].Text;

@@ -58,6 +58,7 @@
             this.textBox_addr.Name = "textBox_addr";
             this.textBox_addr.Size = new System.Drawing.Size(156, 20);
             this.textBox_addr.TabIndex = 0;
+            this.textBox_addr.Tag = "Адрес";
             // 
             // label_addr
             // 
@@ -144,6 +145,7 @@
             this.textBox_port.Name = "textBox_port";
             this.textBox_port.Size = new System.Drawing.Size(76, 20);
             this.textBox_port.TabIndex = 11;
+            this.textBox_port.Tag = "Порт";
             // 
             // label3
             // 
@@ -169,6 +171,7 @@
             this.textBox_des.Name = "textBox_des";
             this.textBox_des.Size = new System.Drawing.Size(140, 20);
             this.textBox_des.TabIndex = 8;
+            this.textBox_des.Tag = "Описание";
             // 
             // toolStrip1
             // 

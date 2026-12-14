@@ -153,16 +153,16 @@
   </data>
   <data name="batt_delitem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHVSURBVDhPY2hoaKAIYxUkBWMVJAUzNNTVMTTW1TI11tUx
-        Q2gEbqqHYjRxsNraWqaG+noGhprmFoaq9g6GyjYgboXgihbcGKKmHaynvqmJgWFCRjrznGBf/YUxAZZL
-        4gPMlyUFWKxICbBYlQrE6QEWq4F4VVqAxUogf0VygMXShADzxfGBVvOCfLUai0sYGKolxdxvOOs8f1MQ
-        9Pdtns+vj8V+f76U+/35Vun353sVkAbirxV+fz6X+v15X+T353WOz69X+SF/rxnJ3WuOjWZi8GVgCLrq
-        qvj2RZLxv5fJBn/fZRr++5ht+O9zHhDnQ+iPOYb/3mUY/nuVYvjvaZzBnydxpv/O6Ak9r4tLZGMIZmAI
-        vmIk9vG5r/r/536q/18Hq/1/G6r2/30EAr8NV/v/JkTt/6sgtf9PfVT/P/PT/H9eTeB1bVwSG4MVA4Nt
-        LwPD1dkMDO/nMjC8WsDE8GYRM8ObxawMb5awATGQBrEXA8UWAuWAal7OZ2D40M7AcLogKZmJISkpidHb
-        00vMx8tLFoilfTy9pH3xYLC8l7est5eXcHEJMBBbW1sZOjs7EbiLAEZS29QIjMY6YEKqq61lJAfXgxIS
-        tuRJCsYqSArGKkg8bmAAANWtnnay1WgwAAAAAElFTkSuQmCC
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
+        wgAADsIBFShKgAAAAdVJREFUOE9jaGhooAhjFSQFYxUkBTM01NUxNNbVMjXW1TFDaARuqodiNHGw2tpa
+        pob6egaGmuYWhqr2DobKNiBuheCKFtwYoqYdrKe+qYmBYUJGOvOcYF/9hTEBlkviA8yXJQVYrEgJsFiV
+        CsTpARargXhVWoDFSiB/RXKAxdKEAPPF8YFW84J8tRqLSxgYqiXF3G846zx/UxD0922ez6+PxX5/vpT7
+        /flW6ffnexWQBuKvFX5/Ppf6/Xlf5PfndY7Pr1f5IX+vGcnda46NZmLwZWAIuuqq+PZFkvG/l8kGf99l
+        Gv77mG3473MeEOdD6I85hv/eZRj+e5Vi+O9pnMGfJ3Gm/87oCT2vi0tkYwhmYAi+YiT28bmv+v/nfqr/
+        Xwer/X8bqvb/fQQCvw1X+/8mRO3/qyC1/099VP8/89P8f15N4HVtXBIbgxUDg20vA8PV2QwM7+cyMLxa
+        wMTwZhEzw5vFrAxvlrABMZAGsRcDxRYC5YBqXs5nYPjQzsBwuiApmYkhKSmJ0dvTS8zHy0sWiKV9PL2k
+        ffFgsLyXt6y3l5dwcQkwEFtbWxk6OzsRuIsARlLb1AiMxjpgQqqrrWUkB9eDEhK25EkKxipICsYqSDxu
+        YAAA1a2edrLVaDAAAAAASUVORK5CYII=
 </value>
   </data>
   <data name="ToolStripButton_export.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
