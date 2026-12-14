@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace knockSharp
@@ -19,14 +20,14 @@ namespace knockSharp
 
         public static bool ChkTextboxPort(TextBox textbox)
         {
-            if (textbox.Text == "" || textbox.Text.Contains(" "))
+            if (textbox.Text == "" || textbox.Text.Count() == 0)
             {
                 Status = StatusChk.LengthNull;
                 return false;
             }
             else
             {
-                if (!int.TryParse(textbox.Text, out int number) || number > 65535) // Проверка на то что введенны числа и число не более 65535
+                if (!int.TryParse(textbox.Text, out int number) || number > 65535 || textbox.Text.Contains(" ")) // Проверка на то что введенны числа и число не более 65535
                 {
                     Status = StatusChk.InvalidInput;
                     return false;

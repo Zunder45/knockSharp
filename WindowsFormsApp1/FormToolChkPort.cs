@@ -246,9 +246,8 @@ namespace knockSharp
             }
 
             if (WriteAddressBD(dataList))
-            {
                 MessageBox.Show("Готово", "Сохранение", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-            }
+            
         }
 
 
@@ -291,9 +290,8 @@ namespace knockSharp
         private void listView1_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Delete && listView1.SelectedItems.Count > 0) // Если кнопка нажата и строка выбрана
-            {
                 listView1.Items.Remove(listView1.SelectedItems[0]);
-            }
+            
         }
 
         private void ToolStripButton_Click_clear(object sender, EventArgs e)
@@ -311,9 +309,7 @@ namespace knockSharp
             );
 
             if (result == DialogResult.Yes)
-            {
                 listView1.Items.Clear();
-            }
         }
 
         private bool AvailableDB() //Проверка наличии таблицы SQLite
