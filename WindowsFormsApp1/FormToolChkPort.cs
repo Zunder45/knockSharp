@@ -31,7 +31,7 @@ namespace knockSharp
                     client.ConnectAsync(host, port).Wait(timeout);
                     return client.Connected;
                 }
-                catch (Exception ex) 
+                catch
                 {
                     return false;
                 }

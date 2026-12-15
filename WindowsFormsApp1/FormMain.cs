@@ -38,7 +38,7 @@ namespace knockSharp
                 {
                     var row = listAddr[i];
 
-                    List<string> data = new List<string>() {row.Item2, row.Item3, row.Item4, row.Item5};
+                    List<string> data = new List<string>() { row.Item2, row.Item3, row.Item4, row.Item5 };
 
                     AddListAddr(data);
                 }
@@ -46,7 +46,7 @@ namespace knockSharp
         }
 
         //Список портов для Check port
-        
+
 
 
         List<(int, string, string, string, string)> ReadAddressBD()
@@ -134,42 +134,32 @@ namespace knockSharp
             listView1.EndUpdate(); // Восстанавливает перерисовку
         }
 
-        private bool KnockUDP (string ip, string[] ports) // Отправка покетов по UDP
-        {
-            foreach (var item in ports)
+        private bool KnockUDP(string ip, string port) // Отправка покетов по UDP
+        {            
+            using (var client = new UdpClient())
             {
-                using (var client = new UdpClient())
-                {
-                    byte[] data = new byte[] { 1 }; // Любой 1 байт полезной нагрузки
-                    client.Send(data, data.Length, ip, int.Parse(item));
-                }
+                byte[] data = new byte[] { 1 }; // Любой 1 байт полезной нагрузки
+                client.Send(data, data.Length, ip, int.Parse(port));
             }
+            
             return true;
         }
-        private bool KnockTCP(string ip, string[] ports) // Отправка покетов по TCP
+        private bool KnockTCP(string ip, string port) // Отправка покетов по TCP
         {
-            foreach (var item in ports)
+            using (var client = new TcpClient())
             {
-                using (var client = new TcpClient())
-                {
-                    client.ConnectAsync(ip, Int32.Parse(item)).Wait(100); // Отпрвка SYN
-                }
+                client.ConnectAsync(ip, Int32.Parse(port)).Wait(100);
+                return true;
             }
-            return true;
         }
 
 
-        private bool Knocking(string ip, string[] ports, bool udp)// простукивание протов
+        private bool Knocking(string ip, string port, bool udp)// простукивание протов
         {
             if (udp) // Если поле UDP True
-            {
-                KnockUDP(ip,ports);
-            }
+                return KnockUDP(ip, port);
             else 
-            {
-                KnockTCP(ip,ports);
-            }
-            return true;
+                return KnockTCP(ip, port);
         }
 
         private void SaveList() //Сохранение строк таблицы в базу
@@ -227,15 +217,12 @@ namespace knockSharp
                 return;
             }
 
-            if (Knocking(textBox_ip.Text, textBox_ports.Text.Split(',', '.'), checkBox1.Checked)) // Проверка на положительную работу knocking
-            {
-                MessageBox.Show("Готово", "Отправка",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information,
-                    MessageBoxDefaultButton.Button1,
-                    MessageBoxOptions.DefaultDesktopOnly);
-             }
-         }
+            var ports   = textBox_ports.Text.Split(',', '.');
+            
+            foreach (var item in ports)
+                Knocking(textBox_ip.Text,item, checkBox1.Checked);
+            Message.ShowInfo("Отправлено");
+        }
         
 
         private bool AvailableDB() //Проверка наличии таблицы SQLite
@@ -412,7 +399,6 @@ namespace knockSharp
         {
             if (e.KeyCode == Keys.Delete && listView1.SelectedItems.Count > 0) // Если кнопка нажата и строка выбрана
                 listView1.Items.Remove(listView1.SelectedItems[0]);
-            
         }
 
         private void ToolStripButton_export_Click(object sender, EventArgs e) // Запуск процедуры экспорта БД в JSON
@@ -441,14 +427,22 @@ namespace knockSharp
             string[] ports  = list[1].Text.Split(',', '.');
             bool udp        = Boolean.Parse(list[2].Text);
 
-            if (Knocking(ip, ports, udp)) // проверка что knocking прошел успешно
+            if (!ChkInputForm.ChkTextboxIP(textBox_ip))
             {
-                MessageBox.Show("Готово", "Отправка",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information,
-                    MessageBoxDefaultButton.Button1,
-                    MessageBoxOptions.DefaultDesktopOnly);
+                Message.ShowStatusChk(ChkInputForm.Status, textBox_ip);
+                return;
             }
+            if (!ChkInputForm.ChkTextboxPort(textBox_ports, true))
+            {
+                Message.ShowStatusChk(ChkInputForm.Status, textBox_ports);
+                return;
+            }
+
+            foreach (var item in ports)
+                Knocking(textBox_ip.Text, item, checkBox1.Checked);
+
+            Message.ShowInfo("Отправлено");
+
         }
         private void ShowDialigNoSaveExit()
         {

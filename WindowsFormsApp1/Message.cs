@@ -1,4 +1,5 @@
-﻿using System.Windows.Forms;
+﻿using System.Net.Sockets;
+using System.Windows.Forms;
 
 namespace knockSharp
 {
@@ -44,6 +45,43 @@ namespace knockSharp
                         MessageBoxOptions.DefaultDesktopOnly);
                     return false;
             }
+            return false;
+        }
+        
+        public static bool ShowStatusKnock(SocketError status)
+        {
+            switch (status)
+            {
+                default:
+                    MessageBox.Show($"{status}",
+                        "Сообщение",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information,
+                        MessageBoxDefaultButton.Button1,
+                        MessageBoxOptions.DefaultDesktopOnly);
+                    return false;
+            }
+        }
+        
+        public static bool ShowInfo(string text)
+        {
+            MessageBox.Show($"{text}",
+                "Сообщение",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information,
+                MessageBoxDefaultButton.Button1,
+                MessageBoxOptions.DefaultDesktopOnly);
+            return false;
+        }
+
+        public static bool ShowError(string text)
+        {
+            MessageBox.Show($"{text}",
+                "Ошибка",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error,
+                MessageBoxDefaultButton.Button1,
+                MessageBoxOptions.DefaultDesktopOnly);
             return false;
         }
     }
