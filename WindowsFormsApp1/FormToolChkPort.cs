@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net;
 using System.Net.Sockets;
 using System.Text.Encodings.Web;
 using System.Text.Json;
@@ -22,18 +23,25 @@ namespace knockSharp
             textBox_addr.Text = addr;
         }
 
-        private static bool CheckPort(string host, int port, int timeout = 2000)
+        private static (bool IsConnect, SocketError Error) CheckPort(string host, int port, int timeout = 2000)
         {
             using (var client = new TcpClient())
             { 
                 try
                 {
                     client.ConnectAsync(host, port).Wait(timeout);
-                    return client.Connected;
+                    if (client.Connected)
+                        return (client.Connected, SocketError.Success);
+                    else
+                        return (false, SocketError.NotConnected);
                 }
-                catch
+                catch (AggregateException ex)
                 {
-                    return false;
+                    if (ex.InnerException is SocketException socketEx)
+                        return (false, socketEx.SocketErrorCode);
+                    else
+                        return (false, SocketError.SocketError);
+
                 }
             }
         }
@@ -53,9 +61,11 @@ namespace knockSharp
 
             string address  = textBox_addr.Text;
             int port        = int.Parse(textBox_port.Text);
-            bool chkport    = CheckPort(address, port);
+            var chkport    = CheckPort(address, port);
 
-            MessageBox.Show(chkport ? $"({port}) Открыт" : $"({port}) Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Message.ShowStatusKnock(chkport.IsConnect,chkport.Error);
+
+            //MessageBox.Show(chkport ? $"({port}) Открыт" : $"({port}) Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
 
@@ -273,10 +283,13 @@ namespace knockSharp
             }
 
             var list = listView1.FocusedItem.SubItems;
-            string port = list[0].Text;
+            Int32 port = Int32.Parse(list[0].Text);
 
-            bool chkport = CheckPort(textBox_addr.Text, Int32.Parse(port));
-            MessageBox.Show(chkport ? "Открыт" : "Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            var chkport = CheckPort(textBox_addr.Text, port);
+            Message.ShowStatusKnock(chkport.IsConnect, chkport.Error);
+
+            //bool chkport = CheckPort(textBox_addr.Text, Int32.Parse(port));
+            //MessageBox.Show(chkport ? "Открыт" : "Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
 

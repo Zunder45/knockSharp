@@ -48,18 +48,27 @@ namespace knockSharp
             return false;
         }
         
-        public static bool ShowStatusKnock(SocketError status)
+        public static bool ShowStatusKnock(bool IsConnect, SocketError Status)
         {
-            switch (status)
+            if (IsConnect)
             {
-                default:
-                    MessageBox.Show($"{status}",
+                MessageBox.Show($"{Status}",
                         "Сообщение",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information,
                         MessageBoxDefaultButton.Button1,
                         MessageBoxOptions.DefaultDesktopOnly);
-                    return false;
+                return true;
+            }
+            else
+            {
+                MessageBox.Show($"{Status}",
+                        "Ошибка",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error,
+                        MessageBoxDefaultButton.Button1,
+                        MessageBoxOptions.DefaultDesktopOnly);
+                return true;
             }
         }
         
