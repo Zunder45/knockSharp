@@ -7,7 +7,6 @@ using System.Net.Sockets;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -122,50 +121,6 @@ namespace knockSharp
             checkBox1.Checked = false;
         }
 
-        private bool ChekCompletIPForm()
-        {
-            string pattern = @"^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$";
-
-            if (textBox_ip.Text == "")// если поле IP пустое 
-            {
-                MessageBox.Show("Поле 'IP адрес' пустое", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                return false;
-            }
-            else
-            {
-                if (!Regex.IsMatch(textBox_ip.Text, pattern)) // проверка ip на корректный ввод
-                {
-                    MessageBox.Show("IP введен не верно", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                    return false;
-                }
-                else return true;
-            }
-        }
-
-        private bool ChekCompletImputForm() // проверка корректных данных в полях ввода
-        {
-            if (!ChekCompletIPForm())
-                return false;
-            
-            if (textBox_ports.Text == "" || textBox_ports.Text.Contains(" "))
-            { // если поле Порт пустое
-                MessageBox.Show("Ошибка в поле 'Порт'", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                return false;
-            }
-            else
-            {
-                string[] ports = textBox_ports.Text.Split(',', '.'); // разбивка строки в список
-                foreach (string port in ports)
-                {
-                    if (!int.TryParse(port, out int number) || number > 65535) // Проверка на то что введенны числа и число не более 65535
-                    {
-                        MessageBox.Show("Ошибка в поле 'Порт'", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                        return false;
-                    }
-                }
-            }
-            return true;
-        }
         private void AddListAddr(List<string> data) // Добавление запсей в таблицу
         {
             listView1.BeginUpdate(); // Блокирует перерисовку
@@ -261,18 +216,27 @@ namespace knockSharp
 
         private void button_send_knock_Click(object sender, EventArgs e)// кнопка запускающая простукивание портов
         {
-            if (ChekCompletImputForm()) // Проверка на заполнение портов
+            if (!ChkInputForm.ChkTextboxIP(textBox_ip))
             {
-                if (Knocking(textBox_ip.Text.Replace(" ", ""), textBox_ports.Text.Split(',', '.'), checkBox1.Checked)) // Проверка на положительную работу knocking
-                {
-                    MessageBox.Show("Готово", "Отправка",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information,
-                        MessageBoxDefaultButton.Button1,
-                        MessageBoxOptions.DefaultDesktopOnly);
-                }
+                Message.ShowStatusChk(ChkInputForm.Status, textBox_ip);
+                return;
             }
-        }
+            if (!ChkInputForm.ChkTextboxPort(textBox_ports, true))
+            {
+                Message.ShowStatusChk(ChkInputForm.Status, textBox_ports);
+                return;
+            }
+
+            if (Knocking(textBox_ip.Text, textBox_ports.Text.Split(',', '.'), checkBox1.Checked)) // Проверка на положительную работу knocking
+            {
+                MessageBox.Show("Готово", "Отправка",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information,
+                    MessageBoxDefaultButton.Button1,
+                    MessageBoxOptions.DefaultDesktopOnly);
+             }
+         }
+        
 
         private bool AvailableDB() //Проверка наличии таблицы SQLite
         {
@@ -543,8 +507,16 @@ namespace knockSharp
 
         private async void toolStripMenuItem_ping_Click(object sender, EventArgs e)
         {
-            if(!ChekCompletIPForm())
+            if (!ChkInputForm.ChkTextboxIP(textBox_ip))
+            {
+                Message.ShowStatusChk(ChkInputForm.Status, textBox_ip);
                 return;
+            }
+            if (!ChkInputForm.ChkTextboxPort(textBox_ports, true))
+            {
+                Message.ShowStatusChk(ChkInputForm.Status, textBox_ports);
+                return;
+            }
 
             var reply = await PingHostAsyc(textBox_ip.Text);
             if (reply == IPStatus.Success)
