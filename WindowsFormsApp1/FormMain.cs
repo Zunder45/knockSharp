@@ -130,34 +130,7 @@ namespace knockSharp
             listView1.EndUpdate(); // Восстанавливает перерисовку
         }
 
-        private bool KnockUDP(string ip, string port) // Отправка покетов по UDP
-        {            
-            using (var client = new UdpClient())
-            {
-                byte[] data = new byte[] { 1 }; // Любой 1 байт полезной нагрузки
-                client.Send(data, data.Length, ip, int.Parse(port));
-            }
-            
-            return true;
-        }
-        private bool KnockTCP(string ip, string port) // Отправка покетов по TCP
-        {
-            using (var client = new TcpClient())
-            {
-                client.ConnectAsync(ip, Int32.Parse(port)).Wait(100);
-                return true;
-            }
-        }
-
-
-        private bool Knocking(string ip, string port, bool udp)// простукивание протов
-        {
-            if (udp) // Если поле UDP True
-                return KnockUDP(ip, port);
-            else 
-                return KnockTCP(ip, port);
-        }
-
+       
         private void SaveList() //Сохранение строк таблицы в базу
         {
             dynamic cell;
@@ -214,8 +187,6 @@ namespace knockSharp
 
             var ports   = textBox_ports.Text.Split(',', '.');
 
-            //foreach (var item in ports)
-            //    Knocking(textBox_ip.Text,item, checkBox1.Checked);
             NetTool.Knocking(textBox_ip.Text, ports, checkBox1.Checked);
 
             Message.ShowInfo("Отправлено");
@@ -435,12 +406,12 @@ namespace knockSharp
                 return;
             }
 
-            foreach (var item in ports)
-                Knocking(textBox_ip.Text, item, checkBox1.Checked);
+            NetTool.Knocking(textBox_ip.Text, ports, checkBox1.Checked);
 
             Message.ShowInfo("Отправлено");
 
         }
+
         private void ShowDialigNoSaveExit()
         {
             DialogResult result = MessageBox.Show(
@@ -480,21 +451,7 @@ namespace knockSharp
             else ShowDialigNoSaveExit();
         }
 
-        private static async Task<IPStatus> PingHostAsyc(string host, int timeout = 2000)
-        {
-            using (var ping = new Ping())
-            {
-                try 
-                {
-                    PingReply reply = await ping.SendPingAsync(host, timeout);
-                    return reply.Status;
-                }
-                catch
-                {
-                    return IPStatus.Unknown;
-                }
-            }
-        }
+        
 
         private async void toolStripMenuItem_ping_Click(object sender, EventArgs e)
         {
@@ -509,7 +466,7 @@ namespace knockSharp
                 return;
             }
 
-            var reply = await PingHostAsyc(textBox_ip.Text);
+            var reply = await NetTool.Ping(textBox_ip.Text);
             if (reply == IPStatus.Success)
                 MessageBox.Show("Готово", "Ping", MessageBoxButtons.OK, MessageBoxIcon.Information);
             else

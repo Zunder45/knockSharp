@@ -2,7 +2,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.Net.NetworkInformation;
 using System.Net.Sockets;
+using System.Threading.Tasks;
 
 namespace knockSharp
 {
@@ -10,7 +12,6 @@ namespace knockSharp
 
     public class NetTool
     {
-
         public static void Knocking(string ip, string[] ports, bool udp)
         {
             foreach (var item in ports)
@@ -47,6 +48,26 @@ namespace knockSharp
             }
         }
 
+        public async static Task<IPStatus> Ping(string address)
+        {
+            var reply = await PingHostAsyc(address);
+            return reply;
+        }
 
+        private static async Task<IPStatus> PingHostAsyc(string host, int timeout = 2000)
+        {
+            using (var ping = new Ping())
+            {
+                try
+                {
+                    PingReply reply = await ping.SendPingAsync(host, timeout);
+                    return reply.Status;
+                }
+                catch
+                {
+                    return IPStatus.Unknown;
+                }
+            }
+        }
     }
 }
