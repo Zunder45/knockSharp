@@ -72,10 +72,10 @@ namespace knockSharp
             }
         }
         
-        public static bool ShowInfo(string text)
+        public static bool ShowInfo(string text, string head = "Сообщение")
         {
             MessageBox.Show($"{text}",
-                "Сообщение",
+                $"{head}",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information,
                 MessageBoxDefaultButton.Button1,

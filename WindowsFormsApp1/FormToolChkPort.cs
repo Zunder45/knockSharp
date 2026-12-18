@@ -64,8 +64,6 @@ namespace knockSharp
             var chkport    = CheckPort(address, port);
 
             Message.ShowStatusKnock(chkport.IsConnect,chkport.Error);
-
-            //MessageBox.Show(chkport ? $"({port}) Открыт" : $"({port}) Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
 
@@ -256,8 +254,7 @@ namespace knockSharp
             }
 
             if (WriteAddressBD(dataList))
-                MessageBox.Show("Готово", "Сохранение", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-            
+                Message.ShowInfo("Готово", "Сохранение");
         }
 
 
@@ -287,9 +284,6 @@ namespace knockSharp
 
             var chkport = CheckPort(textBox_addr.Text, port);
             Message.ShowStatusKnock(chkport.IsConnect, chkport.Error);
-
-            //bool chkport = CheckPort(textBox_addr.Text, Int32.Parse(port));
-            //MessageBox.Show(chkport ? "Открыт" : "Закрыт", "ChkPort", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
 

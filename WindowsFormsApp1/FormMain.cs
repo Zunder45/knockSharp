@@ -45,10 +45,6 @@ namespace knockSharp
             }
         }
 
-        //Список портов для Check port
-
-
-
         List<(int, string, string, string, string)> ReadAddressBD()
         {
             string connStr = "Data Source=app.db";
@@ -179,8 +175,7 @@ namespace knockSharp
 
             if (WriteAddressBD(dataList))
             {
-                MessageBox.Show("Готово", "Сохранение", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                this.Activate();
+                Message.ShowInfo("Готово", "Сохранение");
             }
         }
 
@@ -218,9 +213,11 @@ namespace knockSharp
             }
 
             var ports   = textBox_ports.Text.Split(',', '.');
-            
-            foreach (var item in ports)
-                Knocking(textBox_ip.Text,item, checkBox1.Checked);
+
+            //foreach (var item in ports)
+            //    Knocking(textBox_ip.Text,item, checkBox1.Checked);
+            NetTool.Knocking(textBox_ip.Text, ports, checkBox1.Checked);
+
             Message.ShowInfo("Отправлено");
         }
         
