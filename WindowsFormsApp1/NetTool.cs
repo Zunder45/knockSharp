@@ -1,15 +1,10 @@
-﻿
-
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Threading.Tasks;
 
 namespace knockSharp
 {
-
-
     public class NetTool
     {
         public static void Knocking(string ip, string[] ports, bool udp)
@@ -66,6 +61,29 @@ namespace knockSharp
                 catch
                 {
                     return IPStatus.Unknown;
+                }
+            }
+        }
+
+        public static (bool IsConnect, SocketError Error) CheckPort(string host, int port, int timeout = 2000)
+        {
+            using (var client = new TcpClient())
+            {
+                try
+                {
+                    client.ConnectAsync(host, port).Wait(timeout);
+                    if (client.Connected)
+                        return (client.Connected, SocketError.Success);
+                    else
+                        return (false, SocketError.NotConnected);
+                }
+                catch (AggregateException ex)
+                {
+                    if (ex.InnerException is SocketException socketEx)
+                        return (false, socketEx.SocketErrorCode);
+                    else
+                        return (false, SocketError.SocketError);
+
                 }
             }
         }

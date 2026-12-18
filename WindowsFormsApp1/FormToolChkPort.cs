@@ -23,29 +23,7 @@ namespace knockSharp
             textBox_addr.Text = addr;
         }
 
-        private static (bool IsConnect, SocketError Error) CheckPort(string host, int port, int timeout = 2000)
-        {
-            using (var client = new TcpClient())
-            { 
-                try
-                {
-                    client.ConnectAsync(host, port).Wait(timeout);
-                    if (client.Connected)
-                        return (client.Connected, SocketError.Success);
-                    else
-                        return (false, SocketError.NotConnected);
-                }
-                catch (AggregateException ex)
-                {
-                    if (ex.InnerException is SocketException socketEx)
-                        return (false, socketEx.SocketErrorCode);
-                    else
-                        return (false, SocketError.SocketError);
-
-                }
-            }
-        }
-
+       
         private void button_chk_Click(object sender, EventArgs e)
         {
             if (!ChkInputForm.ChkTextboxIP(textBox_addr))
@@ -61,7 +39,7 @@ namespace knockSharp
 
             string address  = textBox_addr.Text;
             int port        = int.Parse(textBox_port.Text);
-            var chkport    = CheckPort(address, port);
+            var chkport    = NetTool.CheckPort(address, port);
 
             Message.ShowStatusKnock(chkport.IsConnect,chkport.Error);
         }
@@ -282,7 +260,7 @@ namespace knockSharp
             var list = listView1.FocusedItem.SubItems;
             Int32 port = Int32.Parse(list[0].Text);
 
-            var chkport = CheckPort(textBox_addr.Text, port);
+            var chkport = NetTool.CheckPort(textBox_addr.Text, port);
             Message.ShowStatusKnock(chkport.IsConnect, chkport.Error);
         }
 
