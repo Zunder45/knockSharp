@@ -11,6 +11,9 @@ namespace knockSharp
 {
     public partial class FormToolChkPort : Form
     {
+        string tableNameSQL = "PortsList";
+
+
         public FormToolChkPort(string addr)
         {
             InitializeComponent();
@@ -142,17 +145,22 @@ namespace knockSharp
 
         private void LoadTable() // Заполнение таблицы данными с базы
         {
-            var listAddr = ReadPortsBD(); // Получение результата запроса
-
-            if (listAddr.Count != 0) // Провекра что результат не пустой
+            using (var conn = new SqliteConnection(SQLData.ConnectString))
             {
-                for (var i = 0; i < listAddr.Count; i++)
+                conn.Open();
+
+                if (!SQLData.Available(tableNameSQL, conn))
+                    SQLData.CreateTable(tableNameSQL, conn);
+
+                var listAddr = SQLData.Read(tableNameSQL, conn); // Получение результата запроса
+                if (listAddr.Count != 0) // Провекра что результат не пустой
                 {
-                    var row = listAddr[i];
+                    foreach (var addr in listAddr)
+                    {
+                        List<string> data = new List<string>() {addr["Port"].ToString(), addr["Descript"].ToString() };
 
-                    List<string> data = new List<string>() { row.Item2, row.Item3};
-
-                    AddListAddr(data);
+                        AddListAddr(data);
+                    }
                 }
             }
         }
@@ -198,11 +206,6 @@ namespace knockSharp
 
         private void button_add_port_Click(object sender, EventArgs e)
         {
-            if (!ChkInputForm.ChkTextboxIP(textBox_addr))
-            {
-                Message.ShowStatusChk(ChkInputForm.Status, textBox_addr);
-                return;
-            }
             if (!ChkInputForm.ChkTextboxPort(textBox_port))
             {
                 Message.ShowStatusChk(ChkInputForm.Status, textBox_port);

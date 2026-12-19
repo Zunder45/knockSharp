@@ -12,6 +12,8 @@ namespace knockSharp
 {
     public partial class FormMain : Form
     {
+        string tableNameSQL = "Address";
+
         public FormMain()
         {
             InitializeComponent();
@@ -27,18 +29,22 @@ namespace knockSharp
 
         private void LoadTable() // Заполнение таблицы данными с базы
         {
-            var listAddr = ReadAddressBD(); // Получение результата запроса
-
-
-            if (listAddr.Count != 0) // Провекра что результат не пустой
+            using (var conn = new SqliteConnection(SQLData.ConnectString))
             {
-                for (var i = 0; i < listAddr.Count; i++)
+                conn.Open();
+
+                if (!SQLData.Available(tableNameSQL, conn))
+                    SQLData.CreateTable(tableNameSQL, conn);
+                
+                var listAddr = SQLData.Read(tableNameSQL, conn); // Получение результата запроса
+                if (listAddr.Count != 0) // Провекра что результат не пустой
                 {
-                    var row = listAddr[i];
+                    foreach (var addr in listAddr)
+                    {
+                        List<string> data = new List<string>() {addr["Ip"].ToString(), addr["Port"].ToString(), addr["UDP"].ToString(), addr["Descript"].ToString()};
 
-                    List<string> data = new List<string>() { row.Item2, row.Item3, row.Item4, row.Item5 };
-
-                    AddListAddr(data);
+                        AddListAddr(data);
+                    }
                 }
             }
         }
