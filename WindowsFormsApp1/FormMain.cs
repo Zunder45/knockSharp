@@ -49,42 +49,6 @@ namespace knockSharp
             }
         }
 
-        List<(int, string, string, string, string)> ReadAddressBD()
-        {
-            string connStr = "Data Source=app.db";
-            using (var conn = new SqliteConnection(connStr))
-            {
-                //Подключаемся к базе
-                //При отсуствии файла базы - файл создатся, а если база уже с таблице, то не будет ее создавать
-                conn.Open();
-                var createAddressTableCmd = conn.CreateCommand();
-                createAddressTableCmd.CommandText = @"
-                    CREATE TABLE IF NOT EXISTS Address(
-                    Id INTEGER PRIMARY KEY,
-                    Ip TEXT NOT NULL,
-                    Port TEXT NOT NULL,
-                    UDP TEXT,
-                    Descript TEXT);
-                    ";
-                createAddressTableCmd.ExecuteNonQuery();
-
-                //Читаем содержимое базы
-                var selectCmd = conn.CreateCommand();
-                selectCmd.CommandText = "SELECT * FROM Address";
-
-                var list = new List<(int, string, string, string, string)>();
-                using (var reader = selectCmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        list.Add((reader.GetInt32(0), reader.GetString(1), reader.GetString(2), reader.GetString(3), reader.IsDBNull(4) ? " " : reader.GetString(4)));
-                    }
-                }
-                return list;
-            }
-        }
-
-
         private bool WriteAddressBD(List<string[]> listAddr) // Перезапись базы новыми данными
         {
             string connStr = "Data Source=app.db";
@@ -433,26 +397,28 @@ namespace knockSharp
         }
         private void FormMain_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (!AvailableDB()) // Проверка на наличие файла базы и таблицы
+            using (var conn = new SqliteConnection(SQLData.ConnectString))
             {
-                return;
-            }
-            var listAddr = ReadAddressBD(); // Получение результата запроса
+                conn.Open();
+                if (!SQLData.Available(tableNameSQL, conn)) // Проверка на наличие файла базы и таблицы
+                    return;
 
-            
-            if (listView1.Items.Count == listAddr.Count) // Сравнение количества строк чтобы избежать ошибки если одна из талиц больше или меньше
-            {
-                for (var i = 0; i < listAddr.Count; i++)
+                var listAddr = SQLData.Read(tableNameSQL, conn);
+
+                if (listView1.Items.Count == listAddr.Count) // Сравнение количества строк чтобы избежать ошибки если одна из талиц больше или меньше
                 {
-                    var rowList = listAddr[i];
-                    if (rowList.Item2 != listView1.Items[i].SubItems[0].Text) { ShowDialigNoSaveExit(); } // IP
-                    if (rowList.Item3 != listView1.Items[i].SubItems[1].Text) { ShowDialigNoSaveExit(); } // Порты
-                    if (rowList.Item4 != listView1.Items[i].SubItems[2].Text) { ShowDialigNoSaveExit(); } // UDP
-                    if (rowList.Item5 != listView1.Items[i].SubItems[3].Text) { ShowDialigNoSaveExit(); } // Описание
+                    for (var i = 0; i < listAddr.Count; i++)
+                    {
+                        var rowList = listAddr[i];
+                        if (rowList["Ip"].ToString()        != listView1.Items[i].SubItems[0].Text) { ShowDialigNoSaveExit(); } // IP
+                        if (rowList["Port"].ToString()      != listView1.Items[i].SubItems[1].Text) { ShowDialigNoSaveExit(); } // Порты
+                        if (rowList["UDP"].ToString()       != listView1.Items[i].SubItems[2].Text) { ShowDialigNoSaveExit(); } // UDP
+                        if (rowList["Descript"].ToString()  != listView1.Items[i].SubItems[3].Text) { ShowDialigNoSaveExit(); } // Описание
+                    }
+                    return;
                 }
-                return;
+                else ShowDialigNoSaveExit();
             }
-            else ShowDialigNoSaveExit();
         }
 
         
