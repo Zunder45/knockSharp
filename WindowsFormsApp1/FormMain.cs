@@ -1,5 +1,6 @@
 ﻿using Microsoft.Data.Sqlite;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Net.NetworkInformation;
@@ -101,21 +102,26 @@ namespace knockSharp
        
         private void SaveList() //Сохранение строк таблицы в базу
         {
-            dynamic cell;
-            List<String[]> dataList = new List<String[]>();
-            for (var i = 0; i < listView1.Items.Count; i++)
+            using (var conn = new SqliteConnection(SQLData.ConnectString))
             {
-                String[] cellMass = new String[4];
-                for (var j = 0; j < listView1.Items[i].SubItems.Count; j++)
-                {
-                    cell = listView1.Items[i].SubItems[j].Text;
-                    cellMass[j] = cell;
-                }
-                dataList.Add(cellMass);
-            }
+                conn.Open();
 
-            if (WriteAddressBD(dataList))
-            {
+                SQLData.Delete(tableNameSQL, conn);
+
+                var result = new List<Dictionary<string, string>>();
+                for (var i = 0; i < listView1.Items.Count; i++)
+                {
+                    var row = new Dictionary<string, string>();
+                    for (var j = 0; j < listView1.Items[i].SubItems.Count; j++)
+                    {
+                        string columName = listView1.Columns[j].Tag.ToString();
+                        string value = listView1.Items[i].SubItems[j].Text;
+                        row[columName] = value;
+                    }
+                    result.Add(row);
+                }
+
+                SQLData.Write(result, tableNameSQL, conn);
                 Message.ShowInfo("Готово", "Сохранение");
             }
         }

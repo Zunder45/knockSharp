@@ -1,6 +1,9 @@
 ﻿using Microsoft.Data.Sqlite;
+using System;
 using System.Collections.Generic;
+using System.Runtime.Remoting.Metadata.W3cXsd2001;
 using System.Xml;
+using System.Linq;
 
 
 namespace knockSharp
@@ -57,7 +60,7 @@ namespace knockSharp
             
         }
         // Удаление содержимого таблицы
-        public static bool Delete(List<string[]> listAddr, string tableName, SqliteConnection connection) // Перезапись базы новыми данными
+        public static bool Delete(string tableName, SqliteConnection connection) // Перезапись базы новыми данными
         {
             var delCmd = connection.CreateCommand();
             delCmd.CommandText = $"DELETE FROM {tableName}";
@@ -66,19 +69,40 @@ namespace knockSharp
         }
 
         // Запись в базу 
-        public static bool Write(List<string[]> listAddr, string tableName, SqliteConnection connection) // Перезапись базы новыми данными
+        public static bool Write(List<Dictionary<string, string>> list, string tableName, SqliteConnection connection) // Перезапись базы новыми данными
         {
-            var insertCmd = connection.CreateCommand();
-            for (var i = 0; i < listAddr.Count; i++)
+            using (var transaction = connection.BeginTransaction())
             {
-                insertCmd.CommandText = $"INSERT INTO {tableName} (Ip, Port, Udp, Descript) VALUES ($ip,$port,$udp,$descript);";
-                insertCmd.Parameters.AddWithValue("$name_table", tableName);
-                insertCmd.Parameters.AddWithValue("$ip", listAddr[i][0]);
-                insertCmd.Parameters.AddWithValue("$port", listAddr[i][1]);
-                insertCmd.Parameters.AddWithValue("$udp", listAddr[i][2]);
-                insertCmd.Parameters.AddWithValue("$descript", listAddr[i][3]);
-                insertCmd.ExecuteNonQuery();
-                insertCmd.Parameters.Clear();
+                foreach (var row in list)
+                {
+
+                    var keys = row.Keys.ToList(); 
+
+                    if (keys.Count == 0)
+                        continue;
+
+                    // Формируем строки столбцов и параметров: "[Ip], [Port]" и "$p0, $p1"
+                    string columnsSql = string.Join(", ", keys.Select(k => string.Format("[{0}]", k)));
+                    string paramsSql = string.Join(", ", keys.Select((k, index) => "$p" + index));
+
+                    using (var insertCmd = connection.CreateCommand())
+                    {
+                        insertCmd.Transaction = transaction;
+                        insertCmd.CommandText = string.Format(
+                            "INSERT INTO [{0}] ({1}) VALUES ({2});",
+                            tableName, columnsSql, paramsSql);
+
+                        for (int i = 0; i < keys.Count; i++)
+                        {
+                            object val = row[keys[i]];
+                            insertCmd.Parameters.AddWithValue("$p" + i, val ?? DBNull.Value);
+                        }
+
+                        insertCmd.ExecuteNonQuery();
+                    }
+                }
+
+                transaction.Commit();
             }
             return true;
         }

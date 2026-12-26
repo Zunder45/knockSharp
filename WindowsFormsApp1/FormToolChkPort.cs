@@ -100,38 +100,6 @@ namespace knockSharp
             }
         }
 
-        List<(int, string, string)> ReadPortsBD()
-        {
-            string connStr = "Data Source=app.db";
-            using (var conn = new SqliteConnection(connStr))
-            {
-                // Таблица для проверок портов
-                conn.Open();
-                var createChkPortTableCmd = conn.CreateCommand();
-                createChkPortTableCmd.CommandText = @"
-                    CREATE TABLE IF NOT EXISTS PortsList(
-                    Id INTEGER PRIMARY KEY,
-                    Port TEXT NOT NULL,
-                    Descript TEXT);
-                    ";
-                createChkPortTableCmd.ExecuteNonQuery();
-
-                //Читаем содержимое базы
-                var selectCmd = conn.CreateCommand();
-                selectCmd.CommandText = "SELECT * FROM PortsList";
-
-                var list = new List<(int, string, string)>();
-                using (var reader = selectCmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        list.Add((reader.GetInt32(0), reader.GetString(1), reader.IsDBNull(2) ? " " : reader.GetString(2)));
-                    }
-                }
-                return list;
-            }
-        }
-
         private void AddListAddr(List<string> data) // Добавление запсей в таблицу
         {
             listView1.BeginUpdate(); // Блокирует перерисовку

@@ -35,7 +35,7 @@
             this.IP = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.Port = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.UDP = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.Dec = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.Descript = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.textBox_ports = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.textBox_deskript = new System.Windows.Forms.TextBox();
@@ -84,7 +84,7 @@
             this.IP,
             this.Port,
             this.UDP,
-            this.Dec});
+            this.Descript});
             this.listView1.HideSelection = false;
             this.listView1.Location = new System.Drawing.Point(0, 28);
             this.listView1.MultiSelect = false;
@@ -99,22 +99,26 @@
             // 
             // IP
             // 
+            this.IP.Tag = "IP";
             this.IP.Text = "IP";
             this.IP.Width = 92;
             // 
             // Port
             // 
+            this.Port.Tag = "Port";
             this.Port.Text = "Порт";
             this.Port.Width = 75;
             // 
             // UDP
             // 
+            this.UDP.Tag = "UDP";
             this.UDP.Text = "UDP";
             // 
-            // Dec
+            // Descript
             // 
-            this.Dec.Text = "Описание";
-            this.Dec.Width = 103;
+            this.Descript.Tag = "Descript";
+            this.Descript.Text = "Описание";
+            this.Descript.Width = 103;
             // 
             // textBox_ports
             // 
@@ -337,7 +341,7 @@
         private System.Windows.Forms.ColumnHeader Port;
         private System.Windows.Forms.TextBox textBox_ports;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.ColumnHeader Dec;
+        private System.Windows.Forms.ColumnHeader Descript;
         private System.Windows.Forms.TextBox textBox_deskript;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Button button_send_knock;
