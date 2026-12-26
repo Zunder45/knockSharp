@@ -35,14 +35,14 @@ namespace knockSharp
                 conn.Open();
 
                 if (!SQLData.Available(tableNameSQL, conn))
-                    SQLData.CreateTable(tableNameSQL, conn);
+                    SQLData.CreateTable(GetColumnName(listView1),tableNameSQL, conn);
                 
                 var listAddr = SQLData.Read(tableNameSQL, conn); // Получение результата запроса
                 if (listAddr.Count != 0) // Провекра что результат не пустой
                 {
                     foreach (var addr in listAddr)
                     {
-                        List<string> data = new List<string>() {addr["Ip"].ToString(), addr["Port"].ToString(), addr["UDP"].ToString(), addr["Descript"].ToString()};
+                        List<string> data = new List<string>() {addr["IP"].ToString(), addr["Port"].ToString(), addr["UDP"].ToString(), addr["Descript"].ToString()};
 
                         AddListAddr(data);
                     }
@@ -71,7 +71,16 @@ namespace knockSharp
             listView1.EndUpdate(); // Восстанавливает перерисовку
         }
 
-       
+        private List<string> GetColumnName(ListView listView)
+        {
+            var result = new List<string>();
+            for (var i = 0; i < listView.Columns.Count; i++)
+            {
+                string columName = listView.Columns[i].Tag.ToString();
+                result.Add(columName);
+            }
+            return result;
+        }
         private void SaveList() //Сохранение строк таблицы в базу
         {
             using (var conn = new SqliteConnection(SQLData.ConnectString))
@@ -387,18 +396,16 @@ namespace knockSharp
                     for (var i = 0; i < listAddr.Count; i++)
                     {
                         var rowList = listAddr[i];
-                        if (rowList["Ip"].ToString()        != listView1.Items[i].SubItems[0].Text) { ShowDialigNoSaveExit(); } // IP
-                        if (rowList["Port"].ToString()      != listView1.Items[i].SubItems[1].Text) { ShowDialigNoSaveExit(); } // Порты
-                        if (rowList["UDP"].ToString()       != listView1.Items[i].SubItems[2].Text) { ShowDialigNoSaveExit(); } // UDP
-                        if (rowList["Descript"].ToString()  != listView1.Items[i].SubItems[3].Text) { ShowDialigNoSaveExit(); } // Описание
+                        for (var j = 0; j < listView1.Columns.Count; j++)
+                        {
+                            if (rowList[listView1.Columns[j].Tag.ToString()].ToString() != listView1.Items[i].SubItems[j].Text) { ShowDialigNoSaveExit();}
+                        }
                     }
                     return;
                 }
                 else ShowDialigNoSaveExit();
             }
         }
-
-        
 
         private async void toolStripMenuItem_ping_Click(object sender, EventArgs e)
         {

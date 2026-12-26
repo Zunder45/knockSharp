@@ -12,20 +12,34 @@ namespace knockSharp
 
 
         //Создание таблицы и базы
-        public static void CreateTable(string tableName, SqliteConnection connection)
+        public static void CreateTable(List<string> colName,string tableName, SqliteConnection connection)
         {
-            //Подключаемся к базе
-            //При отсуствии файла базы - файл создатся, а если база уже с таблице, то не будет ее создавать
-            var createTableCmd = connection.CreateCommand();
-            createTableCmd.CommandText = $@"
-                CREATE TABLE IF NOT EXISTS {tableName}(
-                Id INTEGER PRIMARY KEY,
-                Ip TEXT NOT NULL,
-                Port TEXT NOT NULL,
-                UDP TEXT,
-                Descript TEXT);
-                ";
-            createTableCmd.ExecuteNonQuery();
+            if (colName == null || colName.Count == 0)
+                return;
+
+            var keys = colName.ToList();
+
+            var columnsDef = new List<string>();
+            columnsDef.Add("[Id] INTEGER PRIMARY KEY AUTOINCREMENT");
+
+            foreach (string key in keys)
+            {
+                // Для строкового словаря универсальный тип в SQLite — TEXT
+                columnsDef.Add(string.Format("[{0}] TEXT", key));
+            }
+            if (columnsDef.Count == 0)
+                return;
+
+            using (var createCmd = connection.CreateCommand())
+            {
+                createCmd.CommandText = string.Format(
+                    "CREATE TABLE IF NOT EXISTS [{0}] ({1});",
+                    tableName,
+                    string.Join(", ", columnsDef));
+
+                createCmd.ExecuteNonQuery();
+            }
+
         }
 
         //Чтение базы

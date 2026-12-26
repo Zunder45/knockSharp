@@ -105,6 +105,20 @@ namespace knockSharp
             listView1.EndUpdate(); // Восстанавливает перерисовку
         }
 
+        private List<string> GetColumnName(ListView listView)
+        {
+            var result = new List<string>();
+            for (var i = 0; i < listView.Items.Count; i++)
+            {
+                for (var j = 0; j < listView.Items[i].SubItems.Count; j++)
+                {
+                    string columName = listView.Columns[j].Tag.ToString();
+                    result.Add(columName);
+                }
+            }
+            return result;
+        }
+
         private void LoadTable() // Заполнение таблицы данными с базы
         {
             using (var conn = new SqliteConnection(SQLData.ConnectString))
@@ -112,7 +126,7 @@ namespace knockSharp
                 conn.Open();
 
                 if (!SQLData.Available(tableNameSQL, conn))
-                    SQLData.CreateTable(tableNameSQL, conn);
+                    SQLData.CreateTable(GetColumnName(listView1),tableNameSQL, conn);
 
                 var listAddr = SQLData.Read(tableNameSQL, conn); // Получение результата запроса
                 if (listAddr.Count != 0) // Провекра что результат не пустой
