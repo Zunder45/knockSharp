@@ -108,13 +108,10 @@ namespace knockSharp
         private List<string> GetColumnName(ListView listView)
         {
             var result = new List<string>();
-            for (var i = 0; i < listView.Items.Count; i++)
+            for (var i = 0; i < listView.Columns.Count; i++)
             {
-                for (var j = 0; j < listView.Items[i].SubItems.Count; j++)
-                {
-                    string columName = listView.Columns[j].Tag.ToString();
-                    result.Add(columName);
-                }
+                string columName = listView.Columns[i].Tag.ToString();
+                result.Add(columName);
             }
             return result;
         }
@@ -143,7 +140,7 @@ namespace knockSharp
 
         private void FormToolChkPort_Load(object sender, EventArgs e)
         {
-            WritePortsBD();
+            //WritePortsBD();
             LoadTable();
         }
         private void ClearImputForms() //очитска полей ввода 
@@ -252,28 +249,9 @@ namespace knockSharp
                 listView1.Items.Clear();
         }
 
-        private bool AvailableDB() //Проверка наличии таблицы SQLite
-        {
-            using (var connection = new SqliteConnection("Data Source=app.db"))
-            {
-                connection.Open();
-                var command = connection.CreateCommand();
-                command.CommandText = @"
-                        SELECT count(*) 
-                        FROM sqlite_master 
-                        WHERE type = 'table' AND name = $name;";
-                command.Parameters.AddWithValue("$name", "PortsList");
-
-                // ExecuteScalar возвращает первый столбец первой строки (количество найденных таблиц)
-                long count = (long)command.ExecuteScalar();
-                return count > 0;
-            }
-        }
-
         private void Export() // Выгрузка адресов мз базы в файл
         {
-            if (!AvailableDB()) // Проверка на наличие файла базы и таблицы
-                return;     
+                
 
             using (SaveFileDialog saveFileDialog = new SaveFileDialog())
             {
@@ -291,6 +269,9 @@ namespace knockSharp
                     {
                         //Подключаемся к базе
                         conn.Open();
+
+                        if (!SQLData.Available(tableNameSQL,conn)) // Проверка на наличие файла базы и таблицы
+                            return;
 
                         //Читаем содержимое базы
                         var selectCmd = conn.CreateCommand();
@@ -327,9 +308,6 @@ namespace knockSharp
 
         private void Import()
         {
-            if (!AvailableDB()) // Проврека на наличие базы и таблицы SQLite
-                return;
-            
             string path = "";
             using (var dialog = new OpenFileDialog())
             {

@@ -1,6 +1,5 @@
 ﻿using Microsoft.Data.Sqlite;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Net.NetworkInformation;
@@ -81,6 +80,7 @@ namespace knockSharp
             }
             return result;
         }
+
         private void SaveList() //Сохранение строк таблицы в базу
         {
             using (var conn = new SqliteConnection(SQLData.ConnectString))
@@ -145,32 +145,9 @@ namespace knockSharp
 
             Message.ShowInfo("Отправлено");
         }
-        
-
-        private bool AvailableDB() //Проверка наличии таблицы SQLite
-        {
-            using (var connection = new SqliteConnection("Data Source=app.db"))
-            {
-                connection.Open();
-                var command = connection.CreateCommand();
-                command.CommandText = @"
-                        SELECT count(*) 
-                        FROM sqlite_master 
-                        WHERE type = 'table' AND name = $name;";
-                command.Parameters.AddWithValue("$name", "Address");
-
-                // ExecuteScalar возвращает первый столбец первой строки (количество найденных таблиц)
-                long count = (long)command.ExecuteScalar();
-                return count > 0;
-            }
-        }
 
         private void Export() // Выгрузка адресов мз базы в файл
         {
-            if (!AvailableDB()) // Проверка на наличие файла базы и таблицы
-                return;
-            
-
             using (SaveFileDialog saveFileDialog = new SaveFileDialog())
             {
                 saveFileDialog.Title = "Сохранить файл как...";
@@ -187,6 +164,8 @@ namespace knockSharp
                     {
                         //Подключаемся к базе
                         conn.Open();
+                        if (!SQLData.Available(tableNameSQL, conn)) // Проверка на наличие файла базы и таблицы
+                            return;
 
                         //Читаем содержимое базы
                         var selectCmd = conn.CreateCommand();
@@ -222,9 +201,6 @@ namespace knockSharp
 
         private void Import()
         {
-            if (!AvailableDB()) // Проврека на наличие базы и таблицы SQLite
-                return;
-            
             string path = "";
             using (var dialog = new OpenFileDialog())
             {
@@ -393,7 +369,7 @@ namespace knockSharp
 
                 if (listView1.Items.Count == listAddr.Count) // Сравнение количества строк чтобы избежать ошибки если одна из талиц больше или меньше
                 {
-                    for (var i = 0; i < listAddr.Count; i++)
+                    for (var i = 0; i < listAddr.Count; i++) // Проверяем содержимое таблицы и базы
                     {
                         var rowList = listAddr[i];
                         for (var j = 0; j < listView1.Columns.Count; j++)
