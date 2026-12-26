@@ -1,10 +1,7 @@
 ﻿using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
-using System.Runtime.Remoting.Metadata.W3cXsd2001;
-using System.Xml;
 using System.Linq;
-
 
 namespace knockSharp
 {
@@ -17,7 +14,6 @@ namespace knockSharp
         //Создание таблицы и базы
         public static void CreateTable(string tableName, SqliteConnection connection)
         {
-           
             //Подключаемся к базе
             //При отсуствии файла базы - файл создатся, а если база уже с таблице, то не будет ее создавать
             var createTableCmd = connection.CreateCommand();
@@ -30,7 +26,6 @@ namespace knockSharp
                 Descript TEXT);
                 ";
             createTableCmd.ExecuteNonQuery();
-            
         }
 
         //Чтение базы
@@ -57,7 +52,6 @@ namespace knockSharp
                 }
             }
             return result;
-            
         }
         // Удаление содержимого таблицы
         public static bool Delete(string tableName, SqliteConnection connection) // Перезапись базы новыми данными
@@ -75,7 +69,6 @@ namespace knockSharp
             {
                 foreach (var row in list)
                 {
-
                     var keys = row.Keys.ToList(); 
 
                     if (keys.Count == 0)
@@ -95,13 +88,12 @@ namespace knockSharp
                         for (int i = 0; i < keys.Count; i++)
                         {
                             object val = row[keys[i]];
-                            insertCmd.Parameters.AddWithValue("$p" + i, val ?? DBNull.Value);
+                            insertCmd.Parameters.AddWithValue("$p" + i, val ?? DBNull.Value); // подставляем индекс к $p, Заменяем nall на SQL NULL
                         }
-
                         insertCmd.ExecuteNonQuery();
                     }
                 }
-
+                //Фиксируем изменения и бд
                 transaction.Commit();
             }
             return true;

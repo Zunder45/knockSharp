@@ -89,10 +89,12 @@
             // 
             // columnHeader1
             // 
+            this.columnHeader1.Tag = "Port";
             this.columnHeader1.Text = "Порт";
             // 
             // columnHeader2
             // 
+            this.columnHeader2.Tag = "Descript";
             this.columnHeader2.Text = "Описание";
             this.columnHeader2.Width = 104;
             // 

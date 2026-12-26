@@ -50,34 +50,6 @@ namespace knockSharp
             }
         }
 
-        private bool WriteAddressBD(List<string[]> listAddr) // Перезапись базы новыми данными
-        {
-            string connStr = "Data Source=app.db";
-            using (var conn = new SqliteConnection(connStr))
-            {
-                //Подключаемся к базе
-                conn.Open();
-
-                var delCmd = conn.CreateCommand();
-                delCmd.CommandText = "DELETE FROM Address";
-                delCmd.ExecuteNonQuery();
-
-                var insertCmd = conn.CreateCommand();
-                for (var i = 0; i < listAddr.Count; i++)
-                {
-                    insertCmd.CommandText = @"INSERT INTO Address (Ip, Port, Udp, Descript)
-                                                VALUES ($ip,$port,$udp,$descript);";
-                    insertCmd.Parameters.AddWithValue("$ip", listAddr[i][0]);
-                    insertCmd.Parameters.AddWithValue("$port", listAddr[i][1]);
-                    insertCmd.Parameters.AddWithValue("$udp", listAddr[i][2]);
-                    insertCmd.Parameters.AddWithValue("$descript", listAddr[i][3]);
-                    insertCmd.ExecuteNonQuery();
-                    insertCmd.Parameters.Clear();
-                }
-            }
-            return true;
-        }
-
         private void ClearImputForms() //очитска полей ввода 
         {
             textBox_ip.Text = "";
@@ -120,7 +92,6 @@ namespace knockSharp
                     }
                     result.Add(row);
                 }
-
                 SQLData.Write(result, tableNameSQL, conn);
                 Message.ShowInfo("Готово", "Сохранение");
             }

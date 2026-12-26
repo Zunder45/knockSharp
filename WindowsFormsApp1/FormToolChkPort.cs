@@ -13,7 +13,6 @@ namespace knockSharp
     {
         string tableNameSQL = "PortsList";
 
-
         public FormToolChkPort(string addr)
         {
             InitializeComponent();
@@ -23,7 +22,6 @@ namespace knockSharp
 
             textBox_addr.Text = addr;
         }
-
        
         private void button_chk_Click(object sender, EventArgs e)
         {
@@ -45,20 +43,16 @@ namespace knockSharp
             Message.ShowStatusKnock(chkport.IsConnect,chkport.Error);
         }
 
-
         private void WritePortsBD()
         {
-            string connStr = "Data Source=app.db";
-            using (var conn = new SqliteConnection(connStr))
+            
+            using (var conn = new SqliteConnection(SQLData.ConnectString))
             {
-                //Проверяем постая ли таблица
-                conn.Open();
-
                 // Таблица для проверок портов
                 conn.Open();
                 var createChkPortTableCmd = conn.CreateCommand();
-                createChkPortTableCmd.CommandText = @"
-                    CREATE TABLE IF NOT EXISTS PortsList(
+                createChkPortTableCmd.CommandText = $@"
+                    CREATE TABLE IF NOT EXISTS {tableNameSQL}(
                     Id INTEGER PRIMARY KEY,
                     Port TEXT NOT NULL,
                     Descript TEXT);
@@ -66,7 +60,7 @@ namespace knockSharp
                 createChkPortTableCmd.ExecuteNonQuery();
 
                 var checkCmd = conn.CreateCommand();
-                checkCmd.CommandText = "SELECT EXISTS(SELECT 1 FROM PortsList);";
+                checkCmd.CommandText = $"SELECT EXISTS(SELECT 1 FROM {tableNameSQL});";
 
                 long hasRows = (long)checkCmd.ExecuteScalar();
 
@@ -89,7 +83,7 @@ namespace knockSharp
                     var insertCmd = conn.CreateCommand();
                     for (var i = 0; i < listDefPorts.Count; i++)
                     {
-                        insertCmd.CommandText = @"INSERT INTO PortsList (Port, Descript)
+                        insertCmd.CommandText = $@"INSERT INTO {tableNameSQL} (Port, Descript)
                                                 VALUES ($port,$descript);";
                         insertCmd.Parameters.AddWithValue("$port", listDefPorts[i][0]);
                         insertCmd.Parameters.AddWithValue("$descript", listDefPorts[i][1]);
@@ -138,39 +132,11 @@ namespace knockSharp
             WritePortsBD();
             LoadTable();
         }
-
-        private bool WriteAddressBD(List<string[]> listAddr) // Перезапись базы новыми данными
-        {
-            string connStr = "Data Source=app.db";
-            using (var conn = new SqliteConnection(connStr))
-            {
-                //Подключаемся к базе
-                conn.Open();
-
-                var delCmd = conn.CreateCommand();
-                delCmd.CommandText = "DELETE FROM PortsList";
-                delCmd.ExecuteNonQuery();
-
-                var insertCmd = conn.CreateCommand();
-                for (var i = 0; i < listAddr.Count; i++)
-                {
-                    insertCmd.CommandText = @"INSERT INTO PortsList (Port, Descript)
-                                                VALUES ($port,$descript);";
-                    insertCmd.Parameters.AddWithValue("$port", listAddr[i][0]);
-                    insertCmd.Parameters.AddWithValue("$descript", listAddr[i][1]);
-                    insertCmd.ExecuteNonQuery();
-                    insertCmd.Parameters.Clear();
-                }
-            }
-            return true;
-        }
-
         private void ClearImputForms() //очитска полей ввода 
         {
             textBox_port.Text = "";
             textBox_des.Text = "";
         }
-
 
         private void button_add_port_Click(object sender, EventArgs e)
         {
@@ -187,21 +153,28 @@ namespace knockSharp
 
         private void SaveList() //Сохранение строк таблицы в базу
         {
-            dynamic cell;
-            List<String[]> dataList = new List<String[]>();
-            for (var i = 0; i < listView1.Items.Count; i++)
+            using (var conn = new SqliteConnection(SQLData.ConnectString))
             {
-                String[] cellMass = new String[4];
-                for (var j = 0; j < listView1.Items[i].SubItems.Count; j++)
-                {
-                    cell = listView1.Items[i].SubItems[j].Text;
-                    cellMass[j] = cell;
-                }
-                dataList.Add(cellMass);
-            }
+                conn.Open();
 
-            if (WriteAddressBD(dataList))
+                SQLData.Delete(tableNameSQL, conn);
+
+                var result = new List<Dictionary<string, string>>();
+                for (var i = 0; i < listView1.Items.Count; i++)
+                {
+                    var row = new Dictionary<string, string>();
+                    for (var j = 0; j < listView1.Items[i].SubItems.Count; j++)
+                    {
+                        string columName = listView1.Columns[j].Tag.ToString();
+                        string value = listView1.Items[i].SubItems[j].Text;
+                        row[columName] = value;
+                    }
+                    result.Add(row);
+                }
+
+                SQLData.Write(result, tableNameSQL, conn);
                 Message.ShowInfo("Готово", "Сохранение");
+            }
         }
 
 
@@ -245,7 +218,6 @@ namespace knockSharp
         {
             if (e.KeyCode == Keys.Delete && listView1.SelectedItems.Count > 0) // Если кнопка нажата и строка выбрана
                 listView1.Items.Remove(listView1.SelectedItems[0]);
-            
         }
 
         private void ToolStripButton_Click_clear(object sender, EventArgs e)
@@ -288,7 +260,6 @@ namespace knockSharp
         {
             if (!AvailableDB()) // Проверка на наличие файла базы и таблицы
                 return;     
-            
 
             using (SaveFileDialog saveFileDialog = new SaveFileDialog())
             {
