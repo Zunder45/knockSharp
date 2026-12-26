@@ -48,6 +48,7 @@
             this.batt_delitem = new System.Windows.Forms.ToolStripMenuItem();
             this.ToolStripButton_export = new System.Windows.Forms.ToolStripButton();
             this.открытьToolStripButton = new System.Windows.Forms.ToolStripButton();
+            this.toolStripButton_add_def_ports = new System.Windows.Forms.ToolStripButton();
             this.groupBox1.SuspendLayout();
             this.toolStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -183,7 +184,8 @@
             this.создатьToolStripButton,
             this.batt_delitem,
             this.ToolStripButton_export,
-            this.открытьToolStripButton});
+            this.открытьToolStripButton,
+            this.toolStripButton_add_def_ports});
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
             this.toolStrip1.Size = new System.Drawing.Size(261, 25);
@@ -241,6 +243,17 @@
             this.открытьToolStripButton.Text = "&Открыть";
             this.открытьToolStripButton.Click += new System.EventHandler(this.ToolStripButton_Click_import);
             // 
+            // toolStripButton_add_def_ports
+            // 
+            this.toolStripButton_add_def_ports.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
+            this.toolStripButton_add_def_ports.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.toolStripButton_add_def_ports.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton_add_def_ports.Image")));
+            this.toolStripButton_add_def_ports.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.toolStripButton_add_def_ports.Name = "toolStripButton_add_def_ports";
+            this.toolStripButton_add_def_ports.Size = new System.Drawing.Size(23, 22);
+            this.toolStripButton_add_def_ports.Text = "Добавить стандартные порты";
+            this.toolStripButton_add_def_ports.Click += new System.EventHandler(this.toolStripButton_add_def_ports_Click);
+            // 
             // FormToolChkPort
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -293,5 +306,6 @@
         private System.Windows.Forms.ToolStripMenuItem batt_delitem;
         private System.Windows.Forms.ToolStripButton ToolStripButton_export;
         private System.Windows.Forms.ToolStripButton открытьToolStripButton;
+        private System.Windows.Forms.ToolStripButton toolStripButton_add_def_ports;
     }
 }

@@ -369,5 +369,35 @@ namespace knockSharp
             textBox_port.Text = list[0].Text;
             textBox_des.Text = list[1].Text;
         }
+
+        private void toolStripButton_add_def_ports_Click(object sender, EventArgs e)
+        {
+            List<List<string>> listDefPorts = new List<List<string>>()
+                    {
+                        new List<string> { "21", "FTP" },
+                        new List<string> { "22", "SSH" },
+                        new List<string> { "23", "Telnet" },
+                        new List<string> { "25", "SMTP" },
+                        new List<string> { "80", "HTTP" },
+                        new List<string> { "110", "POP3" },
+                        new List<string> { "143", "IMAP" },
+                        new List<string> { "161", "SNMP" },
+                        new List<string> { "162", "SNMP Trap" },
+                        new List<string> { "443", "HTTPS" },
+                        new List<string> { "445", "SMB" },
+                        new List<string> { "993", "IMAPS" },
+                        new List<string> { "995", "POP3S" },
+                        new List<string> { "1080", "SOCKS" },
+                        new List<string> { "1194", "OpenVPN" },
+                        new List<string> { "3128", "PROXY" },
+                        new List<string> { "3389", "RDP" },
+                        new List<string> { "5001", "iperf3" },
+                        new List<string> { "8090", "PROXY" },
+                        new List<string> { "8291", "WINBOX" }
+                    };
+
+            foreach(var item in listDefPorts)
+                AddListAddr(item);
+        }
     }
 }
